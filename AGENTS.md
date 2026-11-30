@@ -4,10 +4,11 @@ When an agent finishes a coding task in this repo:
 
 1. Commit the changes.
 2. Merge the worktree's branch into `main` locally (run `git merge` from the main checkout; do not just open a PR and stop — merge it).
-3. Push `main`.
-4. Delete the worktree used for the task (`ExitWorktree` with `action: "remove"`, or `git worktree remove`) and delete the now-merged branch.
+3. Bump the version following semantic versioning before pushing (patch for fixes, minor for new features, major for breaking changes): `version` in `src/extensions/chords/manifest.json` and the matching assertion in `test/extension-build.unit.js`, in the same commit, then tag `vX.Y.Z` and push the tag.
+4. Push `main`.
+5. Delete the worktree used for the task (`ExitWorktree` with `action: "remove"`, or `git worktree remove`) and delete the now-merged branch.
 
-Read this file before starting any task, and do not report the task as finished until steps 1–4 are done. Reporting "committed on branch X" is not completion.
+Read this file before starting any task, and do not report the task as finished until steps 1–5 are done. Reporting "committed on branch X" is not completion.
 
 Sessions that entered a worktree cannot run git against the main checkout (the harness refuses `cd` to it). So after committing: call `ExitWorktree` with `action: "keep"` to return to the main checkout, run the merge, push and cleanup from there, then remove the worktree and branch.
 
