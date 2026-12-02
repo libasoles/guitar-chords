@@ -468,6 +468,7 @@ const ARTICLE_WALTZES_SLUG = "articulo-valses-carcassi";
 const ARTICLE_PROGRESSIVE_SLUG = "articulo-piezas-progresivas-carcassi";
 const ARTICLE_AGUADO_SLUG = "articulo-partituras-aguado";
 const ARTICLE_SAGRERAS_SLUG = "articulo-lecciones-sagreras";
+const ARTICLE_SAGRERAS_SEGUNDAS_SLUG = "articulo-segundas-lecciones-sagreras";
 const ARTICLE_SOR_SLUG = "articulo-lecciones-sor";
 const ARTICLE_SOR_OP44_SLUG = "articulo-piezas-sor-op44";
 const ARTICLE_SOR_OP6_SLUG = "articulo-estudios-sor-op6";
@@ -1421,6 +1422,7 @@ function renderScoresIndex(strings, locale) {
     articleCard(ARTICLE_PROGRESSIVE_SLUG, locale, articleProgressive.cardImage().url, articleProgressive.cardImage().size, strings.artProgressiveH1, strings.artProgressiveCardSummary) +
     articleCard(ARTICLE_AGUADO_SLUG, locale, articleAguado.cardImage().url, articleAguado.cardImage().size, strings.artAguadoH1, strings.artAguadoCardSummary) +
     articleCard(ARTICLE_SAGRERAS_SLUG, locale, articleSagreras.cardImage().url, articleSagreras.cardImage().size, strings.artSagrerasH1, strings.artSagrerasCardSummary) +
+    articleCard(ARTICLE_SAGRERAS_SEGUNDAS_SLUG, locale, articleSagreras.segundas.cardImage().url, articleSagreras.segundas.cardImage().size, strings.artSagreras2H1, strings.artSagreras2CardSummary) +
     articleCard(ARTICLE_SOR_SLUG, locale, articleSor.cardImage().url, articleSor.cardImage().size, strings.artSorH1, strings.artSorCardSummary) +
     articleCard(ARTICLE_SOR_OP44_SLUG, locale, articleSorOp44.cardImage().url, articleSorOp44.cardImage().size, strings.artSorOp44H1, strings.artSorOp44CardSummary) +
     articleCard(ARTICLE_SOR_OP6_SLUG, locale, articleSorOp6.cardImage().url, articleSorOp6.cardImage().size, strings.artSorOp6H1, strings.artSorOp6CardSummary) +
@@ -1573,24 +1575,25 @@ function renderAguadoArticle(strings, locale) {
   );
 }
 
-function renderSagrerasArticle(strings, locale) {
+function renderSagrerasArticle(strings, locale, book = 1) {
   const back =
     '<p class="article-back"><a href="' +
     pagePath(SCORES_SLUG, locale) +
     '">' +
     escapeHtml(strings.artBackToScores) +
     "</a></p>";
+  const prefix = book === 2 ? "artSagreras2" : "artSagreras";
   return renderArticlePage(
     strings,
     locale,
-    ARTICLE_SAGRERAS_SLUG,
+    book === 2 ? ARTICLE_SAGRERAS_SEGUNDAS_SLUG : ARTICLE_SAGRERAS_SLUG,
     {
-      title: "artSagrerasPageTitle",
-      meta: "artSagrerasMetaDescription",
-      h1: "artSagrerasH1",
-      lead: "artSagrerasLead",
+      title: prefix + "PageTitle",
+      meta: prefix + "MetaDescription",
+      h1: prefix + "H1",
+      lead: prefix + "Lead",
     },
-    articleSagreras.renderBody(locale, strings),
+    (book === 2 ? articleSagreras.segundas : articleSagreras).renderBody(locale, strings),
     back,
   );
 }
@@ -1740,6 +1743,7 @@ function writeArticlePages(strings, locale) {
     [ARTICLE_PROGRESSIVE_SLUG, renderProgressiveArticle],
     [ARTICLE_AGUADO_SLUG, renderAguadoArticle],
     [ARTICLE_SAGRERAS_SLUG, renderSagrerasArticle],
+    [ARTICLE_SAGRERAS_SEGUNDAS_SLUG, (strings, locale) => renderSagrerasArticle(strings, locale, 2)],
     [ARTICLE_SOR_SLUG, renderSorArticle],
     [ARTICLE_SOR_OP44_SLUG, (strings, locale) => renderSorArticle(strings, locale, 44)],
     [ARTICLE_SOR_ESTUDIOS_SLUG, renderSorEstudiosArticle],
@@ -2070,7 +2074,7 @@ copyFile(
   path.join(articlePdfDist, articleCarcassi.cardImage().name),
 );
 // Independent score downloads and modal pages for each edition.
-[articlePreludes, articlePreludes.santisteban, articlePreludes.waltzes, articleProgressive, articleAguado, articleSagreras, articleSor, articleSorEstudios, articleSorOp6, articleSorOp44, articleBarrios, articleGiuliani, articleGiulianiArpegios].forEach(function (edition) {
+[articlePreludes, articlePreludes.santisteban, articlePreludes.waltzes, articleProgressive, articleAguado, articleSagreras, articleSagreras.segundas, articleSor, articleSorEstudios, articleSorOp6, articleSorOp44, articleBarrios, articleGiuliani, articleGiulianiArpegios].forEach(function (edition) {
   const folder = path.basename(edition.PREVIEW_DIR);
   const target = path.join(ASSETS_DIST, "articles", folder);
   ensureDir(path.join(target, "full"));
@@ -2517,9 +2521,12 @@ function siteMenu(strings, locale, file) {
     [ARTICLE_GIULIANI_SLUG, strings.artGiulianiH1],
     [ARTICLE_GIULIANI_ARPEGIOS_SLUG, strings.artGiulianiArpegiosH1],
   ];
+  const sagrerasScores = [
+    [ARTICLE_SAGRERAS_SLUG, strings.artSagrerasH1],
+    [ARTICLE_SAGRERAS_SEGUNDAS_SLUG, strings.artSagreras2H1],
+  ];
   const otherScores = [
     [ARTICLE_AGUADO_SLUG, strings.artAguadoH1],
-    [ARTICLE_SAGRERAS_SLUG, strings.artSagrerasH1],
     [ARTICLE_BARRIOS_SLUG, strings.artBarriosH1],
   ];
   const menuLinks = function (pages) {
@@ -2546,6 +2553,7 @@ function siteMenu(strings, locale, file) {
     scoreGroup(strings.menuScoresCarcassi, carcassiScores) +
     scoreGroup(strings.menuScoresSor, sorScores) +
     scoreGroup(strings.menuScoresGiuliani, giulianiScores) +
+    scoreGroup(strings.menuScoresSagreras, sagrerasScores) +
     scoreGroup(strings.menuScoresOther, otherScores);
   return (
     '<details class="site-menu"><summary aria-label="' +
@@ -2794,7 +2802,7 @@ addSlugPages([NINTH_SLUG, DIM_SLUG, NOTE_FINDER_SLUG, SIXTHS_SLUG]);
 addSlugPages([TAB_EDITOR_SLUG], ["0.7", "0.6"]);
 addSlugPages([SCORE_EDITOR_SLUG], ["0.8", "0.7"]);
 addSlugPages([PRIVACY_SLUG], ["0.3", "0.3"]);
-addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
+addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
 addSlugPages(
   ALL_PICKING_PAGES.map(function (page) {
     return page.slug;

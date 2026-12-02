@@ -28,6 +28,7 @@ const ARTICLE_SUITES = {
   'articles-valses': articleSuite(/^src\/site\/articles\/carcassi-(valses|progresivas)\//, /^scripts\/carcassi-progresivas\//, /^scripts\/lib\/article-carcassi-(preludes|progressive)\.js$/, /^test\/articles-valses\./),
   'articles-aguado': articleSuite(/^src\/site\/articles\/aguado\//, /^scripts\/aguado\//, /^scripts\/lib\/article-aguado\.js$/, /^test\/articles-aguado\./),
   'articles-sagreras': articleSuite(/^src\/site\/articles\/sagreras-lecciones\//, /^scripts\/sagreras\//, /^scripts\/lib\/article-sagreras\.js$/, /^test\/articles-sagreras\./),
+  'articles-sagreras-segundas': articleSuite(/^src\/site\/articles\/sagreras-segundas-lecciones\//, /^scripts\/sagreras-segundas\//, /^scripts\/lib\/article-sagreras\.js$/, /^test\/articles-sagreras-segundas\./),
   'articles-sor': articleSuite(/^src\/site\/articles\/sor\//, /^scripts\/sor\//, /^scripts\/lib\/article-sor(-collection)?\.js$/, /^test\/articles-sor\./),
   'articles-sor-op44': articleSuite(/^src\/site\/articles\/sor-op44\//, /^scripts\/sor\//, /^scripts\/lib\/article-sor(-collection|-op44)\.js$/, /^test\/articles-sor-op44\./),
   'articles-sor-estudios': articleSuite(/^src\/site\/articles\/sor-(estudios|op6)\//, /^scripts\/sor\//, /^scripts\/lib\/article-sor(-collection|-estudios|-op6)\.js$/, /^test\/articles-sor-estudios\./),
