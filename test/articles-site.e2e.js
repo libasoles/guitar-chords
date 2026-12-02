@@ -16,8 +16,8 @@ run('articles-site', async ({ DIST, BASE_URL }) => {
     assert.ok(!/href="[^"]*(articulo|article)/.test(outsideMenu), file + ' enlaza a los articulos fuera del menu');
     const menu = html.match(/<details class="site-menu">[\s\S]*?<\/details>/)?.[0] || '';
     const scoreLabels = locale === 'en'
-      ? ['Carcassi', 'Sor', 'Giuliani', 'Other methods']
-      : ['Carcassi', 'Sor', 'Giuliani', 'Otros métodos'];
+      ? ['Carcassi', 'Sor', 'Giuliani', 'Sagreras', 'Other methods']
+      : ['Carcassi', 'Sor', 'Giuliani', 'Sagreras', 'Otros métodos'];
     scoreLabels.forEach((label) => {
       assert.ok(menu.includes('>' + label + '</p>'), file + ' no incluye el separador "' + label + '"');
     });

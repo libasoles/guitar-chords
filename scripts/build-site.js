@@ -2521,10 +2521,12 @@ function siteMenu(strings, locale, file) {
     [ARTICLE_GIULIANI_SLUG, strings.artGiulianiH1],
     [ARTICLE_GIULIANI_ARPEGIOS_SLUG, strings.artGiulianiArpegiosH1],
   ];
-  const otherScores = [
-    [ARTICLE_AGUADO_SLUG, strings.artAguadoH1],
+  const sagrerasScores = [
     [ARTICLE_SAGRERAS_SLUG, strings.artSagrerasH1],
     [ARTICLE_SAGRERAS_SEGUNDAS_SLUG, strings.artSagreras2H1],
+  ];
+  const otherScores = [
+    [ARTICLE_AGUADO_SLUG, strings.artAguadoH1],
     [ARTICLE_BARRIOS_SLUG, strings.artBarriosH1],
   ];
   const menuLinks = function (pages) {
@@ -2551,6 +2553,7 @@ function siteMenu(strings, locale, file) {
     scoreGroup(strings.menuScoresCarcassi, carcassiScores) +
     scoreGroup(strings.menuScoresSor, sorScores) +
     scoreGroup(strings.menuScoresGiuliani, giulianiScores) +
+    scoreGroup(strings.menuScoresSagreras, sagrerasScores) +
     scoreGroup(strings.menuScoresOther, otherScores);
   return (
     '<details class="site-menu"><summary aria-label="' +
