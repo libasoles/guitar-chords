@@ -1,4 +1,46 @@
 {
- "19": {"segno": [1], "words_end": {"16": ["Fine"], "25": ["D.S. al Fine"]}},
- "42": {"words_end": {"16": ["Fine"], "25": ["D.C. al Fine"]}, "repeat_start": [17], "repeat_end": [24], "endings": {"24": "1", "25": "2"}}
+ "19": {
+  "segno": [
+   1
+  ],
+  "words_end": {
+   "16": [
+    "Fine"
+   ],
+   "25": [
+    "D.S. al Fine"
+   ]
+  }
+ },
+ "42": {
+  "words_end": {
+   "16": [
+    "Fine"
+   ],
+   "25": [
+    "D.C. al Fine"
+   ]
+  },
+  "repeat_start": [
+   17
+  ],
+  "repeat_end": [
+   24
+  ],
+  "endings": {
+   "24": "1",
+   "25": "2"
+  }
+ },
+ "44": {
+  "durations": {
+   "48": [
+    [
+     "down",
+     2,
+     "1/2"
+    ]
+   ]
+  }
+ }
 }

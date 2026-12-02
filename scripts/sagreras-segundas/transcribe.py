@@ -23,7 +23,11 @@ import gp_read as R  # noqa: E402
 
 DIVISIONS = 48
 SOURCES = os.path.join(HERE, 'sources')
-SKIP = {44: 'armonicos artificiales (A.H.) en los compases 48-55: el motor no los representa en la TAB'}
+SKIP = {}
+# Lecciones con armonicos artificiales (A.H.), que la TAB no escribe: se omite el rombo y queda la nota pisada.
+ARTIFICIAL_HARMONICS = {44}
+# Lecciones en Drop D (6.a en re), segun el encabezado de la edicion.
+DROP_D = {44}
 TYPES = {F(4): 'whole', F(2): 'half', F(1): 'quarter', F(1, 2): 'eighth', F(1, 4): '16th', F(1, 8): '32nd',
          F(1, 16): '64th'}
 AUTHOR = 'Julio Salvador Sagreras'
@@ -261,7 +265,8 @@ def run(numbers, write):
             continue
         warnings = []
         try:
-            measures = R.read_lesson(doc, pages[n], warnings)
+            measures = R.read_lesson(doc, pages[n], warnings, drop_harmonic_heads=n in ARTIFICIAL_HARMONICS,
+                                     durations=fixes_all.get(str(n), {}).get('durations'), drop_d=n in DROP_D)
             problems = R.check(measures)
             if problems:
                 raise R.ReadError('; '.join(problems))

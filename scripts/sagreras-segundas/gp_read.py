@@ -360,7 +360,7 @@ def note_from(t, letter, octave, natural, h):
             'string': t['string'], 'fret': t['fret'], 'tied': t['tied'], 'midi': t['midi']}
 
 
-def attach_tab(events, digits, staff, warnings=None):
+def attach_tab(events, digits, staff, warnings=None, drop_harmonic_heads=False):
     """Pone cuerda y traste en cada cabeza: la cifra de la TAB de su columna cuya altura corresponde a la cabeza.
     1) misma altura (a dos semitonos o menos); 2) si la notacion y la TAB no coinciden, la cifra libre de la columna
     (manda la TAB, y se avisa); 3) sin cifra: continuacion de una ligadura (`resolve_ties`)."""
@@ -410,6 +410,8 @@ def attach_tab(events, digits, staff, warnings=None):
                 note = by_head[id(h)]
                 shared = any(id(h) in map(id, o['heads']) for o in plain if o is not e and plain.index(o) < plain.index(e))
                 e['notes'].append(dict(note, shared=True) if shared else note)
+            elif drop_harmonic_heads and 'harm' in h.kind:
+                continue  # armonico artificial: la TAB solo trae la nota pisada, que ya tiene su cabeza
             else:
                 letter, octave, natural = head_pitch(h, staff)
                 # Continuacion de una ligadura: Guitar Pro no repite la cifra (se resuelve en `resolve_ties`).
@@ -566,7 +568,16 @@ def split_voices(events, length, staff_mid, partial=False, brackets=()):
         f"{e['cx']:.0f}:{e['dur']}{'r' if e['rest'] else ('^' if e['up'] else 'v')}" for e in sorted(events, key=lambda e: e['cx'])))
 
 
-def read_lesson(doc, pages, warnings=None):
+def apply_durations(events, fixes):
+    """Correcciones a mano: [direccion ('up'/'down'), orden de la nota en esa direccion (desde 1), figura 'n/d']."""
+    for direction, order, value in fixes:
+        notes = sorted([e for e in events if not e['rest'] and e['up'] is (direction == 'up')], key=lambda e: e['x'])
+        e = notes[order - 1]
+        e['dur'] = e['base'] = e['nominal'] = F(value)
+        e['dot'] = None
+
+
+def read_lesson(doc, pages, warnings=None, drop_harmonic_heads=False, durations=None, drop_d=False):
     measures = []
     warnings = [] if warnings is None else warnings
     time = None
@@ -576,7 +587,7 @@ def read_lesson(doc, pages, warnings=None):
         fills, strokes = G.page_glyphs(page)
         for system in G.staves(strokes):
             bars = G.barlines(strokes, fills, system)
-            digits = G.tab_digits(page, system)
+            digits = G.tab_digits(page, system, G.OPEN_DROP_D if drop_d else G.OPEN)
             brackets = G.tuplet_brackets(strokes, system)
             bounds = bars
             if not bounds or bounds[0] - system['x0'] > 5:
@@ -604,8 +615,12 @@ def read_lesson(doc, pages, warnings=None):
                 mdigits = [t for t in digits if x0 < t['x'] < x1]
                 if not events and not mdigits:
                     continue
+                pickup = 1 if measures and measures[0]['total'] < measures[0]['length'] else 0
+                fix = (durations or {}).get(str(len(measures) + 1 - pickup))
+                if fix:
+                    apply_durations(events, fix)
                 try:
-                    attach_tab(events, mdigits, system['staff'], warnings)
+                    attach_tab(events, mdigits, system['staff'], warnings, drop_harmonic_heads)
                     voices, total = split_voices(events, length, system['staff'][2], partial=True,
                                                  brackets=[b for b in brackets if x0 - 3 < b[0] < x1])
                 except ReadError as e:

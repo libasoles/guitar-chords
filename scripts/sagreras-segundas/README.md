@@ -1,6 +1,6 @@
 # Segundas lecciones de Sagreras (libro 2 de *Las lecciones de guitarra*)
 
-Página: `/partituras/segundas-lecciones-de-sagreras`. Una tarjeta por lección (1–43), con vista previa, partitura
+Página: `/partituras/segundas-lecciones-de-sagreras`. Una tarjeta por lección (1–44), con vista previa, partitura
 completa con TAB en un modal y descarga en PDF. El catálogo es `scripts/lib/article-sagreras.js` (`.segundas`), el mismo
 módulo que las primeras lecciones.
 
@@ -32,8 +32,10 @@ cuerda y traste).
 
 ## Límites
 
-- La lección 44 queda fuera: termina con armónicos artificiales (A.H.), que el motor no escribe en la TAB. Además, en un
-  acorde de la página 72 la notación y la TAB de la edición no coinciden.
+- La lección 44 está en Drop D (6.ª en re: `DROP_D` en `transcribe.py` y `build.py`) y termina con armónicos
+  artificiales (A.H.), que la TAB no escribe: se omite el rombo (altura sonante) y queda la nota pisada con su cifra
+  (`ARTIFICIAL_HARMONICS`). En su compás 48 la edición dibuja el bajo como negra con puntillo, que excede el 2/4; el
+  libro impreso trae una corchea (`pieces.json`, `durations`).
 - Las notas de adorno van en la notación pero no en la TAB: el motor las quita, y reponerlas (se probó) las encima a las
   cifras de su columna, porque Verovio no les da espacio en la TAB.
 - No se leen las digitaciones, las cejillas ni los textos de la edición (tempo, carácter).
@@ -43,5 +45,5 @@ cuerda y traste).
 
 ## Cotejo
 
-Se compararon las 43 lecciones generadas con el PDF de Marieh, página por página. El escaneo de la edición Muzyka
+Se compararon las lecciones generadas con el PDF de Marieh, página por página. El escaneo de la edición Muzyka
 (`segundas-lecciones-escaneo.pdf`) queda para dudas sobre el texto del libro.

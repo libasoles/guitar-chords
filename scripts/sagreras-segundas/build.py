@@ -35,6 +35,7 @@ PREFIX = 'second-lesson-'  # distinto del libro 1: el fingerprinting renombra lo
 PER_ROW = {}
 PDF_OVERRIDES = {}
 SCALES = book1.SCALES
+DROP_D = {44}  # 6.a en re (ver transcribe.py)
 FOOTER_MARGIN = 200  # decimas de mm, como las opciones de Verovio
 
 
@@ -190,7 +191,8 @@ def build(number):
     with tempfile.TemporaryDirectory() as tmp:
         extract.patch_engine(tabify)
         prepared = os.path.join(tmp, 'prepared')
-        result = tabify.prepare(source, 'musicxml', 'standard', prepared, per_row=PER_ROW.get(number, 4), arpeggio=False,
+        tuning = 'dropd' if number in DROP_D else 'standard'
+        result = tabify.prepare(source, 'musicxml', tuning, prepared, per_row=PER_ROW.get(number, 4), arpeggio=False,
                                 repair_voices=False)
         if result['dropped']:
             # La sugerencia del motor no se usa (la TAB es la de la fuente); solo se avisa.
@@ -212,7 +214,7 @@ def build(number):
             tabify.PDF_OPTIONS = {**base_options, **level}
             exported = os.path.join(tmp, f"export-{level['scale']}")
             tabify.export(os.path.join(prepared, tabify.NORMALIZED_NAME), os.path.join(prepared, tabify.SUGGESTION_NAME),
-                          tabs, 'standard', exported, title=title_of(number), subtitle=AUTHOR)
+                          tabs, tuning, exported, title=title_of(number), subtitle=AUTHOR)
             pages = len(PdfReader(os.path.join(exported, 'score.pdf')).pages)
             if best is None or pages < best[0]:
                 best = (pages, level, exported)
@@ -223,7 +225,7 @@ def build(number):
         extract.write_preview(number, prepared, exported)
         with open(os.path.join(exported, 'score.musicxml'), encoding='utf-8') as f:
             xml = f.read()
-        extract.write_pages(number, xml)
+        extract.write_pages(number, xml, tabify.TUNINGS[tuning])
         os.makedirs(OUT_DIR, exist_ok=True)
         base = os.path.join(OUT_DIR, file_base(number))
         xml = re.sub(r'\s*<encoding>.*?</encoding>', '', xml, flags=re.S)

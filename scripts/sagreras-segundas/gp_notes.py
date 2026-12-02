@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SOURCE_REL = os.path.join('resources', 'sagreras', 'segundas-lecciones', 'fuentes', 'segundas-lecciones-marieh.pdf')
 
 OPEN = [64, 59, 55, 50, 45, 40]  # cuerdas 1-6, alturas sonantes
+OPEN_DROP_D = [64, 59, 55, 50, 45, 38]
 TAB_FONT = 'GuitarPro6Jazz'
 HARMONIC_SHIFT = {12: 12, 7: 19, 19: 19, 5: 24, 24: 24, 4: 28, 9: 28, 16: 28, 3: 31}  # semitonos sobre la cuerda al aire
 
@@ -177,7 +178,7 @@ def barlines(strokes, fills, system):
     return cluster(xs, 3)
 
 
-def tab_digits(page, system):
+def tab_digits(page, system, opens=OPEN):
     """Cifras de la TAB: [{x, string (1-6), fret, tied}] (entre parentesis = ligadura de prolongacion)."""
     tab = system['tab']
     gap = (tab[-1] - tab[0]) / 5
@@ -227,7 +228,7 @@ def tab_digits(page, system):
     for t in out:
         # Altura escrita (clave de sol octava baja). Un armonico natural <N> suena el parcial de ese traste.
         shift = HARMONIC_SHIFT.get(t['fret'], t['fret']) if t['harmonic'] else t['fret']
-        t['midi'] = OPEN[t['string'] - 1] + shift + 12
+        t['midi'] = opens[t['string'] - 1] + shift + 12
     return out
 
 

@@ -170,7 +170,7 @@ def write_preview(number, prepared, exported):
 PAGES_DIR = os.path.join(PREVIEW_DIR, "full")
 
 
-def write_pages(number, xml):
+def write_pages(number, xml, tuning=None):
     """Every page of the downloadable PDF as an SVG (`full/prelude-NN-pP.svg`), same layout and post-processing
     as `tabify.build_output`. The site shows them in the full-screen modal instead of the PDF."""
     import tabify
@@ -186,7 +186,7 @@ def write_pages(number, xml):
     for page in range(1, toolkit.getPageCount() + 1):
         svg = toolkit.renderToSVG(page)
         if page == 1:
-            svg = tabify.style_header(tabify.add_string_names(svg, tabify.string_names(tabify.STANDARD_TUNING)))
+            svg = tabify.style_header(tabify.add_string_names(svg, tabify.string_names(tuning or tabify.STANDARD_TUNING)))
         svg = tabify.mark_harmonic_frets(tabify.drop_brace(tabify.draw_tab_clef(tabify.drop_tab_meter(svg))))
         svg = svg.replace("</svg>", tabify.HIDE_TAB_RHYTHM + "</svg>", 1)
         svg = re.sub(r'\sdata-id="[^"]*"', "", svg)
