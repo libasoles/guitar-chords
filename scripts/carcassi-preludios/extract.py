@@ -158,7 +158,7 @@ def write_preview(number, prepared, exported):
     toolkit.select({"measureRange": f"1-{last}"})
     toolkit.redoLayout()
     svg = toolkit.renderToSVG(1)
-    svg = drop_tab_tuplets(tabify.drop_brace(tabify.draw_tab_clef(tabify.drop_tab_meter(svg))))
+    svg = drop_tab_tuplets(tabify.mark_harmonic_frets(tabify.drop_brace(tabify.draw_tab_clef(tabify.drop_tab_meter(svg)))))
     svg = svg.replace('font-family="Times, serif"', f'font-family="{SANS}"', 1)
     svg = svg.replace("</svg>", tabify.HIDE_TAB_RHYTHM + "</svg>", 1)
     svg = re.sub(r'\sdata-id="[^"]*"', "", svg)
@@ -187,7 +187,7 @@ def write_pages(number, xml):
         svg = toolkit.renderToSVG(page)
         if page == 1:
             svg = tabify.style_header(tabify.add_string_names(svg, tabify.string_names(tabify.STANDARD_TUNING)))
-        svg = tabify.drop_brace(tabify.draw_tab_clef(tabify.drop_tab_meter(svg)))
+        svg = tabify.mark_harmonic_frets(tabify.drop_brace(tabify.draw_tab_clef(tabify.drop_tab_meter(svg))))
         svg = svg.replace("</svg>", tabify.HIDE_TAB_RHYTHM + "</svg>", 1)
         svg = re.sub(r'\sdata-id="[^"]*"', "", svg)
         with open(os.path.join(PAGES_DIR, f"{SCORE_PREFIX}{number:02d}-p{page}.svg"), "w", encoding="utf-8") as f:

@@ -108,7 +108,7 @@ async function checkCollection(env, spec) {
         await steps.nth(1).click();
         const second = page.locator('.modal-full:popover-open');
         assert.equal(await second.count(), 1);
-        assert.equal(await second.getAttribute('id'), 'sagreras-score-' + published[1].number);
+        assert.equal(await second.getAttribute('id'), (spec.idPrefix || 'sagreras-score-') + published[1].number);
         assert.equal(await second.locator('.modal-step').nth(0).isDisabled(), false);
         assert.equal(await second.locator('.modal-step').nth(1).isDisabled(), published.length < 3);
       }
@@ -177,7 +177,7 @@ async function checkLateralNav({ base, context, page }, slug, locales = ['es', '
     await modal.locator('.modal-close').click();
     await page.setViewportSize({ width: 375, height: 800 });
     await page.evaluate((id) => document.getElementById(id).showPopover(), ids[0]);
-    assert.equal(await steps.first().isVisible(), slug === 'articulo-lecciones-sagreras');
+    assert.equal(await steps.first().isVisible(), ['articulo-lecciones-sagreras', 'articulo-segundas-lecciones-sagreras'].includes(slug));
     await page.keyboard.press('Escape');
   }
 }
