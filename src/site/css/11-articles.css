@@ -435,6 +435,18 @@ html:has(.articles-section) {
   top: calc(4.43cqw - 1.125rem);
   margin-left: -0.28rem;
 }
+/* The bookmark is also larger in the viewer; its glyph starts 5/24 inside its box, hence the negative margin. */
+.modal-pages > .editor-marks .editor-mark-bookmark svg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.modal-pages > .editor-marks:has(.editor-mark-bookmark) {
+  align-items: center;
+  top: calc(4.43cqw - 1.125rem);
+}
+.modal-pages > .editor-marks .editor-mark-bookmark:first-child {
+  margin-left: -0.47rem;
+}
 .modal-page {
   display: block;
   width: 100%;
