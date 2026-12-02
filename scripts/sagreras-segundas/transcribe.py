@@ -6,7 +6,7 @@
 La fuente lleva alturas escritas (clave de sol), duraciones, voces, plicas, barras, tresillos, ligaduras, notas de
 adorno, armonicos y la cuerda y el traste de la TAB de la edicion en <technical> de cada nota: build.py publica esa
 TAB tal cual, sin recalcularla. Solo escribe una leccion si todos sus compases suman su cifra (salvo anacrusa y
-cierre). Correcciones a mano en pieces.json.
+cierre). Correcciones a mano en pieces.json, incluidas las cejillas (`barres`: tramos de backend/engine/barres.py).
 """
 import json
 import os
@@ -20,6 +20,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gp_notes as G  # noqa: E402
 import gp_read as R  # noqa: E402
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'backend', 'engine'))
+import barres as barre_marks  # noqa: E402
 
 DIVISIONS = 48
 SOURCES = os.path.join(HERE, 'sources')
@@ -271,6 +274,8 @@ def run(numbers, write):
             if problems:
                 raise R.ReadError('; '.join(problems))
             xml = to_xml(n, measures, fixes_all.get(str(n), {}))
+            if fixes_all.get(str(n), {}).get('barres'):
+                xml = barre_marks.inject(xml, fixes_all[str(n)]['barres'])
         except R.ReadError as e:
             print(n, 'ERROR', e)
             failed.append(n)

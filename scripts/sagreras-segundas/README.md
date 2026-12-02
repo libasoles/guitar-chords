@@ -38,7 +38,8 @@ cuerda y traste).
   libro impreso trae una corchea (`pieces.json`, `durations`).
 - Las notas de adorno van en la notación pero no en la TAB: el motor las quita, y reponerlas (se probó) las encima a las
   cifras de su columna, porque Verovio no les da espacio en la TAB.
-- No se leen las digitaciones, las cejillas ni los textos de la edición (tempo, carácter).
+- No se leen las digitaciones, las cejillas ni los textos de la edición (tempo, carácter). Las cejillas se agregan a mano
+  en `pieces.json` (`barres`, tramos de `backend/engine/barres.py`) y `transcribe.py` las escribe en la fuente.
 - music21 da a un acorde la ligadura de cualquiera de sus notas y el motor (`build_columns`) toma entonces por
   continuación una nota nueva que suena junto a otra ligada; `build.py` lo evita durante su ejecución
   (`chord_ties_per_note`). El defecto sigue en el motor para las demás colecciones.

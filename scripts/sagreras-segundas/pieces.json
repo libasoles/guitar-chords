@@ -1,4 +1,22 @@
 {
+ "6": {
+  "barres": [
+   {
+    "bar": 9,
+    "at": 0,
+    "fret": 2,
+    "strings": 3,
+    "end_bar": 11,
+    "end_at": 0
+   },
+   {
+    "bar": 18,
+    "at": 0,
+    "fret": 4,
+    "strings": 3
+   }
+  ]
+ },
  "19": {
   "segno": [
    1
