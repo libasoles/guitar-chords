@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
 const { playwrightExecutablePath } = require('../scripts/lib/chrome-path');
 const { serveStatic } = require('../scripts/lib/static-server');
 const { pagePath } = require('../scripts/lib/slugs');
+const { readScoreStorage } = require('./score-storage-helpers');
 
 // "I" in the sheet-music viewer hands the score's MusicXML to /partitura: it opens with its published TAB showing.
 (async () => {
@@ -32,6 +33,17 @@ const { pagePath } = require('../scripts/lib/slugs');
     // Strings read e, B, G, D, A, E. The first note is D4 on string 2, fret 3 as published; recalculating
     // would finger it on the open D string, leaving the B row to start at a later note.
     assert.equal(cells[cells.indexOf('B') + 1], '3', 'the published fingering is kept');
+
+    // Sagreras publishes sounding pitches under a plain G clef: the editor gets the guitar's octave-down clef.
+    const lesson = fs.readFileSync(path.join(__dirname, '..', 'downloads', 'sagreras-lecciones', 'Lesson 01 - Julio Salvador Sagreras.musicxml'), 'utf8');
+    assert.ok(!lesson.includes('clef-octave-change'), 'the fixture declares a plain G clef');
+    await page.evaluate((x) => sessionStorage.setItem('partitura.handoff', JSON.stringify({ name: 'sagreras.musicxml', xml: x })), lesson);
+    await page.goto(base + pagePath('partitura', 'es'));
+    await page.locator('.score-tab').first().waitFor();
+    await page.waitForTimeout(500);
+    const lessonTab = (await readScoreStorage(page)).scores.find((score) => score.title === 'Lesson 1');
+    assert.ok(lessonTab, 'the lesson opens in a tab');
+    assert.equal(lessonTab.clef, 'guitar', 'the G clef is an octave lower');
     console.log('ok score handoff');
   } finally {
     if (browser) await browser.close();

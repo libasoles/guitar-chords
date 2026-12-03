@@ -1,6 +1,15 @@
 // Host adapter: the editor logic comes from Partitura; controls stay in the sidebar.
 import { startEditor } from 'partitura/editor';
 
+// Guitar sounds an octave below the treble staff. The published scores carry sounding pitches (open string 6
+// is E2), but many declare a plain G clef; mark those G clefs as octave-down so the notes sit on the staff.
+function guitarClef(xml) {
+  return xml.replace(/<clef\b[^>]*>[\s\S]*?<\/clef>/g, (clef) =>
+    /<sign>\s*G\s*<\/sign>/.test(clef) && /<line>\s*2\s*<\/line>/.test(clef) && !/<clef-octave-change>/.test(clef)
+      ? clef.replace(/<\/clef>$/, '<clef-octave-change>-1</clef-octave-change></clef>')
+      : clef);
+}
+
 // The score viewer ("I" key in the sheet-music pages) leaves its MusicXML in sessionStorage; open it as a new tab.
 // The editor reads the published TAB staff itself, so the original fingering comes along with TAB showing.
 async function openHandoff(actions) {
@@ -11,7 +20,7 @@ async function openHandoff(actions) {
   } catch (e) { return; }
   if (!handoff || typeof handoff.xml !== 'string') return;
   await actions.ready;
-  actions.loadFile(new File([handoff.xml], String(handoff.name || 'score.musicxml'), { type: 'application/vnd.recordare.musicxml+xml' }));
+  actions.loadFile(new File([guitarClef(handoff.xml)], String(handoff.name || 'score.musicxml'), { type: 'application/vnd.recordare.musicxml+xml' }));
 }
 
 function bindActions(actions) {
