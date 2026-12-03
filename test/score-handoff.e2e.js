@@ -34,16 +34,20 @@ const { readScoreStorage } = require('./score-storage-helpers');
     // would finger it on the open D string, leaving the B row to start at a later note.
     assert.equal(cells[cells.indexOf('B') + 1], '3', 'the published fingering is kept');
 
-    // Sagreras publishes sounding pitches under a plain G clef: the editor gets the guitar's octave-down clef.
-    const lesson = fs.readFileSync(path.join(__dirname, '..', 'downloads', 'sagreras-lecciones', 'Lesson 01 - Julio Salvador Sagreras.musicxml'), 'utf8');
+    // Sagreras publishes the notation staff as printed, written an octave up under a plain G clef (the first note,
+    // G string fret 2, is written A4). The editor's guitar clef holds sounding pitches, so it gets A3 under the 8.
+    const lesson = fs.readFileSync(path.join(__dirname, '..', 'downloads', 'sagreras-segundas-lecciones', 'Lesson 04 - Julio Salvador Sagreras.musicxml'), 'utf8');
     assert.ok(!lesson.includes('clef-octave-change'), 'the fixture declares a plain G clef');
+    assert.match(lesson, /<step>A<\/step>\s*<octave>4<\/octave>/, 'the fixture opens on a written A4');
     await page.evaluate((x) => sessionStorage.setItem('partitura.handoff', JSON.stringify({ name: 'sagreras.musicxml', xml: x })), lesson);
     await page.goto(base + pagePath('partitura', 'es'));
     await page.locator('.score-tab').first().waitFor();
     await page.waitForTimeout(500);
-    const lessonTab = (await readScoreStorage(page)).scores.find((score) => score.title === 'Lesson 1');
+    const lessonTab = (await readScoreStorage(page)).scores.find((score) => score.title === 'Lesson 4');
     assert.ok(lessonTab, 'the lesson opens in a tab');
     assert.equal(lessonTab.clef, 'guitar', 'the G clef is an octave lower');
+    const firstNote = lessonTab.rows.flat(2).find((ev) => !ev.rest);
+    assert.equal(firstNote.n, 7 * 4 + 5, 'the first note is the sounding A3');
     console.log('ok score handoff');
   } finally {
     if (browser) await browser.close();
