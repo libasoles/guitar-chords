@@ -19,7 +19,7 @@ const STOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const vendorUrl = (file) => new URL(file, new URL('/assets/vendor/', location.origin)).href;
 const scores = new Map(); // MusicXML url -> parsed score (promise)
 let player = null;
-let session = null; // { modal, bar, score, tempo (slider), track, playing (tempo of the scheduled track) }
+let session = null; // { modal, bar, url, score, tempo (slider), moved, track, playing (tempo of the scheduled track) }
 let token = 0;
 
 function scoreFor(url) {
@@ -34,6 +34,26 @@ function scoreFor(url) {
 
 function clampTempo(tempo) {
   return Math.max(MIN_TEMPO, Math.min(MAX_TEMPO, Math.round(tempo)));
+}
+
+// The tempo chosen with the slider is remembered per score (by its MusicXML url) for the next time it plays.
+const tempoKey = (url) => 'score-tempo:' + new URL(url, location.href).pathname;
+
+function savedTempo(url) {
+  try {
+    const value = Number(localStorage.getItem(tempoKey(url)));
+    return value ? clampTempo(value) : null;
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveTempo(url, tempo) {
+  try {
+    localStorage.setItem(tempoKey(url), String(tempo));
+  } catch (error) {
+    // Storage blocked or full: the tempo just is not remembered.
+  }
 }
 
 function prepare(score, tempo) {
@@ -85,19 +105,20 @@ async function start(modal, context, labels) {
   const link = modal.querySelector('a.modal-download');
   if (!link) return;
   const mine = ++token;
+  const url = link.getAttribute('href').replace(/\.pdf$/i, '.musicxml');
+  const saved = savedTempo(url);
   const node = bar(modal, labels);
   node.hidden = false;
   node.setAttribute('data-loading', '');
-  session = { modal, bar: node, score: null, tempo: DEFAULT_TEMPO, track: null };
-  showTempo(node, DEFAULT_TEMPO);
+  session = { modal, bar: node, url, score: null, tempo: saved || DEFAULT_TEMPO, moved: false, track: null };
+  showTempo(node, session.tempo);
   try {
     player ||= createPlayer(context, vendorUrl, () => { if (session && session.track) hide(); });
-    const score = await scoreFor(link.getAttribute('href').replace(/\.pdf$/i, '.musicxml'));
+    const score = await scoreFor(url);
     if (mine !== token) return;
-    const tempo = session.tempo !== DEFAULT_TEMPO ? session.tempo : clampTempo(score.tempo || DEFAULT_TEMPO);
+    if (!saved && !session.moved) session.tempo = clampTempo(score.tempo || DEFAULT_TEMPO);
     session.score = score;
-    session.tempo = tempo;
-    showTempo(node, tempo);
+    showTempo(node, session.tempo);
     // The slider may move while the samples download: start at whatever it shows by then.
     let track;
     do {
@@ -122,6 +143,8 @@ async function setTempo(value) {
   const tempo = clampTempo(value);
   if (tempo === session.tempo) return;
   session.tempo = tempo;
+  session.moved = true;
+  saveTempo(session.url, tempo);
   showTempo(session.bar, tempo);
   if (!session.track) return;
   const mine = token;

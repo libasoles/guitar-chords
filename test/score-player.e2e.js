@@ -101,6 +101,13 @@ function fakeSamples() {
     await page.keyboard.press('Space');
     await bar.waitFor();
     await page.waitForFunction((n) => window.__audio.started > n, again);
+    assert.equal(await modal.locator('.modal-player-tempo output').innerText(), '♩ = 160', 'plays again at the chosen tempo');
+    // ...remembered per score in localStorage.
+    const saved = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('score-tempo:'))
+      .map((key) => [key, localStorage.getItem(key)]));
+    assert.equal(saved.length, 1, 'one tempo saved');
+    assert.match(saved[0][0], /\.musicxml$/, 'keyed by the score');
+    assert.equal(saved[0][1], '160');
     await modal.locator('.modal-player-stop').click();
     await bar.waitFor({ state: 'hidden' });
     assert.equal(await live(), 0, 'stop button silences');
