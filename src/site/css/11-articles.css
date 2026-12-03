@@ -593,6 +593,66 @@ html:has(.articles-section) {
   width: 1.2rem;
   height: 1.2rem;
 }
+/* Player bar (Space, src/site/score-player.js): covers the modal footer while the score sounds. */
+.modal-player {
+  position: absolute;
+  inset: -1px 0 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.8rem var(--modal-gutter, max(1.5rem, 3vw));
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.modal-player[hidden] {
+  display: none;
+}
+.modal-player-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--brand-blue);
+  border-radius: 4px;
+  background: var(--brand-blue);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.modal-player-stop:hover {
+  border-color: var(--brand-blue-dark);
+  background: var(--brand-blue-dark);
+}
+.modal-player-stop svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.modal-player-tempo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #767676;
+}
+.modal-player-tempo input {
+  width: min(16rem, 40vw);
+  accent-color: var(--brand-blue);
+}
+.modal-player-tempo output {
+  min-width: 4.5rem;
+  color: var(--ink, #222);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+/* Samples still downloading: the tempo readout pulses. */
+.modal-player[data-loading] output {
+  animation: modal-player-wait 1s ease-in-out infinite alternate;
+}
+@keyframes modal-player-wait { to { opacity: 0.3; } }
 body:has(.modal-full:popover-open) {
   overflow: hidden;
 }

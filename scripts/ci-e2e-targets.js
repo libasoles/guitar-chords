@@ -182,6 +182,13 @@ const SUITES = {
       /^test\/score-tab-pdf\./,
     ],
   },
+  'score-player': {
+    build: 'site',
+    paths: [
+      /^src\/site\/score-player\./,
+      /^test\/score-player\./,
+    ],
+  },
   extensions: {
     build: 'ext',
     paths: [

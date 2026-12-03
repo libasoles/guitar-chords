@@ -1323,7 +1323,27 @@ const MODAL_HASH_SCRIPT = (locale) =>
   "sessionStorage.setItem('partitura.handoff',JSON.stringify({name:name,xml:xml}));" +
   "location.href=" + JSON.stringify(pagePath("partitura", locale)) + ";" +
   "}).catch(function(){});});" +
+  // Space plays the open score with guitar sound, or stops it (src/site/score-player.js, imported on first use).
+  // Captured before a focused button sees it, so Space never re-toggles a popover; keyup is swallowed too.
+  "var player,audio;" +
+  "function spaceTarget(e){if(e.key!==' '||e.ctrlKey||e.metaKey||e.altKey)return null;" +
+  "var t=e.target;if(t&&(t.isContentEditable||/^(TEXTAREA|SELECT)$/.test(t.tagName)||" +
+  "(t.tagName==='INPUT'&&t.type!=='range')))return null;" +
+  "return document.querySelector('.modal-full:popover-open');}" +
+  "document.addEventListener('keyup',function(e){if(spaceTarget(e))e.preventDefault();},true);" +
+  "document.addEventListener('keydown',function(e){var open=spaceTarget(e);" +
+  "if(!open||!open.querySelector('a.modal-download'))return;e.preventDefault();e.stopPropagation();if(e.repeat)return;" +
+  "try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(err){return;}" +
+  "player=player||import('/assets/score-player.js');" +
+  "player.then(function(m){m.toggle(open,audio," + JSON.stringify(PLAYER_LABELS[locale] || PLAYER_LABELS.en) + ");})" +
+  ".catch(function(){player=null;});},true);" +
   "})();</script>";
+
+const PLAYER_LABELS = {
+  es: { player: "Reproductor", stop: "Detener", tempo: "Tempo" },
+  en: { player: "Player", stop: "Stop", tempo: "Tempo" },
+  pt: { player: "Reprodutor", stop: "Parar", tempo: "Andamento" },
+};
 
 // Render a page of the articles section. These pages live one level deeper
 // (/articulos/x, /en/articles/x), so they load assets from the domain root.
@@ -2036,6 +2056,21 @@ copyFile(
 });
 const { buildEditor } = await import("partitura/build");
 await buildEditor({ entryPoint: path.join(SRC_SITE, "score-editor.js"), outdir: ASSETS_DIST });
+// Space-bar player of the score modals: Partitura's model, MusicXML reader and playback engine (the samples are the
+// vendor/audio files buildEditor just published). The engine is not a package export, so it is aliased by path.
+require("esbuild").buildSync({
+  entryPoints: [path.join(SRC_SITE, "score-player.js")],
+  outfile: path.join(ASSETS_DIST, "score-player.js"),
+  bundle: true,
+  minify: !DEV,
+  format: "esm",
+  platform: "browser",
+  alias: {
+    "partitura-playback": path.join(
+      path.dirname(require.resolve("partitura/model")), "..", "src", "client", "score-playback.js",
+    ),
+  },
+});
 require("esbuild").buildSync({
   entryPoints: [path.join(SRC_SITE, "toast.js")],
   outfile: path.join(ASSETS_DIST, "toast.js"),
