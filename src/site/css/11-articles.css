@@ -435,14 +435,19 @@ html:has(.articles-section) {
   top: calc(4.43cqw - 1.125rem);
   margin-left: -0.28rem;
 }
-/* The bookmark is also larger in the viewer; its glyph starts 5/24 inside its box, hence the negative margin. */
+/* The larger marks stay centered on the score title line. */
+.modal-pages > .editor-marks .editor-mark-insightful svg,
 .modal-pages > .editor-marks .editor-mark-bookmark svg {
   width: 2.25rem;
   height: 2.25rem;
 }
-.modal-pages > .editor-marks:has(.editor-mark-bookmark) {
+.modal-pages > .editor-marks:has(.editor-mark-insightful, .editor-mark-bookmark) {
   align-items: center;
   top: calc(4.43cqw - 1.125rem);
+}
+/* Offset the SVG padding so the visible glyph starts at the staff edge. */
+.modal-pages > .editor-marks .editor-mark-insightful:first-child {
+  margin-left: -0.1875rem;
 }
 .modal-pages > .editor-marks .editor-mark-bookmark:first-child {
   margin-left: -0.47rem;
