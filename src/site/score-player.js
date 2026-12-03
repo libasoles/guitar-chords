@@ -6,6 +6,7 @@ import { createScoreModel } from 'partitura/model';
 import io from 'partitura/io';
 // Not in the package exports: build-site.js aliases it to Partitura's own playback engine.
 import { createPlayer } from 'partitura-playback';
+import { guitarClef } from './guitar-clef.js';
 
 const M = createScoreModel({ defaultClef: 'guitar' });
 const MIN_TEMPO = 40;
@@ -18,7 +19,7 @@ const STOP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const vendorUrl = (file) => new URL(file, new URL('/assets/vendor/', location.origin)).href;
 const scores = new Map(); // MusicXML url -> parsed score (promise)
 let player = null;
-let session = null; // { modal, bar, score, tempo, track, token }
+let session = null; // { modal, bar, score, tempo (slider), track, playing (tempo of the scheduled track) }
 let token = 0;
 
 function scoreFor(url) {
@@ -26,7 +27,7 @@ function scoreFor(url) {
     scores.set(url, fetch(url).then((response) => {
       if (!response.ok) throw new Error('Score download failed');
       return response.text();
-    }).then((xml) => io.parseMusicXml(xml, M)).catch((error) => { scores.delete(url); throw error; }));
+    }).then((xml) => io.parseMusicXml(guitarClef(xml), M)).catch((error) => { scores.delete(url); throw error; }));
   }
   return scores.get(url);
 }
@@ -97,8 +98,13 @@ async function start(modal, context, labels) {
     session.score = score;
     session.tempo = tempo;
     showTempo(node, tempo);
-    const track = await prepare(score, tempo);
-    if (mine !== token) return;
+    // The slider may move while the samples download: start at whatever it shows by then.
+    let track;
+    do {
+      session.playing = session.tempo;
+      track = await prepare(score, session.playing);
+      if (mine !== token) return;
+    } while (session.tempo !== session.playing);
     session.track = track;
     node.removeAttribute('data-loading');
     player.play(track, 0);
@@ -108,19 +114,22 @@ async function start(modal, context, labels) {
   }
 }
 
-// A new tempo keeps the place in the music: the elapsed seconds scale by old / new tempo.
+// The tempo changes while the score sounds and keeps the place in the music: the elapsed seconds of the track that
+// is sounding scale by its tempo / the new one, measured when the new track takes over (dragging the slider fires
+// many changes; only the last one still showing replaces the track).
 async function setTempo(value) {
   if (!session) return;
   const tempo = clampTempo(value);
-  const old = session.tempo;
+  if (tempo === session.tempo) return;
   session.tempo = tempo;
   showTempo(session.bar, tempo);
-  if (!session.track || tempo === old) return;
+  if (!session.track) return;
   const mine = token;
-  const at = player.position * old / tempo;
   const track = await prepare(session.score, tempo);
-  if (mine !== token || !session || session.tempo !== tempo) return;
+  if (mine !== token || !session || session.tempo !== tempo || session.playing === tempo) return;
+  const at = player.position * session.playing / tempo;
   session.track = track;
+  session.playing = tempo;
   player.replace(track, at);
 }
 

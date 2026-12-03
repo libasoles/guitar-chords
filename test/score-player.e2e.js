@@ -5,6 +5,22 @@ const { chromium } = require('playwright');
 const { playwrightExecutablePath } = require('../scripts/lib/chrome-path');
 const { serveStatic } = require('../scripts/lib/static-server');
 
+// Stand-in guitar samples: each note is a silent 8 kHz WAV whose length (midi * 100 frames) tells its pitch.
+const NAMES = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+function fakeSamples() {
+  const samples = {};
+  for (let midi = 21; midi <= 108; midi++) {
+    const frames = midi * 100;
+    const wav = Buffer.alloc(44 + frames, 128);
+    wav.write('RIFF', 0); wav.writeUInt32LE(36 + frames, 4); wav.write('WAVEfmt ', 8);
+    wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(8000, 28); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34);
+    wav.write('data', 36); wav.writeUInt32LE(frames, 40);
+    samples[NAMES[midi % 12] + (Math.floor(midi / 12) - 1)] = 'data:audio/wav;base64,' + wav.toString('base64');
+  }
+  return JSON.stringify(samples);
+}
+
 // Space in a score modal plays it with guitar samples and shows the player bar over the footer (stop + tempo);
 // Space again, the stop button or closing the modal silences it and hides the bar.
 (async () => {
@@ -14,14 +30,18 @@ const { serveStatic } = require('../scripts/lib/static-server');
     browser = await chromium.launch({ executablePath: playwrightExecutablePath(), args: ['--autoplay-policy=no-user-gesture-required'] });
     const base = 'http://localhost:' + server.address().port;
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+    const samples = fakeSamples();
+    await page.route('**/vendor/audio/fluid-r3-v1/guitar.json', (route) => route.fulfill({ contentType: 'application/json', body: samples }));
     // Count scheduled sample sources and the ones still sounding.
     await page.addInitScript(() => {
-      window.__audio = { started: 0, live: new Set(), rates: [] };
+      window.__audio = { started: 0, live: new Set(), rates: [], midis: [] };
       const start = AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start = function (...args) {
         window.__audio.started += 1;
         window.__audio.live.add(this);
         window.__audio.rates.push(this.playbackRate.value);
+        window.__audio.midis.push(Math.round(this.buffer.length * 8000 / this.context.sampleRate / 100) +
+          Math.round(12 * Math.log2(this.playbackRate.value)));
         this.addEventListener('ended', () => window.__audio.live.delete(this));
         return start.apply(this, args);
       };
@@ -50,12 +70,26 @@ const { serveStatic } = require('../scripts/lib/static-server');
     assert.ok(Math.abs(box.y + box.height - (footer.y + footer.height)) < 2, 'the bar covers the footer');
     assert.ok(await modal.locator('.modal-player-stop').isVisible(), 'stop button shown');
     assert.match(await modal.locator('.modal-player-tempo output').innerText(), /= \d+/, 'tempo readout');
+    // Sagreras writes the notation staff an octave up (plain G clef): it sounds as the TAB, from the open A2 to C5
+    // (written A3 to C6).
+    const total = await started();
+    assert.deepEqual(await page.evaluate(() => [Math.min(...window.__audio.midis), Math.max(...window.__audio.midis)]), [45, 72], 'sounding range');
 
-    // Tempo slider reschedules the remaining notes at the new speed.
+    // The tempo changes while it sounds, and the music goes on from where it was: only the notes still ahead
+    // are scheduled again, at the new speed.
+    await page.waitForTimeout(2500);
+    const tempo = modal.locator('.modal-player-tempo input');
+    await tempo.focus();
+    for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => window.__audio.live.size > 0);
     const before = await started();
-    await modal.locator('.modal-player-tempo input').fill('160');
+    await tempo.fill('160');
     await page.waitForFunction((n) => window.__audio.started > n, before);
+    await page.waitForTimeout(300);
     assert.equal(await modal.locator('.modal-player-tempo output').innerText(), '♩ = 160');
+    const rescheduled = (await started()) - before;
+    assert.ok(rescheduled < total, 'the new tempo keeps the place (' + rescheduled + ' of ' + total + ' notes left)');
+    assert.ok(await bar.isVisible(), 'still playing after the tempo changes');
 
     // Space again: silence and hide.
     await page.keyboard.press('Space');
