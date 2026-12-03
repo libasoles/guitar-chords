@@ -1310,6 +1310,14 @@ const MODAL_HASH_SCRIPT = (locale) =>
   "var target=location.hash&&document.getElementById(location.hash.slice(1));" +
   "if(target&&target.classList.contains('modal-full')&&desktop.matches){" +
   "try{target.showPopover();}catch(e){}}" +
+  // Arrow keys use the same score navigation as the chevrons, including the collection boundaries.
+  "document.addEventListener('keydown',function(e){" +
+  "var edge=e.key==='ArrowLeft'?'first-child':e.key==='ArrowRight'?'last-child':'';" +
+  "if(!edge||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;" +
+  "var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;" +
+  "var open=document.querySelector('.modal-full:popover-open');" +
+  "var step=open&&open.querySelector('.modal-step[popovertarget]:'+edge);if(!step)return;" +
+  "e.preventDefault();step.click();});" +
   // "I" sends the open score to the internal editor: its MusicXML (next to the PDF) travels through sessionStorage
   // and the editor adapter (src/site/score-editor.js) opens it as a new tab.
   "document.addEventListener('keydown',function(e){" +
