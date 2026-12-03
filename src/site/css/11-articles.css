@@ -603,7 +603,9 @@ html:has(.articles-section) {
   position: absolute;
   inset: -1px 0 0;
   z-index: 3;
-  display: flex;
+  /* Tempo centred, stop on the right. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 1.5rem;
   padding: 0.8rem var(--modal-gutter, max(1.5rem, 3vw));
@@ -616,6 +618,8 @@ html:has(.articles-section) {
   display: none;
 }
 .modal-player-stop {
+  grid-column: 3;
+  justify-self: end;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -638,14 +642,49 @@ html:has(.articles-section) {
   height: 1.2rem;
 }
 .modal-player-tempo {
+  grid-column: 2;
   display: flex;
   align-items: center;
   gap: 0.75rem;
   color: #767676;
 }
+/* Thin line, round blue thumb. */
 .modal-player-tempo input {
   width: min(16rem, 40vw);
-  accent-color: var(--brand-blue);
+  height: 1rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.modal-player-tempo input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--brand-blue);
+}
+.modal-player-tempo input::-moz-range-track {
+  height: 1px;
+  background: var(--brand-blue);
+}
+.modal-player-tempo input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-top: calc(-0.45rem + 0.5px);
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-blue);
+}
+.modal-player-tempo input::-moz-range-thumb {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-blue);
+}
+.modal-player-tempo input:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
 }
 .modal-player-tempo output {
   min-width: 4.5rem;

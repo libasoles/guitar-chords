@@ -50,11 +50,11 @@ function bar(modal, labels) {
     node.className = 'modal-player';
     node.setAttribute('role', 'group');
     node.setAttribute('aria-label', labels.player);
-    node.innerHTML = '<button type="button" class="modal-player-stop" aria-label="' + labels.stop + '">' + STOP_ICON +
-      '<span>' + labels.stop + '</span></button>' +
-      '<label class="modal-player-tempo"><span>' + labels.tempo + '</span>' +
+    node.innerHTML = '<label class="modal-player-tempo"><span>' + labels.tempo + '</span>' +
       '<input type="range" min="' + MIN_TEMPO + '" max="' + MAX_TEMPO + '" step="1">' +
-      '<output aria-live="off"></output></label>';
+      '<output aria-live="off"></output></label>' +
+      '<button type="button" class="modal-player-stop" aria-label="' + labels.stop + '">' + STOP_ICON +
+      '<span>' + labels.stop + '</span></button>';
     footer.appendChild(node);
     node.querySelector('.modal-player-stop').addEventListener('click', stop);
     node.querySelector('input').addEventListener('input', (event) => setTempo(Number(event.target.value)));
