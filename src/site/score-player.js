@@ -7,6 +7,7 @@ import io from 'partitura/io';
 // Not in the package exports: build-site.js aliases it to Partitura's own playback engine.
 import { createPlayer } from 'partitura-playback';
 import { guitarClef } from './guitar-clef.js';
+import { withoutSpacers } from './score-gaps.js';
 
 const M = createScoreModel({ defaultClef: 'guitar' });
 const MIN_TEMPO = 40;
@@ -27,7 +28,7 @@ function scoreFor(url) {
     scores.set(url, fetch(url).then((response) => {
       if (!response.ok) throw new Error('Score download failed');
       return response.text();
-    }).then((xml) => io.parseMusicXml(guitarClef(xml), M)).catch((error) => { scores.delete(url); throw error; }));
+    }).then((xml) => io.parseMusicXml(withoutSpacers(guitarClef(xml)), M)).catch((error) => { scores.delete(url); throw error; }));
   }
   return scores.get(url);
 }
