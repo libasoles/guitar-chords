@@ -419,31 +419,31 @@ html:has(.articles-section) {
 }
 .modal-pages > .editor-marks:has(.editor-mark-effort) {
   align-items: center;
-  top: calc(4.43cqw - 0.55rem - 1px);
+  top: calc(4.43cqw - 0.55rem - 2.5px);
 }
 .modal-pages > .editor-marks .editor-mark-effort svg {
-  width: calc(1.1rem + 2px);
-  height: calc(1.1rem + 2px);
+  width: calc(1.1rem + 5px);
+  height: calc(1.1rem + 5px);
 }
 /* The pending-review mark is larger in the viewer so it stands out; the top offset keeps it centered on the title's line. */
 .modal-pages > .editor-marks .editor-mark-pending svg {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: calc(2.25rem - 2px);
+  height: calc(2.25rem - 2px);
 }
 /* The sheet glyph starts 3/24 inside its box, so the negative margin lines its edge up with the staff. */
 .modal-pages > .editor-marks:has(.editor-mark-pending) {
-  top: calc(4.43cqw - 1.125rem);
+  top: calc(4.43cqw - 1.125rem + 1px);
   margin-left: -0.28rem;
 }
 /* The larger marks stay centered on the score title line. */
 .modal-pages > .editor-marks .editor-mark-insightful svg,
 .modal-pages > .editor-marks .editor-mark-bookmark svg {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: calc(2.25rem - 2px);
+  height: calc(2.25rem - 2px);
 }
 .modal-pages > .editor-marks:has(.editor-mark-insightful, .editor-mark-bookmark) {
   align-items: center;
-  top: calc(4.43cqw - 1.125rem);
+  top: calc(4.43cqw - 1.125rem + 1px);
 }
 /* Offset the SVG padding so the visible glyph starts at the staff edge. */
 .modal-pages > .editor-marks .editor-mark-insightful:first-child {
