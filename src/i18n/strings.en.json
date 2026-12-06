@@ -364,6 +364,7 @@
   "partDownloadsHeading": "Downloads",
   "toastLabel": "Notification",
   "toastViewportLabel": "Notifications ({hotkey})",
+  "spaceTipText": "Press the space bar to play the song, and again to stop it.",
   "toastClose": "Dismiss notification",
   "toastRefingerTip": "If a note's fingering looks wrong, you can move it to another string without changing how it sounds: select the note in the tab and press",
   "toastRefingerUp": "up arrow",

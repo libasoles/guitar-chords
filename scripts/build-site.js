@@ -1291,7 +1291,7 @@ function renderPrivacyPage(template, strings, locale) {
 
 // The score modal (popover.modal-full) is mirrored in the URL hash (#<modal id>), so a reload or a shared link
 // reopens it. Only on desktop: on mobile the cards download the PDF instead of opening the modal.
-const MODAL_HASH_SCRIPT = (locale) =>
+const MODAL_HASH_SCRIPT = (locale, strings) =>
   "<script>(function(){" +
   'var modals=document.querySelectorAll(".modal-full");' +
   'var desktop=window.matchMedia("(min-width: 48.01rem)");' +
@@ -1345,6 +1345,21 @@ const MODAL_HASH_SCRIPT = (locale) =>
   "player=player||import('/assets/score-player.js');" +
   "player.then(function(m){m.toggle(open,audio," + JSON.stringify(PLAYER_LABELS[locale] || PLAYER_LABELS.en) + ");})" +
   ".catch(function(){player=null;});},true);" +
+  // Educational toast: the third visit to a score page teaches the Space shortcut and stays open until it is closed.
+  // Closing it stores the preference and stops the page-view count.
+  "try{var K='spaceTip',st=localStorage.getItem(K);if(st!=='dismissed'){var n=(parseInt(st,10)||0)+1;" +
+  "localStorage.setItem(K,String(n));if(n>=3)showSpaceTip();}}catch(e){}" +
+  "function showSpaceTip(){var vp=document.createElement('div');vp.className='toast-viewport';" +
+  "vp.setAttribute('role','status');vp.setAttribute('aria-live','polite');" +
+  "vp.innerHTML='<div class=\"toast toast-tip\"><svg class=\"toast-icon\" viewBox=\"0 0 24 24\" fill=\"none\" " +
+  "stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" +
+  "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/>" +
+  "<path d=\"M9 18h6\"/><path d=\"M10 22h4\"/></svg><div class=\"toast-description\"><p></p></div>" +
+  "<button type=\"button\" class=\"toast-close\"><span aria-hidden=\"true\">\u00d7</span></button></div>';" +
+  "vp.querySelector('p').textContent=" + JSON.stringify(strings.spaceTipText) + ";" +
+  "var b=vp.querySelector('button');b.setAttribute('aria-label'," + JSON.stringify(strings.toastClose) + ");" +
+  "b.addEventListener('click',function(){try{localStorage.setItem(K,'dismissed');}catch(e){}vp.remove();});" +
+  "document.body.appendChild(vp);}" +
   "})();</script>";
 
 const PLAYER_LABELS = {
@@ -1379,7 +1394,7 @@ function renderArticlePage(strings, locale, slug, keys, bodyHtml, backHtml, head
     .split("%%ARTICLE_BACK%%")
     .join(backHtml)
     .split("%%ARTICLE_BODY%%")
-    .join(renderArticleLinks(bodyHtml) + (bodyHtml.indexOf("modal-full") === -1 ? "" : MODAL_HASH_SCRIPT(locale)));
+    .join(renderArticleLinks(bodyHtml) + (bodyHtml.indexOf("modal-full") === -1 ? "" : MODAL_HASH_SCRIPT(locale, strings)));
   return withGuideJsonLd(html, strings, locale, slug, keys.title, keys.meta);
 }
 

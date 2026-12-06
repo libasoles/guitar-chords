@@ -364,6 +364,7 @@
   "partDownloadsHeading": "Descargas",
   "toastLabel": "Notificación",
   "toastViewportLabel": "Notificaciones ({hotkey})",
+  "spaceTipText": "Presioná la barra espaciadora para reproducir la canción, y otra vez para detenerla.",
   "toastClose": "Cerrar notificación",
   "toastRefingerTip": "Si ves que la digitación no es correcta en alguna nota, podés cambiarla de cuerda sin que cambie el sonido: elegí la nota en la tablatura y presioná",
   "toastRefingerUp": "flecha arriba",
