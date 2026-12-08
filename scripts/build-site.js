@@ -1345,10 +1345,16 @@ const MODAL_HASH_SCRIPT = (locale, strings) =>
   "player=player||import('/assets/score-player.js');" +
   "player.then(function(m){m.toggle(open,audio," + JSON.stringify(PLAYER_LABELS[locale] || PLAYER_LABELS.en) + ");})" +
   ".catch(function(){player=null;});},true);" +
-  // Educational toast: the third visit to a score page teaches the Space shortcut and stays open until it is closed.
-  // Closing it stores the preference and stops the page-view count.
-  "try{var K='spaceTip',st=localStorage.getItem(K);if(st!=='dismissed'){var n=(parseInt(st,10)||0)+1;" +
-  "localStorage.setItem(K,String(n));if(n>=3)showSpaceTip();}}catch(e){}" +
+  // Educational toast: the third score opened in the viewer teaches the Space shortcut and stays until it is closed.
+  // Closing it stores the preference and stops the count. The open modal sits in the top layer, so the toast
+  // moves inside it (and back to the body), or it would be hidden behind.
+  "var K='spaceTip',tip=null;" +
+  "function countScore(){try{var st=localStorage.getItem(K);if(st==='dismissed')return;var n=(parseInt(st,10)||0)+1;" +
+  "localStorage.setItem(K,String(n));if(n>=3&&!tip)showSpaceTip();}catch(e){}}" +
+  "function placeTip(){if(!tip)return;var host=document.querySelector('.modal-full:popover-open')||document.body;" +
+  "if(tip.parentNode!==host)host.appendChild(tip);}" +
+  "modals.forEach(function(m){m.addEventListener('toggle',function(e){" +
+  "if(e.newState==='open')countScore();placeTip();});});" +
   "function showSpaceTip(){var vp=document.createElement('div');vp.className='toast-viewport';" +
   "vp.setAttribute('role','status');vp.setAttribute('aria-live','polite');" +
   "vp.innerHTML='<div class=\"toast toast-tip\"><svg class=\"toast-icon\" viewBox=\"0 0 24 24\" fill=\"none\" " +
@@ -1358,8 +1364,8 @@ const MODAL_HASH_SCRIPT = (locale, strings) =>
   "<button type=\"button\" class=\"toast-close\"><span aria-hidden=\"true\">\u00d7</span></button></div>';" +
   "vp.querySelector('p').textContent=" + JSON.stringify(strings.spaceTipText) + ";" +
   "var b=vp.querySelector('button');b.setAttribute('aria-label'," + JSON.stringify(strings.toastClose) + ");" +
-  "b.addEventListener('click',function(){try{localStorage.setItem(K,'dismissed');}catch(e){}vp.remove();});" +
-  "document.body.appendChild(vp);}" +
+  "b.addEventListener('click',function(){try{localStorage.setItem(K,'dismissed');}catch(e){}vp.remove();tip=null;});" +
+  "tip=vp;placeTip();}" +
   "})();</script>";
 
 const PLAYER_LABELS = {

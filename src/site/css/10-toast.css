@@ -75,3 +75,5 @@
     to { opacity: 1; transform: translateY(0); }
   }
 }
+/* Inside a score viewer the tip sits above the bottom bar (player and download). */
+.modal-full > .toast-viewport { bottom: 5.5rem; }
