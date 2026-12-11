@@ -71,7 +71,8 @@ function bar(modal, labels) {
     node.className = 'modal-player';
     node.setAttribute('role', 'group');
     node.setAttribute('aria-label', labels.player);
-    node.innerHTML = '<label class="modal-player-tempo"><span>' + labels.tempo + '</span>' +
+    node.innerHTML = '<output class="modal-player-time" role="timer" aria-live="off">0:00 / 0:00</output>' +
+      '<label class="modal-player-tempo"><span>' + labels.tempo + '</span>' +
       '<input type="range" min="' + MIN_TEMPO + '" max="' + MAX_TEMPO + '" step="1">' +
       '<output aria-live="off"></output></label>' +
       '<button type="button" class="modal-player-stop" aria-label="' + labels.stop + '">' + STOP_ICON +
@@ -86,12 +87,30 @@ function bar(modal, labels) {
   return node;
 }
 
+function clock(seconds) {
+  const whole = Math.max(0, Math.floor(seconds));
+  return Math.floor(whole / 60) + ':' + String(whole % 60).padStart(2, '0');
+}
+
+// Elapsed / total of the score that is sounding; the total follows the tempo of the scheduled track.
+let ticker = 0;
+function tick() {
+  ticker = 0;
+  if (!session) return;
+  const time = session.bar.querySelector('.modal-player-time');
+  const total = session.track ? session.track.duration : 0;
+  const at = session.track ? Math.min(total, player.position) : 0;
+  time.textContent = clock(at) + ' / ' + clock(total);
+  ticker = requestAnimationFrame(tick);
+}
+
 function showTempo(node, tempo) {
   node.querySelector('input').value = String(tempo);
-  node.querySelector('output').textContent = '♩ = ' + tempo;
+  node.querySelector('.modal-player-tempo output').textContent = '♩ = ' + tempo;
 }
 
 function hide() {
+  if (ticker) { cancelAnimationFrame(ticker); ticker = 0; }
   if (session) session.bar.hidden = true;
   session = null;
 }
@@ -130,6 +149,7 @@ async function start(modal, context, labels) {
     session.track = track;
     node.removeAttribute('data-loading');
     player.play(track, 0);
+    tick();
   } catch (error) {
     // A failed download or blocked audio stays silent; the bar goes away.
     if (mine === token) stop();

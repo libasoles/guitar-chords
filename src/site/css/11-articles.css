@@ -692,8 +692,16 @@ html:has(.articles-section) {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+/* Elapsed / total of the score, left of the tempo. */
+.modal-player-time {
+  grid-column: 1;
+  justify-self: start;
+  color: var(--ink, #222);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
 /* Samples still downloading: the tempo readout pulses. */
-.modal-player[data-loading] output {
+.modal-player[data-loading] .modal-player-tempo output {
   animation: modal-player-wait 1s ease-in-out infinite alternate;
 }
 @keyframes modal-player-wait { to { opacity: 0.3; } }

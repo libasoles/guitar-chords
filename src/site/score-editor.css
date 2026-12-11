@@ -1184,9 +1184,17 @@ html body[data-scroll-locked] {
   border: 0;
 }
 
+/* Desktop: tutorials on the left, the Partitura banner (score above, text below) on the right. */
+.score-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 3rem;
+  margin: 5rem 0 3rem 36px;
+}
 .score-about {
   max-width: 44rem;
-  margin: 5rem 0 3rem 36px;
+  margin: 0;
   font-family: var(--sans);
   font-size: 0.9rem;
   color: var(--ink-soft);
@@ -1712,8 +1720,10 @@ body.score-moving-measure, body.score-moving-measure * { cursor: grabbing !impor
 }
 
 .score-partitura-promo {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  margin: 3rem 0 3rem 36px;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: start;
+  gap: 1.25rem;
+  margin: 0;
   font-family: var(--sans);
 }
 .score-partitura-heading {
@@ -1771,10 +1781,15 @@ body.score-moving-measure, body.score-moving-measure * { cursor: grabbing !impor
   width: 100%;
   height: auto;
 }
-@media (max-width: 600px) {
-  .score-partitura-promo {
+@media (max-width: 900px) {
+  .score-footer {
     grid-template-columns: minmax(0, 1fr);
-    margin-left: 0;
+    gap: 3rem;
+  }
+}
+@media (max-width: 600px) {
+  .score-footer { margin-left: 0; }
+  .score-partitura-promo {
     gap: 1rem;
   }
   .score-partitura-heading { justify-content: center; }
