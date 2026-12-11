@@ -1186,9 +1186,7 @@ function renderScoreEditorPage(template, strings, locale) {
     .split("%%SCORE_PARTITURA_EXAMPLE%%").join(partituraPromoStaff)
     .split("%%scorePartituraTitle%%").join(escapeHtml(strings.scorePartituraTitle))
     .split("%%scorePartituraLink%%").join(escapeHtml(strings.scorePartituraLink))
-    .split("%%partPromoCta%%").join(escapeHtml(strings.partPromoCta))
-    .split("%%scorePartituraExample%%").join(escapeHtml(strings.scorePartituraExample))
-    .split("%%scorePartituraCaption%%").join(escapeHtml(strings.scorePartituraCaption));
+    .split("%%scorePartituraExample%%").join(escapeHtml(strings.scorePartituraExample));
   // The sheet-to-tab page no longer exists: keep the link text only.
   const faq = (strings.scoreFaq || []).map(function (item) {
     return {
