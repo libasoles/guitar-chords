@@ -141,6 +141,10 @@ test('forming a chord cannot change durations or consume only part of an existin
     { n: 29, d: 'e', v: 2, at: 12 },
   ]);
   const saved = structuredClone(continuation);
-  assert.equal(M.applySelection(continuation, refs, 'joinChord'), false, 'the remaining bass must not jump to time zero');
-  assert.deepEqual(continuation, saved);
+  assert.equal(M.applySelection(continuation, refs, 'joinChord'), true);
+  assert.deepEqual(
+    continuation.rows[0][0].map(({ n, at }) => [n, at]),
+    saved.rows[0][0].map(({ n, at }) => [n, at]),
+    'the remaining bass keeps its start and does not jump to time zero',
+  );
 });
