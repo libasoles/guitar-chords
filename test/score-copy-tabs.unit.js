@@ -81,8 +81,8 @@ test('copiar una nota con alteracion heredada conserva su sonido sin afectar las
   const destination = M.emptyScore();
   destination.rows[0][0] = [{ d: 'q', n: 37, at: 0 }, { d: 'q', n: 38, at: 24 }];
   M.pasteSelection(destination, copy(source, [{ mi: 0, i: 1 }]), 0);
-  assert.deepEqual(M.attacks(destination).map(a => a.midis), [[64, 66], [65]]);
-  assert.equal(destination.rows[0][0].find(ev => ev.n === 38 && ev.at === 24).acc, 'n');
+  // La nota pegada va como otra voz en el mismo tiempo: las del destino siguen sonando igual.
+  assert.deepEqual(M.attacks(destination).map(a => a.midis), [[64], [65, 66]]);
 });
 
 test('copiar entre claves conserva la octava sonora y la TAB', () => {

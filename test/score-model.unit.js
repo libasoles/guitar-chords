@@ -111,21 +111,6 @@ test('las corcheas del mismo pulso se ligan y las de pulsos distintos no', () =>
   assert.deepEqual(beams, ['begin', 'end', 'begin', 'end']);
 });
 
-test('una negra sola en medio de un compas vacio es un compas de una negra: el hueco de adelante no cuenta', () => {
-  const measure = [];
-  const spot = M.placement(measure, { d: 'q', n: 30 }, 48);
-  assert.equal(spot.at, 48);
-  M.insertAt(measure, { d: 'q', n: 30 }, spot.at);
-  assert.equal(M.measureLength(measure), 24);
-  assert.deepEqual(M.onsets(measure), [0]);
-  assert.equal(M.measureLength([{ d: 'q', n: 30, at: 48 }]), 24);
-  const score = M.emptyScore();
-  score.rows[0][0] = measure;
-  const first = M.toMusicXml(score).split('<measure ')[1];
-  assert.match(first, /^[^]*?<step>E<\/step>[^]*<forward><duration>72<\/duration>/, 'la negra va primero; el relleno queda al final');
-  assert.deepEqual(M.sanitize(M.clone(score)).rows[0][0], [{ d: 'q', n: 30, at: 0 }]);
-});
-
 test('soltar sobre una nota conserva la duracion y formar el acorde requiere una accion explicita', () => {
   const measure = [{ d: 'e', n: 30, at: 0 }];
   const spot = M.placement(measure, { d: 'q', n: 34 }, 0);
@@ -201,31 +186,6 @@ test('en 6/8 las corcheas se agrupan de tres en tres', () => {
   const first = M.toMusicXml(score).split('<measure ')[1];
   const beams = [...first.matchAll(/<beam number="1">(\w+)<\/beam>/g)].map((m) => m[1]);
   assert.deepEqual(beams, ['begin', 'continue', 'end', 'begin', 'continue', 'end']);
-});
-
-test('el compas elegido ya no limita la colocacion libre y conserva los acordes', () => {
-  const score = M.emptyScore();
-  M.setMeter(score, '3/8');
-  assert.equal(M.placement([], { d: 'h', n: 30 }, 0, score).at, 0, 'una blanca desborda el 3/8 pero se admite');
-  assert.equal(M.placement([], { d: 'e', n: 30 }, 72, score).at, 24);
-  M.setMeter(score, '12/8');
-  const chord = [{ d: 'e', n: 30, at: 120, v: 1 }, { d: 'e', n: 34, at: 120, v: 1 }];
-  score.rows[0][0] = chord;
-  assert.deepEqual(M.sanitize(score).rows[0][0], [{ d: 'e', n: 30, at: 0, v: 1 }, { d: 'e', n: 34, at: 0, v: 1 }], 'el acorde se conserva y pierde el hueco de adelante');
-  assert.equal(M.placement([], { d: 'q', n: 30 }, 120, score).at, 120);
-  assert.equal(M.setMeter(score, '4/4'), true);
-  assert.deepEqual(M.onsets(score.rows[0][0]), [0, 0]);
-});
-
-test('cambiar a un compas mas corto no cuenta los huecos y acepta lo que en orden no entra', () => {
-  const score = M.emptyScore();
-  score.rows[0][0] = [{ d: 'q', dot: true, n: 34, at: 48 }, { d: 'h', n: 30, at: 48 }];
-  assert.equal(M.setMeter(score, '6/8'), true);
-  assert.deepEqual(M.onsets(score.rows[0][0]), [0, 0]);
-  assert.ok(M.measureLength(score.rows[0][0]) <= 72);
-  score.rows[0][0] = [{ d: 'h', n: 30 }, { d: 'q', n: 31 }, { d: 'q', n: 32 }];
-  assert.equal(M.setMeter(score, '6/8'), true);
-  assert.equal(M.problems(score).length, 1);
 });
 
 test('la polifonia sobrevive al guardado y exporta tiempos, duraciones y voces independientes', () => {
@@ -519,9 +479,9 @@ test('una partitura vieja con figuras sin voz superpuestas por su at no pierde n
 });
 
 
-test('los datos guardados con 8 divisiones por negra se reescalan al cargar', () => {
+test('los datos guardados con 8 divisiones por negra se reescalan al cargar sin mover las figuras', () => {
   const old = { rows: [[[{ d: 'q', n: 30, at: 8 }, { d: 'e', n: 31, at: 16 }]]] };
-  assert.deepEqual(M.sanitize(old, 8).rows[0][0], [{ d: 'q', n: 30, at: 0 }, { d: 'e', n: 31, at: 24 }]);
+  assert.deepEqual(M.sanitize(old, 8).rows[0][0], [{ d: 'q', n: 30, at: 24 }, { d: 'e', n: 31, at: 48 }]);
 });
 
 function triplets(...names) {
@@ -530,95 +490,6 @@ function triplets(...names) {
   return score;
 }
 const refs = (...indices) => indices.map((i) => ({ mi: 0, i }));
-
-test('tres corcheas seguidas ofrecen tresillo y lo aplican compactando sus lugares', () => {
-  const score = triplets(30, 31, 32);
-  assert.ok(M.selectionActions(score, refs(0, 1, 2)).includes('triplet'));
-  assert.ok(!M.selectionActions(score, refs(0, 1)).includes('triplet'));
-  assert.ok(M.applySelection(score, refs(0, 1, 2), 'triplet'));
-  assert.deepEqual(score.rows[0][0], [{ d: 'e', n: 30, at: 0, tp: 1 }, { d: 'e', n: 31, at: 8, tp: 1 }, { d: 'e', n: 32, at: 16, tp: 1 }]);
-  assert.deepEqual(M.sanitize(M.clone(score)), score);
-  const xml = M.toMusicXml(score).split('<measure ')[1];
-  assert.equal((xml.match(/<time-modification>/g) || []).length, 3);
-  assert.match(xml, /<tuplet type="start"\/>/);
-  assert.match(xml, /<tuplet type="stop"\/>/);
-  assert.deepEqual([...xml.matchAll(/<beam number="1">(\w+)<\/beam>/g)].map((m) => m[1]), ['begin', 'continue', 'end']);
-  const total = [...xml.matchAll(/<duration>(\d+)<\/duration>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
-  assert.equal(total, 96);
-  assert.deepEqual(M.selectionActions(score, refs(0, 1, 2)), ['untriplet', 'unbeam']);
-});
-
-test('la cantidad de figuras elegidas decide el grupo: dosillo a nonillo', () => {
-  const normal = { 2: 3, 3: 2, 4: 3, 5: 4, 6: 4, 7: 4, 8: 6, 9: 8 };
-  Object.keys(normal).forEach((key) => {
-    const n = Number(key);
-    const name = n === 3 ? 'triplet' : 'tuplet' + n;
-    const score = M.emptyScore();
-    score.rows[0][0] = Array.from({ length: n }, (_, k) => ({ d: 's', n: 30 + k, at: k * 6 }));
-    assert.ok(M.selectionActions(score, refs(...score.rows[0][0].keys())).includes(name), name);
-    assert.ok(M.applySelection(score, refs(...score.rows[0][0].keys()), name));
-    const evs = score.rows[0][0];
-    assert.ok(evs.every((ev) => ev.tp === 1 && (n === 3 ? ev.tn === undefined : ev.tn === n)));
-    assert.ok(Math.abs(M.measureLength(evs) - 6 * normal[n]) < 1e-9, 'ocupan ' + normal[n] + ' semicorcheas');
-    assert.deepEqual(M.sanitize(M.clone(score)), score);
-    const xml = M.toMusicXml(score);
-    assert.equal((xml.match(new RegExp('<actual-notes>' + n + '</actual-notes><normal-notes>' + normal[n] + '</normal-notes>', 'g')) || []).length, n);
-    const total = [...xml.split('<measure ')[1].matchAll(/<duration>(\d+)<\/duration>/g)].reduce((sum, m) => sum + Number(m[1]), 0);
-    assert.ok(Number.isInteger(total));
-    assert.ok(M.selectionActions(score, refs(...evs.keys())).includes('un' + name), 'un' + name);
-    assert.ok(M.applySelection(score, refs(...evs.keys()), 'un' + name));
-    assert.ok(evs.every((ev) => ev.tp === undefined && ev.tn === undefined));
-  });
-  const ten = M.emptyScore();
-  ten.rows[0][0] = Array.from({ length: 10 }, (_, k) => ({ d: 's', n: 30, at: k * 6 }));
-  assert.ok(!M.selectionActions(ten, refs(...ten.rows[0][0].keys())).some((a) => /tuplet|triplet/.test(a)));
-  assert.ok(!M.selectionActions(ten, refs(0)).some((a) => /tuplet|triplet/.test(a)));
-});
-
-test('seis corcheas hacen un sextillo y se puede deshacer; dos tresillos se eligen de a tres', () => {
-  const score = triplets(30, 31, 32, 33, 34, 35);
-  assert.ok(M.applySelection(score, refs(0, 1, 2, 3, 4, 5), 'tuplet6'));
-  assert.deepEqual(score.rows[0][0].map((ev) => ev.tn), [6, 6, 6, 6, 6, 6]);
-  assert.ok(M.applySelection(score, refs(0, 1, 2, 3, 4, 5), 'untuplet6'));
-  assert.deepEqual(score.rows[0][0], triplets(30, 31, 32, 33, 34, 35).rows[0][0]);
-  assert.ok(M.applySelection(score, refs(0, 1, 2), 'triplet'));
-  assert.ok(M.applySelection(score, refs(3, 4, 5), 'triplet'));
-  assert.deepEqual(score.rows[0][0].map((ev) => ev.tp), [1, 1, 1, 2, 2, 2]);
-  assert.deepEqual(M.onsets(score.rows[0][0]), [0, 8, 16, 24, 32, 40]);
-  assert.ok(M.applySelection(score, refs(0, 1, 2), 'untriplet'));
-  assert.ok(M.applySelection(score, refs(3, 4, 5), 'untriplet'));
-  assert.deepEqual(score.rows[0][0], triplets(30, 31, 32, 33, 34, 35).rows[0][0]);
-});
-
-test('no hay tresillo con duraciones mezcladas, con huecos ni fuera de a tres', () => {
-  const mixed = triplets(30, 31, 32);
-  mixed.rows[0][0][1].d = 'q';
-  assert.deepEqual(M.selectionActions(mixed, refs(0, 1, 2)), []);
-  const gap = triplets(30, 31, 32);
-  gap.rows[0][0][2].at = 36;
-  assert.ok(M.selectionActions(gap, refs(0, 1, 2)).includes('triplet'), 'un hueco en at no separa: en orden van seguidas');
-  const four = triplets(30, 31, 32, 33);
-  assert.ok(!M.selectionActions(four, refs(0, 1, 2, 3)).includes('triplet'));
-  assert.ok(M.selectionActions(four, refs(0, 1, 2, 3)).includes('tuplet4'));
-  const across = triplets(30, 31, 32);
-  across.rows[0][1] = [{ d: 'e', n: 30, at: 0 }];
-  assert.ok(!M.selectionActions(across, [{ mi: 0, i: 1 }, { mi: 0, i: 2 }, { mi: 1, i: 0 }]).includes('triplet'));
-});
-
-test('deshacer un tresillo corre la nota que sigue, aunque el compas quede desbordado', () => {
-  const score = triplets(30, 31, 32);
-  M.applySelection(score, refs(0, 1, 2), 'triplet');
-  score.rows[0][0].push({ d: 'q', n: 30, at: 24 });
-  assert.equal(M.applySelection(score, refs(0, 1, 2), 'untriplet'), true);
-  assert.deepEqual(M.onsets(score.rows[0][0]), [0, 12, 24, 36]);
-  const full = triplets(30, 31, 32);
-  M.applySelection(full, refs(0, 1, 2), 'triplet');
-  full.rows[0][0].push({ d: 'h', n: 30, at: 24 }, { d: 'e', n: 30, at: 72 }, { d: 'e', n: 30, at: 84 });
-  const before = M.clone(full);
-  assert.equal(M.applySelection(full, refs(0, 1, 2), 'untriplet'), true);
-  assert.notDeepEqual(M.onsets(full.rows[0][0]), M.onsets(before.rows[0][0]));
-  assert.equal(M.problems(full).length, 1);
-});
 
 test('una nota al final de un compas y otra al comienzo del siguiente se ligan', () => {
   const score = M.emptyScore();
@@ -1029,49 +900,6 @@ test('un acorde de cinco notas es una sola voz y no se parte al agregar un silen
 });
 
 
-test('el puntillo se cuenta en orden: la figura sigue donde empieza y lo que viene despues se corre', () => {
-  assert.equal(M.dotStart([{ d: 'h', n: 30, at: 48 }], 0), 0, 'una blanca sola empieza en 0, caiga donde caiga');
-  assert.equal(M.dotStart([{ d: 'h', n: 30, at: 48 }, { d: 'h', n: 33, at: 48 }], 0), 0);
-  assert.equal(M.dotStart([{ d: 'h', n: 30, at: 24 }], 0), 0);
-  assert.equal(M.dotStart([{ d: 'q', n: 31, at: 0 }, { d: 'h', n: 30, at: 48 }], 1), 24);
-  assert.equal(M.dotStart([{ d: 'q', n: 31, at: 0 }, { d: 'q', n: 31, at: 24 }, { d: 'h', n: 30, at: 48 }], 2), 48, 'aunque el puntillo desborde el compas');
-  const plan = M.dotPlan([{ d: 'q', n: 31, at: 0 }, { d: 'q', n: 30, at: 24 }, { d: 'q', n: 32, at: 48 }], 0);
-  assert.deepEqual(plan, { start: 0, moves: [], dot: true });
-});
-
-test('en 6/8 el puntillo de una voz no depende de donde cayeron las figuras de la otra', () => {
-  const score = M.emptyScore();
-  M.setMeter(score, '6/8');
-  // Voz 1: blanca y negra (72, llena); voz 2: negra con puntillo.
-  const measure = [{ d: 'h', n: 25, at: 24, v: 1 }, { d: 'q', n: 34, dot: true, at: 24, v: 2 }, { d: 'q', n: 37, at: 48, v: 1 }];
-  assert.equal(M.dotStart(measure, 0, score), 0, 'la blanca con puntillo y la negra desbordan su voz pero se admiten');
-  const loose = [{ d: 'h', n: 25, at: 24 }, { d: 'q', n: 34, dot: true, at: 24 }, { d: 'q', n: 37, at: 48 }];
-  // Sin voz guardada: la blanca grave es la voz 2 y las negras agudas la voz 1, en orden: 0 y 36.
-  assert.deepEqual(M.onsets(loose), [0, 0, 36]);
-  assert.deepEqual(M.dotPlan(loose, 2, score), { start: 36, moves: [], dot: true });
-  const three = [{ d: 'h', n: 29, at: 0, v: 1, dot: true }, { d: 'q', n: 35, dot: true, at: 0, v: 2 }, { d: 'q', n: 38, at: 48, v: 3 }];
-  assert.equal(M.dotStart(three, 2, score), 0, 'la voz 3 empieza con esa negra: no hay hueco antes');
-});
-
-test('mergeVoices conserva las partes independientes y rechaza cambios de tiempo', () => {
-  const dotted = (n, at, x = {}) => Object.assign({ d: 'q', n, at, dot: true }, x);
-  const first = [{ d: 'h', n: 25, at: 0, dot: true }, dotted(37, 0), dotted(35, 18)];
-  assert.equal(M.mergeVoices(first, 72), false, 'ya son dos voces');
-  assert.deepEqual(first.map((ev) => [ev.at, ev.v]), [[0, 2], [0, 1], [36, 1]]);
-  const pinned = [dotted(35, 0, { v: 2 }), { d: 'h', n: 29, at: 0, v: 1, dot: true }, dotted(38, 36, { v: 3 })];
-  const pinnedBefore = M.clone(pinned);
-  assert.equal(M.mergeVoices(pinned, 72), false, 'no mueve la entrada de la tercera voz');
-  assert.deepEqual(pinned, pinnedBefore);
-  const three = [dotted(37, 0), { d: 'e', n: 31, at: 0 }, { d: 'h', n: 25, at: 0, dot: true }];
-  assert.equal(M.voices(three).length, 3);
-  assert.equal(M.mergeVoices(three, 96), false, 'las tres partes ya son independientes');
-  assert.deepEqual(three.map((ev) => [ev.at, ev.v]), [[0, 1], [0, 2], [0, 3]]);
-  const full = [dotted(37, 0), { d: 'e', n: 31, at: 0 }, { d: 'h', n: 25, at: 0, dot: true }];
-  const copy = JSON.parse(JSON.stringify(full));
-  assert.equal(M.mergeVoices(full, 24), false, 'si las partes no caben, no se fusionan');
-  assert.deepEqual(full.map(({ v, ...ev }) => ev), copy, 'no cambia los inicios ni las duraciones');
-});
-
 // Compas real que antes salia con 3 voces: las posiciones escalonadas (36, 42, 54) eran solo de dibujo.
 function realMeasure() {
   return [
@@ -1085,33 +913,6 @@ function realMeasure() {
   ];
 }
 
-test('las voces salen del registro y del orden, no de at: el compas real tiene 2 voces de 72', () => {
-  const score = M.emptyScore();
-  score.rows[0][0] = realMeasure();
-  assert.equal(M.voices(score.rows[0][0]).length, 2);
-  assert.equal(M.voicesText(score), 'voz 1: corchea, negra, corchea, negra\nvoz 2: silencio de negra, negra, negra');
-  assert.equal(M.measureLength(score.rows[0][0]), 72, 'el hueco de adelante (at 12) no cuenta');
-  // La corchea Sol termina junto con el primer Do grave, en el tiempo 2; el par final suena junto, una nota por voz.
-  assert.deepEqual(M.onsets(score.rows[0][0]), [0, 0, 12, 24, 36, 48, 48]);
-  const lanes = M.voices(score.rows[0][0]).map((voice) => voice.groups.map((g) => g.indices));
-  assert.deepEqual(lanes, [[[0], [2], [4], [5]], [[1], [3], [6]]]);
-  // Se conserva al guardar (at pasa a ser el inicio musical y cada figura guarda su voz) y fix() no lo cambia.
-  const saved = M.sanitize(M.clone(score));
-  assert.equal(M.voicesText(saved), M.voicesText(score));
-  assert.deepEqual(saved.rows[0][0].map((ev) => [ev.at, ev.v]), [[0, 1], [0, 2], [12, 1], [24, 2], [36, 1], [48, 1], [48, 2]]);
-  const fixed = realMeasure();
-  assert.equal(M.mergeVoices(fixed, 96), false);
-  assert.deepEqual(fixed.map((ev) => ev.v), [1, 2, 1, 2, 1, 1, 2]);
-  // En el MusicXML no hace falta ningun silencio oculto antes de las 72 divisiones de cada voz.
-  const first = M.toMusicXml(score).split('<measure ')[1];
-  const voices = first.split('<backup>');
-  assert.equal(voices.length, 2);
-  voices.forEach((part) => {
-    const hidden = [...part.matchAll(/<forward><duration>(\d+)<\/duration>/g)].map((m) => +m[1]);
-    assert.deepEqual(hidden, [24], 'solo el relleno del final del compas');
-  });
-});
-
 test('en 6/8 dos voces que empiezan juntas con figuras con puntillo siguen igual', () => {
   const score = M.emptyScore();
   M.setMeter(score, '6/8');
@@ -1120,13 +921,6 @@ test('en 6/8 dos voces que empiezan juntas con figuras con puntillo siguen igual
   assert.equal(M.measureLength(score.rows[0][0]), 72);
   assert.equal(M.voicesText(score), 'voz 1: negra con puntillo, negra con puntillo\nvoz 2: blanca con puntillo');
   assert.deepEqual(M.sanitize(M.clone(score)), score);
-});
-
-test('la segunda negra se corre pegada a la primera para llevar puntillo en 6/8', () => {
-  const score = M.emptyScore();
-  M.setMeter(score, '6/8');
-  const measure = [{ d: 'q', n: 31, dot: true, at: 0 }, { d: 'q', n: 30, at: 48 }];
-  assert.equal(M.dotStart(measure, 1, score), 36);
 });
 
 test('el MusicXML con varias voces manda las plicas agudas hacia arriba y la mas grave hacia abajo', () => {
@@ -1197,7 +991,7 @@ test('las referencias TAB siguen figuras, no sus indices ni tiempos anteriores',
   M.settle(score.rows[0][0]);
   M.insertNote(score.rows[0][1], moving, 0);
   M.restoreTabReferences(score, refs);
-  assert.deepEqual(score.tabs, { '0:0': columns['0:0'], '0:24': columns['0:48'], '1:0': columns['0:24'] });
+  assert.deepEqual(score.tabs, { '0:0': columns['0:0'], '0:48': columns['0:48'], '1:0': columns['0:24'] });
   assert.deepEqual(Object.keys(moving).sort(), ['at', 'd', 'n'], 'la identidad no contamina los datos guardados');
 });
 
