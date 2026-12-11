@@ -27,6 +27,7 @@ const {
 } = require("./lib/locales");
 const path = require("path");
 const { fingerprintAssets } = require("./lib/fingerprint");
+const { CLOSE_ICON } = require("./lib/modal");
 const { writeVerovioBrowser } = require("./lib/verovio-browser");
 const { renderEmptyStaff } = require("./lib/score-initial-staff");
 const { minifyAssets } = require("./lib/minify-assets");
@@ -1180,6 +1181,8 @@ const partituraPromoStaff = await require("./lib/score-partitura-promo").renderP
 // Render the score editor page (src/site/score-editor.html).
 function renderScoreEditorPage(template, strings, locale) {
   let html = fillPageChrome(template, strings, locale, SCORE_EDITOR_SLUG).split("%%SCORE_INITIAL_STAFF%%").join(initialStaff)
+    .split("%%scoreCloseLabel%%").join(escapeHtml(strings.artArpeggiosClose))
+    .split("%%SCORE_CLOSE_ICON%%").join(CLOSE_ICON)
     .split("%%SCORE_PARTITURA_EXAMPLE%%").join(partituraPromoStaff)
     .split("%%scorePartituraTitle%%").join(escapeHtml(strings.scorePartituraTitle))
     .split("%%scorePartituraLink%%").join(escapeHtml(strings.scorePartituraLink))

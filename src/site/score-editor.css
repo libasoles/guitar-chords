@@ -19,8 +19,47 @@ body.score-body {
   .score-main .score-sheet { overflow: clip; overflow-clip-margin: 3rem; }
 }
 
-.score-body .site-header {
-  border-bottom: 0;
+/* La pagina se ve como un modal: sin encabezado, con el logo arriba a la izquierda y la X arriba a la derecha.
+   Solo en pantalla, para que la impresion siga ocultando el encabezado. */
+@media screen {
+  body.score-body { margin-top: 0.5rem; }
+
+  .score-body .site-header {
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .score-body .site-header a { border-bottom: 0; }
+
+  .score-home {
+    width: 56px;
+    height: 56px;
+    background: url("guitar-player-cubist-left-head.svg") center / contain no-repeat;
+  }
+
+  .score-close {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    color: var(--ink);
+  }
+  .score-close svg { width: 2rem; height: 2rem; }
+  .score-close:hover { background: #0000000f; }
+  .score-home:focus-visible,
+  .score-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+/* Desde este ancho las esquinas quedan fuera de la columna: logo y X flotan ahi y las pestanas suben hasta arriba. */
+@media screen and (min-width: 1360px) {
+  .score-body .site-header { display: block; }
+  .score-home,
+  .score-close { position: fixed; z-index: 5; }
+  .score-home { top: 0.4rem; left: max(1rem, 2vw); width: 72px; height: 72px; }
+  .score-close { top: 1rem; right: max(1rem, 2vw); }
 }
 
 .score-workspace {
