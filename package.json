@@ -24,7 +24,7 @@
     "build:ext": "node scripts/build-ext.js",
     "build": "npm run build:site && npm run build:ext",
     "test:unit": "node --test test/*.unit.js",
-    "test:e2e": "node test/chord-finder.e2e.js && node test/chord-pinned-migration.e2e.js && node test/note-finder.e2e.js && node test/tab-editor.e2e.js && node test/picking-intervals.e2e.js && node test/fifths-wheel.e2e.js && node test/ninth-guide.e2e.js && node test/not-found.e2e.js && node test/score-editor.e2e.js && node test/score-migration.e2e.js && node test/score-loading.e2e.js && node test/score-document-tabs.e2e.js && node test/score-navigation.e2e.js && node test/score-paste-signatures.e2e.js && node test/score-signature-preview.e2e.js && node test/score-reorder.e2e.js && node scripts/run-e2e.js articles && node test/extensions.e2e.js",
+    "test:e2e": "node test/chord-finder.e2e.js && node test/chord-pinned-migration.e2e.js && node test/note-finder.e2e.js && node test/tab-editor.e2e.js && node test/picking-intervals.e2e.js && node test/fifths-wheel.e2e.js && node test/ninth-guide.e2e.js && node test/not-found.e2e.js && node test/score-editor.e2e.js && node test/score-migration.e2e.js && node test/score-loading.e2e.js && node test/score-document-tabs.e2e.js && node test/score-partitura-promo.e2e.js && node test/score-navigation.e2e.js && node test/score-paste-signatures.e2e.js && node test/score-signature-preview.e2e.js && node test/score-reorder.e2e.js && node scripts/run-e2e.js articles && node test/extensions.e2e.js",
     "test": "npm run test:unit && npm run test:e2e",
     "lighthouse": "node scripts/lighthouse.js",
     "build:ext:chords": "node scripts/build-ext.js chords",
@@ -37,7 +37,7 @@
     "@radix-ui/react-toast": "^1.3.1",
     "esbuild": "^0.28.2",
     "lighthouse": "^13.5.0",
-    "partitura": "github:libasoles/partitura#1f280b3a998b364966558ab47bab0dfeb0602593",
+    "partitura": "github:libasoles/partitura#be829bd3bbba3df866155b7ce8e5283a83b127b4",
     "playwright": "^1.61.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -15,7 +15,30 @@ async function openHandoff(actions) {
   actions.loadFile(new File([guitarClef(handoff.xml)], String(handoff.name || 'score.musicxml'), { type: 'application/vnd.recordare.musicxml+xml' }));
 }
 
+// The partitura.com.ar banner takes the open score along: Partitura opens it in a new tab (`#import=`, up to 36 measures;
+// see Partitura's score-handoff.js). The href is refreshed on hover, focus and press, so opening it in another tab
+// (Cmd/Ctrl/middle click) carries the score too; a plain click waits for the latest version before leaving.
+function bindPartituraPromo(actions) {
+  const link = document.querySelector('.score-partitura-promo');
+  if (!link || typeof actions.handoffUrl !== 'function') return;
+  const base = new URL(link.href);
+  base.searchParams.set('utm_source', 'guitar-chords');
+  base.searchParams.set('utm_medium', 'banner');
+  link.href = base.href;
+  const refresh = () => actions.handoffUrl(base.href).then((href) => { link.href = href; return href; }, () => link.href);
+  ['pointerenter', 'focus', 'pointerdown'].forEach((type) => link.addEventListener(type, refresh));
+  const track = () => { try { if (window.gtag) window.gtag('event', 'partitura_banner_click'); } catch (e) {} };
+  link.addEventListener('auxclick', (event) => { if (event.button === 1) track(); });
+  link.addEventListener('click', async (event) => {
+    track();
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.location.href = await refresh();
+  });
+}
+
 function bindActions(actions) {
+  bindPartituraPromo(actions);
   const icons = {
     upload: '<path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
     'file-music': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 18v-6l5-1v6"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="12.5" cy="17" r="1.5"/>',
