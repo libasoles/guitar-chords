@@ -92,5 +92,13 @@
   "noFretResults": {
     "message": "Ningún acorde coincide con esas notas.",
     "description": "No position has all the written frets"
+  },
+  "fretToggleText": {
+    "message": "Por cuerdas",
+    "description": "Text beside the magnifier"
+  },
+  "contactLabel": {
+    "message": "Escribimos",
+    "description": "Footer link to the issue tracker"
   }
 }

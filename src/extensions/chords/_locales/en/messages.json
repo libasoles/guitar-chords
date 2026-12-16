@@ -92,5 +92,13 @@
   "noFretResults": {
     "message": "No chord matches those notes.",
     "description": "No position has all the written frets"
+  },
+  "fretToggleText": {
+    "message": "By strings",
+    "description": "Text beside the magnifier"
+  },
+  "contactLabel": {
+    "message": "Write to us",
+    "description": "Footer link to the issue tracker"
   }
 }

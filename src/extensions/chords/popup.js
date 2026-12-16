@@ -22,6 +22,9 @@
 
   document.getElementById('tab-finder-label').textContent = i18n('tabFinderLabel', 'Identify chords by tabs');
 
+  document.getElementById('fret-toggle-label').textContent = i18n('fretToggleText', 'By strings');
+  document.getElementById('contact-label').textContent = i18n('contactLabel', 'Write to us');
+
   const input = document.getElementById('q');
   const results = document.getElementById('results');
   const resultsShell = document.getElementById('results-shell');

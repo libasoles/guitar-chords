@@ -100,11 +100,13 @@ body {
   flex: none;
 }
 .fret-toggle {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   height: 2.4rem;
-  padding: 0;
+  padding: 0 0.65rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
   background: #fff;
@@ -484,6 +486,7 @@ body {
 
 
 .panel-footer[hidden] { display: none; }
+#contact-link { margin-left: auto; }
 
 .panel-footer a {
   display: flex;
