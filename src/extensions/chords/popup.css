@@ -72,14 +72,29 @@ body {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  justify-content: space-between;
+}
+/* The text search and its reference stay left; the fret search goes right. */
+.reference-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: auto;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.reference-link:hover { text-decoration: underline; }
+.reference-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 #q {
-  flex: 0 1 360px;
+  flex: 0 1 260px;
   min-width: 0;
   font-family: var(--mono);
-  font-size: 1rem;
+  font-size: 0.9rem;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--rule);
   border-radius: 4px;

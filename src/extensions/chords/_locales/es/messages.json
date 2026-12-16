@@ -100,5 +100,13 @@
   "contactLabel": {
     "message": "Escribimos",
     "description": "Footer link to the issue tracker"
+  },
+  "referenceLabel": {
+    "message": "referencia",
+    "description": "Link beside the search input"
+  },
+  "referenceUrl": {
+    "message": "https://acordesdeguitarra.com.ar/#decoder",
+    "description": "Home page section on how to read a chord name"
   }
 }

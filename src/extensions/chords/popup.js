@@ -25,6 +25,9 @@
   document.getElementById('fret-toggle-label').textContent = i18n('fretToggleText', 'By strings');
   document.getElementById('contact-label').textContent = i18n('contactLabel', 'Write to us');
 
+  document.getElementById('reference-label').textContent = i18n('referenceLabel', 'reference');
+  document.getElementById('reference-link').href = i18n('referenceUrl', 'https://acordesdeguitarra.com.ar/en/#decoder');
+
   const input = document.getElementById('q');
   const results = document.getElementById('results');
   const resultsShell = document.getElementById('results-shell');
