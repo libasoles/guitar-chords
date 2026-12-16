@@ -280,6 +280,8 @@ async function layoutAndTools(page) {
 async function chords(context, url) {
   let page = await context.newPage();
   await page.goto(url);
+  assert.deepEqual(await page.locator('#results .card .name').allTextContents(), ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    'the natural chords are listed before searching');
   await page.locator('#q').fill('Cmaj7');
   const card = page.locator('#results .card').filter({ has: page.locator('.name', { hasText: /^Cmaj7$/ }) }).first();
   assert.equal(await card.locator('.name').textContent(), 'Cmaj7', 'chord search still returns the requested chord');

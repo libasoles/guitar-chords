@@ -44,6 +44,7 @@
   const MAX_POPUP_HEIGHT = 600;
   const NOTATION_STORAGE_KEY = 'chordNotation';
   const PINNED_STORAGE_KEY = 'pinnedChords';
+  const DEFAULT_CHORDS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
   const SEARCH_EXAMPLE_CHORDS = ['Cmaj7', 'Am7', 'D/F#'];
 
   function loadPinned() {
@@ -470,7 +471,12 @@
     const query = input.value;
     const matches = matchChords(query, window.CHORDS, notation);
 
-    if (query.trim() === '') return;
+    // With no search the natural major chords are listed.
+    if (query.trim() === '') {
+      const grid = cardGrid(results);
+      DEFAULT_CHORDS.forEach((name) => buildCard(window.CHORDS.find((chord) => chord.name === name), grid));
+      return;
+    }
 
     if (matches.length === 0) return showNoResults('noResults', 'No matching chords.');
 
@@ -481,7 +487,6 @@
   function render() {
     renderPinned();
     renderResults();
-    document.getElementById('panel-footer').hidden = input.value.trim() === '' && !fretSearch.active();
     syncPopupHeight();
     syncResultsFade();
   }
