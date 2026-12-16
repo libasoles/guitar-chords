@@ -16,7 +16,7 @@
 * { box-sizing: border-box; }
 
 html, body {
-  width: 360px;
+  width: 780px;
   margin: 0;
 }
 
@@ -92,6 +92,75 @@ body {
   outline-offset: -1px;
   border-color: var(--accent);
 }
+
+/* ----- Fret search: magnifier and drop-down tab ----- */
+
+.fret-search {
+  position: relative;
+  flex: none;
+}
+.fret-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.fret-toggle:hover { color: var(--ink); }
+.fret-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.fret-toggle svg { width: 1.2rem; height: 1.2rem; }
+.fret-search .icon-clear,
+.fret-search.is-active .icon-search { display: none; }
+.fret-search.is-active .icon-clear { display: block; }
+
+.fret-popup {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: max-content;
+  padding: 0.7rem 0.9rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 24px #0002;
+}
+.fret-popup[hidden] { display: none; }
+/* A single column of frets: the other columns never show. */
+.query-tab {
+  display: block;
+  /* ascii-tabs lays out its cells only once it measures a non-empty sheet. */
+  width: max-content;
+  min-width: 50px;
+  --ascii-tabs-font: var(--mono);
+  --ascii-tabs-font-size: 18px;
+  font-family: var(--mono);
+  font-size: 18px;
+}
+.query-tab .ascii-tabs-cell:not([data-c="0"]) { display: none; }
+.fret-clear {
+  border: 0;
+  background: none;
+  padding: 0.15rem 0.25rem;
+  color: #8a8a8a;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.fret-clear:hover,
+.fret-clear:focus-visible { color: var(--ink); }
 
 .notation-group {
   flex: 0 0 auto;
@@ -240,6 +309,19 @@ body {
   opacity: 1;
 }
 
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.root-group,
+.card-grid { flex: none; }
+.root-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
 #results {
   margin-top: 0;
   display: flex;
@@ -258,7 +340,8 @@ body {
   background: #fff;
   border: 1px solid var(--rule);
   border-radius: 6px;
-  padding: 0.7rem 0.6rem 0.5rem;
+  /* Room for the pin above the diagram. */
+  padding: 2rem 0.6rem 0.5rem;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -267,10 +350,11 @@ body {
 
 .pin-button {
   position: absolute;
-  top: 0.3rem;
-  right: 0.3rem;
-  width: 2.6rem;
-  height: 2.6rem;
+  z-index: 3;
+  top: 0.15rem;
+  right: 0.15rem;
+  width: 2rem;
+  height: 2rem;
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
@@ -283,8 +367,8 @@ body {
 }
 
 .pin-button svg {
-  width: 1.12rem;
-  height: 1.8rem;
+  width: 1rem;
+  height: 1.5rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -305,8 +389,8 @@ body {
 }
 
 .card .diagram {
-  width: 150px;
-  height: 176px;
+  width: 136px;
+  height: 160px;
 }
 .card .diagram svg {
   width: 100%;
@@ -315,7 +399,7 @@ body {
 
 .card .diagram-wrap {
   position: relative;
-  width: 150px;
+  width: 136px;
   margin: 0 auto;
 }
 
@@ -372,6 +456,8 @@ body {
   display: none;
 }
 
+.fret-card .diagram { margin: 0 auto; }
+
 .card .name {
   font-family: var(--mono);
   font-weight: 600;
@@ -388,15 +474,16 @@ body {
 /* ----- Footer ----- */
 
 .panel-footer {
+  display: flex;
+  gap: 1.2rem;
   padding-top: 0.75rem;
   text-align: left;
   font-family: var(--sans);
   font-size: 0.75rem;
 }
 
-.panel-footer a + a {
-  margin-top: 0.35rem;
-}
+
+.panel-footer[hidden] { display: none; }
 
 .panel-footer a {
   display: flex;

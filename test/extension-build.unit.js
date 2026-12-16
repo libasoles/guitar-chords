@@ -21,7 +21,7 @@ test('building Chords preserves sibling outputs and packages its complete runtim
   assert.equal(manifest.default_locale, 'en');
   assert.deepEqual(manifest.permissions, []);
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/en/messages.json'))).appName.message, 'Guitar Chords');
-  for (const file of ['popup.html', 'popup.js', 'popup.css', 'chords-db.js', 'chord-search.js', 'chord-positions.js', 'chord-diagram.js', 'note-names.js', 'vendor/svguitar.umd.js', 'vendor/fuzzysort.js', ...Object.values(manifest.icons)]) {
+  for (const file of ['popup.html', 'popup.js', 'popup.css', 'chords-db.js', 'chord-search.js', 'chord-positions.js', 'chord-diagram.js', 'note-names.js', 'fret-search.js', 'arpeggio-data.js', 'vendor/svguitar.umd.js', 'vendor/fuzzysort.js', 'vendor/ascii-tabs.js', ...Object.values(manifest.icons)]) {
     assert.ok(fs.statSync(path.join(extension, file)).size > 0, file);
   }
   const packaged = execFileSync('unzip', ['-Z1', path.join(output, 'chords.zip')], { encoding: 'utf8' }).trim().split('\n').filter(name => !name.endsWith('/')).sort();

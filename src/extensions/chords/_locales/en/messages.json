@@ -76,5 +76,21 @@
   "posBarre5": {
     "message": "Barre on the 5th string",
     "description": "Label for a chord's barre voicing rooted on the 5th string"
+  },
+  "fretSearchLabel": {
+    "message": "Search by notes on the strings",
+    "description": "Magnifier button and drop-down to write frets"
+  },
+  "fretClearSearch": {
+    "message": "Clear search",
+    "description": "Magnifier button while it clears the fret search"
+  },
+  "fretClearNotes": {
+    "message": "Clear notes",
+    "description": "Button that empties the fret tab"
+  },
+  "noFretResults": {
+    "message": "No chord matches those notes.",
+    "description": "No position has all the written frets"
   }
 }

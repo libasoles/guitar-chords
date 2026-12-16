@@ -5,9 +5,9 @@
   'use strict';
 
   // chrome.i18n is available in extension context; fall back to English in tests.
-  function i18n(key, fallback) {
+  function i18n(key, fallback, substitution) {
     if (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getMessage) {
-      const msg = chrome.i18n.getMessage(key);
+      const msg = chrome.i18n.getMessage(key, substitution);
       if (msg) return msg;
     }
     return fallback;
@@ -31,6 +31,10 @@
   const notationAmerican = document.getElementById('notation-american');
   const notationSpanish = document.getElementById('notation-spanish');
   const { matchChords } = window.ChordSearch;
+  const arpeggioRoots = window.ARPEGGIO_ROOTS.map(({ root, variants }) => ({
+    root,
+    chords: variants.flatMap((variant) => variant.chords),
+  }));
   const MAX_POPUP_HEIGHT = 600;
   const NOTATION_STORAGE_KEY = 'chordNotation';
   const PINNED_STORAGE_KEY = 'pinnedChords';
@@ -42,6 +46,7 @@
       const parsed = stored ? JSON.parse(stored) : [];
       return parsed.map((entry) => {
         const pinned = typeof entry === 'string' ? { name: entry, positionIndex: 0 } : entry;
+        if (pinned.form) return pinned;
         const chord = window.CHORDS.find((c) => c.name === pinned.name) ||
           window.CHORDS.find((c) => (c.aliases || []).includes(pinned.name));
         return chord ? { ...pinned, name: chord.name } : pinned;
@@ -60,6 +65,21 @@
   }
 
   const pinnedChordNames = loadPinned();
+
+  let fretTimer;
+  const fretSearch = window.FretSearch.create({
+    container: document.getElementById('fret-search'),
+    labels: {
+      search: i18n('fretSearchLabel', 'Search by notes on the strings'),
+      clearSearch: i18n('fretClearSearch', 'Clear search'),
+      clearNotes: i18n('fretClearNotes', 'Clear notes'),
+    },
+    onChange() {
+      input.value = '';
+      clearTimeout(fretTimer);
+      fretTimer = setTimeout(() => { render(); results.scrollTop = 0; }, fretSearch.active() ? 200 : 0);
+    },
+  });
 
   function loadNotation() {
     try {
@@ -162,33 +182,47 @@
     renderPosition(card, chord, positions);
   }
 
-  function pinnedIndexOf(chordName) {
-    return pinnedChordNames.findIndex((entry) => entry.name === chordName);
+  const arpeggioByKey = new Map(arpeggioRoots.flatMap((root) => root.chords).map((chord) => [pinKey(chord), chord]));
+
+  // A chord of the text search is pinned by name; one of the fret search by name and form,
+  // since the same name has several positions there.
+  function pinKey(chord) {
+    return chord.form ? chord.name + '|' + chord.form.join(',') : chord.name;
   }
 
   function isPinned(chord) {
-    return pinnedIndexOf(chord.name) !== -1;
+    return pinnedChordNames.some((entry) => pinKey(entry) === pinKey(chord));
+  }
+
+  // Pinning rebuilds the results: keep the reader where they were.
+  function renderInPlace() {
+    const scrollTop = results.scrollTop;
+    render();
+    results.scrollTop = scrollTop;
+    syncResultsFade();
   }
 
   function pinChord(chord) {
     if (isPinned(chord)) return;
-    pinnedChordNames.push({ name: chord.name, positionIndex: positionIndexByName.get(chord.name) || 0 });
+    pinnedChordNames.push(chord.form
+      ? { name: chord.name, form: chord.form }
+      : { name: chord.name, positionIndex: positionIndexByName.get(chord.name) || 0 });
     savePinned();
-    render();
+    renderInPlace();
   }
 
-  function unpinChord(chordName) {
-    const index = pinnedIndexOf(chordName);
+  function unpinChord(key) {
+    const index = pinnedChordNames.findIndex((entry) => pinKey(entry) === key);
     if (index === -1) return;
     pinnedChordNames.splice(index, 1);
     savePinned();
-    render();
+    renderInPlace();
   }
 
   function clearPinned() {
     pinnedChordNames.length = 0;
     savePinned();
-    render();
+    renderInPlace();
   }
 
   pinnedClear.addEventListener('click', clearPinned);
@@ -196,27 +230,30 @@
   function getPinnedChords() {
     return pinnedChordNames
       .map((entry) => {
+        if (entry.form) {
+          const found = arpeggioByKey.get(pinKey(entry));
+          // The labels under the strings are unreadable at the pinned size.
+          return found ? { ...found.card, stringNotes: undefined, key: pinKey(entry) } : null;
+        }
         const chord = window.CHORDS.find((c) => c.name === entry.name);
         if (!chord) return null;
         const positions = chordPositions(chord);
         const pos = positions[entry.positionIndex] || positions[0];
         return {
-          name: chord.name, families: chord.families, aliases: chord.aliases, notes: chord.notes,
+          key: chord.name, name: chord.name, families: chord.families, aliases: chord.aliases, notes: chord.notes,
           fingers: pos.fingers, barres: pos.barres, position: pos.position,
         };
       })
       .filter(Boolean);
   }
 
-  function buildCard(chord) {
-    const card = document.createElement('div');
-    card.className = 'card';
-
+  function buildPinButton(chord) {
     const pin = document.createElement('button');
     pin.type = 'button';
     pin.className = 'pin-button';
-    pin.setAttribute('aria-label', i18n('pinAriaLabel', 'Pin ' + chord.name).replace('$CHORD$', chord.name));
-    pin.title = i18n('pinAriaLabel', 'Pin ' + chord.name).replace('$CHORD$', chord.name);
+    const pinLabel = i18n('pinAriaLabel', 'Pin ' + chord.name, displayName(chord));
+    pin.setAttribute('aria-label', pinLabel);
+    pin.title = pinLabel;
     pin.innerHTML = [
       '<svg viewBox="0 0 24 24" aria-hidden="true">',
       '<path d="M9 3.5h6"/><path d="M10 3.5v5.2l-2.8 3.1v0.9h9.6v-0.9L14 8.7V3.5"/><path d="M12 12.7v7.8"/>',
@@ -228,7 +265,13 @@
     } else {
       pin.addEventListener('click', () => pinChord(chord));
     }
-    card.appendChild(pin);
+    return pin;
+  }
+
+  function buildCard(chord, grid) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.appendChild(buildPinButton(chord));
 
     const positions = chordPositions(chord);
 
@@ -277,7 +320,7 @@
     notes.textContent = displayNotes(chord);
     card.appendChild(notes);
 
-    results.appendChild(card);
+    grid.appendChild(card);
     renderPosition(card, chord, positions);
     return card;
   }
@@ -289,11 +332,11 @@
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'pinned-remove';
-    const unpinLabel = i18n('unpinAriaLabel', 'Unpin ' + chord.name).replace('$CHORD$', chord.name);
+    const unpinLabel = i18n('unpinAriaLabel', 'Unpin ' + chord.name, displayName(chord));
     remove.setAttribute('aria-label', unpinLabel);
     remove.title = unpinLabel;
     remove.textContent = '×';
-    remove.addEventListener('click', () => unpinChord(chord.name));
+    remove.addEventListener('click', () => unpinChord(chord.key));
     item.appendChild(remove);
 
     const diagram = document.createElement('div');
@@ -333,44 +376,117 @@
     chords.forEach(buildPinnedCard);
   }
 
+  function cardGrid(parent) {
+    const grid = document.createElement('div');
+    grid.className = 'card-grid';
+    parent.appendChild(grid);
+    return grid;
+  }
+
+  function showNoResults(key, fallback) {
+    const msg = document.createElement('div');
+    msg.className = 'msg';
+    const image = document.createElement('img');
+    image.className = 'empty-image';
+    image.src = 'note-finder-empty.png';
+    image.alt = '';
+    image.width = 1301;
+    image.height = 1209;
+    msg.appendChild(image);
+    const text = document.createElement('div');
+    text.textContent = i18n(key, fallback);
+    msg.appendChild(text);
+    results.appendChild(msg);
+  }
+
+  // A single fret can match hundreds of positions: diagrams are drawn when they scroll into view.
+  const lazyDiagrams = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      lazyDiagrams.unobserve(entry.target);
+      drawDiagram(entry.target, entry.target.chord);
+    });
+  }, { root: results, rootMargin: '200px' });
+
+  function buildArpeggioCard(chord, grid) {
+    const card = document.createElement('div');
+    card.className = 'card fret-card';
+    card.appendChild(buildPinButton(chord));
+
+    const diagram = document.createElement('div');
+    diagram.className = 'diagram';
+    const stringNotes = notation === 'es' && window.NoteNames
+      ? chord.card.stringNotes.map((note) => window.NoteNames.toSpanishName(note))
+      : chord.card.stringNotes;
+    diagram.chord = { ...chord.card, stringNotes };
+    card.appendChild(diagram);
+
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = displayName(chord);
+    card.appendChild(name);
+
+    grid.appendChild(card);
+    lazyDiagrams.observe(diagram);
+  }
+
+  function rootTitle(root) {
+    if (root === 'Dim7') return 'dim7';
+    const name = root.replace('b', '♭').replace('#', '♯');
+    return displayName({ name });
+  }
+
+  // Every position that has all the written frets, grouped by root.
+  function renderFretResults() {
+    const frets = fretSearch.frets();
+    let found = false;
+    arpeggioRoots.forEach(({ root, chords }) => {
+      const matches = chords.filter((chord) => frets.every((fret, s) => fret === null || chord.form[s] === fret));
+      if (!matches.length) return;
+      found = true;
+      const group = document.createElement('section');
+      group.className = 'root-group';
+      const title = document.createElement('h2');
+      title.className = 'root-title';
+      title.textContent = rootTitle(root);
+      group.appendChild(title);
+      results.appendChild(group);
+      const grid = cardGrid(group);
+      matches.forEach((chord) => buildArpeggioCard(chord, grid));
+    });
+    if (!found) showNoResults('noFretResults', 'No chord matches those notes.');
+  }
+
   function renderResults() {
+    lazyDiagrams.disconnect();
     results.textContent = '';
+    if (fretSearch.active()) return renderFretResults();
     const query = input.value;
     const matches = matchChords(query, window.CHORDS, notation);
 
     if (query.trim() === '') return;
 
-    if (matches.length === 0) {
-      const msg = document.createElement('div');
-      msg.className = 'msg';
-      const image = document.createElement('img');
-      image.className = 'empty-image';
-      image.src = 'note-finder-empty.png';
-      image.alt = '';
-      image.width = 1301;
-      image.height = 1209;
-      msg.appendChild(image);
-      const text = document.createElement('div');
-      text.textContent = i18n('noResults', 'No matching chords.');
-      msg.appendChild(text);
-      results.appendChild(msg);
-      return;
-    }
+    if (matches.length === 0) return showNoResults('noResults', 'No matching chords.');
 
-    matches.forEach(buildCard);
+    const grid = cardGrid(results);
+    matches.forEach((chord) => buildCard(chord, grid));
   }
 
   function render() {
     renderPinned();
     renderResults();
-    document.getElementById('panel-footer').hidden = input.value.trim() === '';
+    document.getElementById('panel-footer').hidden = input.value.trim() === '' && !fretSearch.active();
     syncPopupHeight();
     syncResultsFade();
   }
 
   window.addEventListener('resize', () => { syncPopupHeight(); syncResultsFade(); });
   results.addEventListener('scroll', syncResultsFade, { passive: true });
-  input.addEventListener('input', render);
+  // One search at a time: whichever is used last takes over.
+  input.addEventListener('input', () => {
+    fretSearch.reset();
+    render();
+  });
   function selectNotation(next) {
     if (notation === next) return;
     notation = next;
