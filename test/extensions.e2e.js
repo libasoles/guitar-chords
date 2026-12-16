@@ -294,6 +294,43 @@ async function chords(context, url) {
   assert.deepEqual(await page.locator('.pinned-name').allTextContents(), ['Domaj7'], 'pinned chords and notation survive reopening');
   await page.locator('.pinned-remove').click();
   assert.equal(await page.locator('.pinned-card').count(), 0);
+  await fretSearch(page);
+}
+
+// The magnifier's fret search lists diagrams that pin beside the text search ones.
+async function fretSearch(page) {
+  assert.equal(await page.evaluate(() => document.body.clientWidth), 780);
+  await page.locator('#q').fill('Am');
+  const textPin = await page.locator('#results .card .name').first().textContent();
+  await page.locator('#results .pin-button').first().click();
+  await page.locator('.fret-toggle').click();
+  await page.waitForSelector('.query-tab .ascii-tabs-cell:focus, .query-tab .ascii-tabs-cell');
+  await page.locator('.query-tab .ascii-tabs-cell[data-c="0"][data-s="0"]').click();
+  await page.keyboard.type('0');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('1');
+  await page.waitForSelector('.fret-card .diagram svg');
+  assert.equal(await page.locator('#q').inputValue(), '', 'the fret search replaces the text search');
+  assert.equal(await page.locator('#results .root-title').first().textContent(), 'Do');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.fret-popup').isVisible(), false);
+  const names = page.locator('.fret-card .name');
+  assert.equal(await names.first().textContent(), 'Do');
+  await page.locator('.fret-card .pin-button').first().click();
+  assert.deepEqual(await page.locator('.pinned-name').allTextContents(), [textPin, 'Do']);
+  await page.reload();
+  assert.deepEqual(await page.locator('.pinned-name').allTextContents(), [textPin, 'Do'], 'both kinds of pin survive reopening');
+  await page.locator('#pinned-clear').click();
+  await page.locator('.fret-toggle').click();
+  await page.waitForSelector('.query-tab .ascii-tabs-cell');
+  await page.locator('.query-tab .ascii-tabs-cell[data-c="0"][data-s="0"]').click();
+  await page.keyboard.type('2');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('9');
+  await page.getByText('No chord matches those notes.').waitFor();
+  await page.locator('.fret-toggle').click();
+  await page.locator('#results .msg').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.fret-popup').isVisible(), false);
 }
 
 async function identifier(context, url) {

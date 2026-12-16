@@ -2,17 +2,29 @@
 const { drawIcon } = require('./icon-png');
 
 // Paths are relative to the repository; each product owns its packaged resources.
+// The positions are the arpeggio page's, with their diagrams, as one script.
+function writeArpeggioData({ root, output }) {
+  const fs = require('fs');
+  const path = require('path');
+  const { extensionChords } = require('./article-arpeggios');
+  const strings = Object.fromEntries(['en', 'es'].map(locale =>
+    [locale, JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/strings.' + locale + '.json'), 'utf8'))]));
+  fs.writeFileSync(path.join(output, 'arpeggio-data.js'), 'window.ARPEGGIO_ROOTS = ' + JSON.stringify(extensionChords(strings)) + ';\n');
+}
+
 module.exports = {
   chords: {
     source: 'src/extensions/chords',
-    files: ['manifest.json', 'popup.html', 'popup.js', 'popup.css', '_locales'],
+    files: ['manifest.json', 'popup.html', 'popup.js', 'popup.css', 'fret-search.js', '_locales'],
     resources: [
       ...['chords-db.js', 'chord-diagram.js', 'chord-positions.js', 'chord-search.js', 'note-names.js'].map(file => ({ from: 'src/shared/' + file, to: file })),
       { from: 'src/site/guitar-player-cubist-left-head.svg', to: 'guitar-player-cubist-left-head.svg' },
       { from: 'src/site/note-finder-empty.png', to: 'note-finder-empty.png' },
       { from: 'vendor/svguitar.umd.js', to: 'vendor/svguitar.umd.js' },
       { from: 'vendor/fuzzysort.js', to: 'vendor/fuzzysort.js' },
+      { from: 'vendor/ascii-tabs.js', to: 'vendor/ascii-tabs.js' },
     ],
+    prepare: writeArpeggioData,
     icons: { source: 'src/site/guitar-player-cubist-left-head.svg', fallback: drawIcon },
   },
   tabs: {
@@ -66,14 +78,6 @@ module.exports = {
       { from: 'vendor/ascii-tabs.js', to: 'vendor/ascii-tabs.js' },
     ],
     icons: { source: 'src/extensions/identifier/icon.svg', fallback: require('./identifier-icon').drawIdentifierIcon },
-    // The positions are the arpeggio page's, with their diagrams, as one script.
-    prepare({ root, output }) {
-      const fs = require('fs');
-      const path = require('path');
-      const { extensionChords } = require('./article-arpeggios');
-      const strings = Object.fromEntries(['en', 'es'].map(locale =>
-        [locale, JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/strings.' + locale + '.json'), 'utf8'))]));
-      fs.writeFileSync(path.join(output, 'arpeggio-data.js'), 'window.ARPEGGIO_ROOTS = ' + JSON.stringify(extensionChords(strings)) + ';\n');
-    },
+    prepare: writeArpeggioData,
   },
 };

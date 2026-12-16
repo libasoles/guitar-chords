@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Guitar Chords</title>
   <link rel="stylesheet" href="popup.css">
+  <script type="module" src="vendor/ascii-tabs.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -17,6 +18,18 @@
 
   <div class="search-row">
     <input type="search" id="q" autocomplete="off" spellcheck="false" autofocus>
+    <div class="fret-search" id="fret-search">
+      <button type="button" class="fret-toggle" aria-expanded="false">
+        <!-- Lucide: search -->
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <!-- Lucide: x -->
+        <svg class="icon-clear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="fret-popup" role="dialog" hidden>
+        <ascii-tabs class="query-tab" theme="light" labels="notes" spacing="3" variant="flat"><ascii-tabs-sheet></ascii-tabs-sheet></ascii-tabs>
+        <button type="button" class="fret-clear"></button>
+      </div>
+    </div>
   </div>
   <div class="pinned-shell" id="pinned-shell" hidden>
     <div class="pinned-header">
@@ -54,6 +67,8 @@
   <script src="chord-positions.js"></script>
   <script src="chord-search.js"></script>
   <script src="note-names.js"></script>
+  <script src="arpeggio-data.js"></script>
+  <script src="fret-search.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
