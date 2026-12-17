@@ -747,6 +747,7 @@ function renderV7Page(template, strings, locale, page) {
       open: strings.cfPosOpen || "Open position",
       barre6: strings.cfPosBarre6 || "Barre on the 6th string",
       barre5: strings.cfPosBarre5 || "Barre on the 5th string",
+      upper: strings.cfPosUpper || "Higher on the neck",
     },
   };
 
@@ -972,6 +973,7 @@ function renderNoteFinderPage(template, strings, locale) {
     "cfPosOpen",
     "cfPosBarre6",
     "cfPosBarre5",
+    "cfPosUpper",
     "cfPosDim4",
     "cfPosDim5",
     "cfPosDim6",

@@ -153,6 +153,7 @@
     open: ['posOpen', 'Open position'],
     barre6: ['posBarre6', 'Barre on the 6th string'],
     barre5: ['posBarre5', 'Barre on the 5th string'],
+    upper: ['posUpper', 'Higher on the neck'],
     dim4: ['posRoot4', 'Root on the 4th string'],
     dim5: ['posRoot5', 'Root on the 5th string'],
     dim6: ['posRoot6', 'Root on the 6th string'],
@@ -191,6 +192,69 @@
     positionIndexByName.set(chord.name, idx);
     renderPosition(card, chord, positions);
   }
+
+  // The search by strings also reads every position of the chord catalog, as the arpeggio page's
+  // positions are mostly low on the neck: a form higher up (frets 7-12) has to be found as well.
+  (function addCatalogPositions() {
+    const ROOT_PITCH = { C: 0, Db: 1, D: 2, Eb: 3, E: 4, F: 5, 'F#': 6, G: 7, Ab: 8, A: 9, Bb: 10, B: 11 };
+    const NATURAL = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+    const OPEN_PITCH = [4, 11, 7, 2, 9, 4]; // String 1 first, as the forms are.
+    const mod = (n) => ((n % 12) + 12) % 12;
+    const pitchOf = (note) => {
+      const m = /^([A-G])([♯♭#b]?)$/.exec(note);
+      return m ? mod(NATURAL[m[1]] + (/[♯#]/.test(m[2]) ? 1 : /[♭b]/.test(m[2]) ? -1 : 0)) : null;
+    };
+    const normal = (name) => name.replace(/♯/g, '#').replace(/♭/g, 'b');
+    const groupOf = new Map(arpeggioRoots.map((group) => [ROOT_PITCH[group.root], group]));
+
+    // Fret on each string (string 1 first, null = not played): the barre is a floor, fingers press over it.
+    function formOf(position) {
+      const frets = {};
+      (position.barres || []).forEach((barre) => {
+        for (let s = barre.toString; s <= barre.fromString; s++) frets[s] = barre.fret;
+      });
+      position.fingers.forEach(([string, fret]) => {
+        if (fret === 'x') delete frets[string];
+        else frets[string] = fret === 'o' ? 0 : fret;
+      });
+      return [1, 2, 3, 4, 5, 6].map((string) => (string in frets ? frets[string] : null));
+    }
+
+    function stringNotesOf(chord, form) {
+      const spelled = new Map();
+      (chord.notes || '').split(' ').forEach((note) => {
+        const pitch = pitchOf(note);
+        if (pitch !== null && !spelled.has(pitch)) spelled.set(pitch, note);
+      });
+      const flats = /^[A-G]♭|^F/.test(chord.name);
+      const names = flats ? ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B']
+        : ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+      return form.map((fret, s) => {
+        if (fret === null) return '';
+        const pitch = mod(OPEN_PITCH[s] + fret);
+        return spelled.get(pitch) || names[pitch];
+      });
+    }
+
+    const seen = new Set();
+    arpeggioRoots.forEach((group) => group.chords.forEach((chord) => seen.add(normal(chord.name) + '|' + chord.form.join(','))));
+    window.CHORDS.forEach((chord) => {
+      const root = /^[A-G][♯♭]?/.exec(chord.name);
+      const group = root && groupOf.get(pitchOf(root[0]));
+      if (!group) return;
+      chordPositions(chord).forEach((position) => {
+        const form = formOf(position);
+        const key = normal(chord.name) + '|' + form.join(',');
+        if (form.filter((fret) => fret !== null).length < 3 || seen.has(key)) return;
+        seen.add(key);
+        group.chords.push({
+          name: chord.name,
+          form,
+          card: { name: chord.name, fingers: position.fingers, barres: position.barres, position: position.position, stringNotes: stringNotesOf(chord, form) },
+        });
+      });
+    });
+  })();
 
   const arpeggioByKey = new Map(arpeggioRoots.flatMap((root) => root.chords).map((chord) => [pinKey(chord), chord]));
 

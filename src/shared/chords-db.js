@@ -1856,5 +1856,1855 @@
 
 ];
 
+// >>> GENERADO por scripts/import-upper-positions.js (tombatossals/chords-db, MIT)
+(function (chords) {
+  var extra = {
+    "C": [
+      { fingers: [[6,'x'],[5,'x'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,10,'3'],[4,10,'4'],[3,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "D": [
+      { fingers: [[6,'x'],[5,5,'4'],[4,4,'3'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,12,'3'],[4,12,'4'],[3,11,'2']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "E": [
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,4,'2'],[2,5,'4'],[1,4,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,7,'4'],[4,6,'3'],[2,5,'2']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "G": [
+      { fingers: [[6,3,'2'],[5,2,'1'],[4,'o'],[3,'o'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'1'],[3,7,'2'],[2,8,'4'],[1,7,'3']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,10,'4'],[4,9,'3'],[2,8,'2']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "A": [
+      { fingers: [[6,'x'],[5,'o'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'1'],[3,9,'2'],[2,10,'4'],[1,9,'3']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "F": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,2,'2']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,5,'2'],[2,6,'4'],[1,5,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'4'],[4,7,'3'],[2,6,'2']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯": [
+      { fingers: [[6,'x'],[3,6,'2'],[2,7,'4'],[1,6,'3']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,9,'4'],[4,8,'3'],[2,7,'2']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,11,'2'],[3,11,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭": [
+      { fingers: [[6,4,'3'],[5,3,'2'],[1,'x']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'2'],[2,9,'4'],[1,8,'3']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,11,'4'],[4,10,'3'],[2,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭": [
+      { fingers: [[6,6,'4'],[5,5,'3'],[1,'x']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,10,'2'],[2,11,'4'],[1,10,'3']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "B": [
+      { fingers: [[4,4,'2'],[3,4,'3'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,11,'2'],[2,12,'4'],[1,11,'3']], barres: [{fromString:5,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,3,'3'],[2,2,'2']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,6,'2'],[3,6,'3'],[2,6,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,9,'3'],[5,8,'2'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'2'],[2,4,'4'],[1,3,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'4'],[4,5,'3'],[2,4,'2']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'1'],[3,5,'4'],[2,5,'4'],[1,5,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'1'],[3,9,'3'],[2,10,'4'],[1,8,'2']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Dm": [
+      { fingers: [[4,7,'3'],[3,7,'4'],[2,6,'2']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,8,'4'],[4,7,'2'],[3,7,'3'],[2,6,'1'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,12,'3'],[4,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "Em": [
+      { fingers: [[6,'o'],[3,4,'3'],[2,5,'4'],[1,3,'2']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,12,'4'],[5,10,'3'],[4,9,'1'],[3,9,'2'],[2,'x'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Fm": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,5,'3'],[2,6,'4'],[1,4,'2']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,13,'4'],[5,11,'2'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯m": [
+      { fingers: [[6,'x'],[3,6,'3'],[2,7,'4'],[1,5,'2']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'3'],[3,6,'2'],[2,7,'4'],[1,5,'1']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,11,'3'],[3,11,'4'],[2,10,'2']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gm": [
+      { fingers: [[6,3,'2'],[5,1,'1'],[4,'o'],[3,'o'],[2,3,'3'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'1'],[3,7,'3'],[2,8,'4'],[1,6,'2']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,12,'3'],[3,12,'4'],[2,11,'2']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "G♯m": [
+      { fingers: [[6,'x'],[5,'x'],[4,6,'1'],[3,8,'3'],[2,9,'4'],[1,7,'2']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'3'],[3,8,'2'],[2,9,'4'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,13,'3'],[3,13,'4'],[2,12,'2']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭m": [
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'1'],[3,10,'3'],[2,11,'4'],[1,9,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm": [
+      { fingers: [[4,4,'3'],[3,4,'4'],[2,3,'2']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'1'],[3,11,'3'],[2,12,'4'],[1,10,'2']], barres: [], position: 9, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,12,'3'],[3,11,'2'],[2,12,'4'],[1,10,'1']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "C♯m": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,2,'2'],[3,1,'1'],[2,2,'3'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,6,'3'],[3,6,'4'],[2,5,'2']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,9,'3'],[5,7,'2'],[2,'x'],[1,9,'4']], barres: [{fromString:4,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭m": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'3'],[2,4,'4'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,4,'4'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,8,'3'],[3,8,'4'],[2,7,'2']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' }
+    ],
+    "Cm": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,1,'2'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'3'],[3,5,'4'],[2,4,'2']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,8,'4'],[5,6,'2'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "A7": [
+      { fingers: [[6,'x'],[5,'o'],[1,3,'2']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'1'],[3,9,'3'],[2,8,'2'],[1,9,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "B7": [
+      { fingers: [[4,4,'3'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,5,'2']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,9,'3'],[3,8,'2']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "C7": [
+      { fingers: [[6,'x'],[5,'x'],[1,6,'2']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,10,'3'],[3,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "D7": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,4,'2'],[3,5,'4'],[2,3,'1'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,7,'3'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,12,'3'],[3,11,'2']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "E7": [
+      { fingers: [[6,'x'],[5,7,'3'],[4,6,'2'],[3,7,'4'],[2,5,'1'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,9,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,10,'2']], barres: [{fromString:4,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "G7": [
+      { fingers: [[6,'x'],[3,7,'3'],[2,6,'2'],[1,7,'4']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,12,'3'],[2,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "F7": [
+      { fingers: [[6,'x'],[3,5,'3'],[2,4,'2'],[1,5,'4']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,10,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,11,'2']], barres: [{fromString:4,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯7": [
+      { fingers: [[6,'x'],[3,6,'3'],[2,5,'2'],[1,6,'4']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,8,'2'],[3,9,'4'],[2,7,'1'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,11,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭7": [
+      { fingers: [[6,'x'],[5,'x'],[1,2,'2']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'3'],[2,7,'2'],[1,8,'4']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,13,'3'],[2,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭7": [
+      { fingers: [[6,'x'],[3,10,'3'],[2,9,'2'],[1,10,'4']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,13,'3'],[4,12,'2'],[3,13,'4'],[2,11,'1'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭7": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,3,'2'],[3,4,'4'],[2,2,'1'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'4'],[5,8,'3'],[1,7,'2']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭7": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'3'],[2,2,'2'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,9,'2']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am7": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'2'],[3,2,'3'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,5,'2'],[5,'x'],[4,5,'3'],[3,5,'3'],[2,5,'3'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o']], barres: [{fromString:4,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,9,'4'],[2,8,'2'],[1,8,'3']], barres: [{fromString:5,toString:4,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm7": [
+      { fingers: [[6,'x'],[5,'x'],[4,7,'2'],[3,7,'3'],[2,6,'1'],[1,8,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,12,'3']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,10,'2'],[5,'x'],[4,10,'3'],[3,10,'3'],[2,10,'3'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Em7": [
+      { fingers: [[6,'o'],[5,2,'2'],[4,'o'],[3,'o'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[3,4,'4'],[2,3,'2'],[1,3,'3']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,9,'3'],[2,8,'2']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[3,9,'3'],[2,8,'1'],[1,10,'4']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,12,'2'],[5,'x'],[4,12,'3'],[3,12,'3'],[2,12,'3'],[1,'x']], barres: [], position: 12, hasBarre: false, kind: 'upper' }
+    ],
+    "Fm7": [
+      { fingers: [[6,1,'2'],[5,'x'],[4,1,'3'],[3,1,'3'],[2,1,'3'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,5,'4'],[2,4,'2'],[1,4,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,10,'3'],[2,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2'],[3,10,'3'],[2,9,'1'],[1,11,'4']], barres: [], position: 9, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,13,'2'],[5,'x'],[4,13,'3'],[3,13,'3'],[2,13,'3'],[1,'x']], barres: [], position: 13, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m7": [
+      { fingers: [[6,2,'2'],[5,'x'],[4,2,'3'],[3,2,'3'],[2,2,'3'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'1'],[3,6,'4'],[2,5,'2'],[1,5,'3']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,11,'3'],[2,10,'2']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'2'],[3,11,'3'],[2,10,'1'],[1,12,'4']], barres: [], position: 10, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,14,'2'],[5,'x'],[4,14,'3'],[3,14,'3'],[2,14,'3'],[1,'x']], barres: [], position: 14, hasBarre: false, kind: 'upper' }
+    ],
+    "Gm7": [
+      { fingers: [[6,3,'2'],[5,'x'],[4,3,'3'],[3,3,'3'],[2,3,'3'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,7,'4'],[2,6,'2'],[1,6,'3']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'2'],[3,10,'3'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,12,'3'],[2,11,'2']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "G♯m7": [
+      { fingers: [[6,4,'2'],[5,'x'],[4,4,'3'],[3,4,'3'],[2,4,'3'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,8,'4'],[2,7,'2'],[1,7,'3']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,13,'3'],[2,12,'2']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭m7": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[3,3,'3'],[2,2,'1'],[1,4,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,10,'4'],[2,9,'2'],[1,9,'3']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bm7": [
+      { fingers: [[4,4,'3'],[2,3,'2']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[3,4,'3'],[2,3,'1'],[1,5,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'2'],[5,'x'],[4,7,'3'],[3,7,'3'],[2,7,'3'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,11,'4'],[2,10,'2'],[1,10,'3']], barres: [{fromString:5,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯m7": [
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[3,6,'3'],[2,5,'1'],[1,7,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'2'],[5,'x'],[4,9,'3'],[3,9,'3'],[2,9,'3'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'1'],[3,13,'4'],[2,12,'2'],[1,12,'3']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭m7": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'4'],[2,2,'2'],[1,2,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,8,'3'],[2,7,'2']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'2'],[3,8,'3'],[2,7,'1'],[1,9,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,11,'2'],[5,'x'],[4,11,'3'],[3,11,'3'],[2,11,'3'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Cm7": [
+      { fingers: [[4,5,'3'],[2,4,'2']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2'],[3,5,'3'],[2,4,'1'],[1,6,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,8,'2'],[5,'x'],[4,8,'3'],[3,8,'3'],[2,8,'3'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Cmaj7": [
+      { fingers: [[6,3,'2'],[5,3,'3'],[4,2,'1'],[3,'o'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'3'],[3,4,'2'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'1'],[3,12,'3'],[2,12,'3'],[1,12,'3']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Fmaj7": [
+      { fingers: [[5,3,'4'],[4,2,'2'],[3,2,'3']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,5,'3'],[2,5,'3'],[1,5,'3']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,10,'3'],[3,9,'2'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gmaj7": [
+      { fingers: [[5,5,'4'],[4,4,'2'],[3,4,'3']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,7,'3'],[2,7,'3'],[1,7,'3']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[4,12,'3'],[3,11,'2'],[2,12,'4']], barres: [{fromString:5,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯maj7": [
+      { fingers: [[6,'x'],[3,6,'3'],[2,6,'3'],[1,6,'3']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'4'],[4,8,'3']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,11,'3'],[3,10,'2'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭maj7": [
+      { fingers: [[6,'x'],[3,8,'3'],[2,8,'3'],[1,8,'3']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,13,'3'],[3,12,'2'],[2,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭maj7": [
+      { fingers: [[6,'x'],[5,'x'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,8,'4'],[4,7,'2'],[3,7,'3']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,10,'3'],[2,10,'3'],[1,10,'3']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bmaj7": [
+      { fingers: [[4,4,'3'],[3,3,'2'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,9,'4'],[4,8,'2'],[3,8,'3']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,11,'3'],[2,11,'3'],[1,11,'3']], barres: [{fromString:5,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭maj7": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,3,'3']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,6,'3'],[3,5,'2'],[2,6,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,9,'1'],[5,'x'],[4,10,'3'],[3,10,'4'],[2,9,'2'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭maj7": [
+      { fingers: [[6,'x'],[3,3,'3'],[2,3,'3'],[1,3,'3']], barres: [{fromString:5,toString:4,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'4'],[4,5,'3']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,8,'3'],[3,7,'2'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Amaj7": [
+      { fingers: [[6,'x'],[5,'o'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,7,'4'],[4,6,'2'],[3,6,'3']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'1'],[3,9,'3'],[2,9,'3'],[1,9,'3']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Dmaj7": [
+      { fingers: [[6,'x'],[5,5,'4'],[4,4,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,7,'3'],[3,6,'2'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Emaj7": [
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,4,'3'],[2,4,'3'],[1,4,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,7,'4'],[4,6,'3']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,9,'3'],[3,8,'2'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "AmMaj7": [
+      { fingers: [[5,7,'3'],[4,6,'2']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,9,'3'],[2,9,'4'],[1,8,'2']], barres: [{fromString:5,toString:4,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,12,'4'],[4,10,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "DmMaj7": [
+      { fingers: [[4,7,'4'],[3,6,'2'],[2,6,'3']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,12,'3'],[4,11,'2']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "EmMaj7": [
+      { fingers: [[6,'o'],[3,4,'3'],[2,4,'4'],[1,3,'2']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'4'],[4,5,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,9,'4'],[3,8,'2'],[2,8,'3']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "FmMaj7": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,5,'3'],[2,5,'4'],[1,4,'2']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,10,'4'],[3,9,'2'],[2,9,'3']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,15,'4'],[3,13,'2'],[2,13,'3'],[1,12,'1']], barres: [], position: 12, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯mMaj7": [
+      { fingers: [[6,'x'],[3,6,'3'],[2,6,'4'],[1,5,'2']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'4'],[4,7,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,11,'4'],[3,10,'2'],[2,10,'3']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "GmMaj7": [
+      { fingers: [[6,3,'3'],[5,1,'1'],[4,'o'],[3,'o'],[2,3,'4'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,7,'3'],[2,7,'4'],[1,6,'2']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[4,12,'4'],[3,11,'2'],[2,11,'3']], barres: [{fromString:5,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "G♯mMaj7": [
+      { fingers: [[6,'x'],[5,2,'2'],[2,4,'4'],[1,3,'3']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'3'],[2,8,'4'],[1,7,'2']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[4,13,'4'],[3,12,'2'],[2,12,'3']], barres: [{fromString:5,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭mMaj7": [
+      { fingers: [[5,8,'3'],[4,7,'2']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,10,'3'],[2,10,'4'],[1,9,'2']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,13,'4'],[4,11,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "BmMaj7": [
+      { fingers: [[4,4,'4'],[3,3,'2'],[2,3,'3']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,3,'3'],[2,'o'],[1,2,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,9,'3'],[4,8,'2']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,11,'3'],[2,11,'4'],[1,10,'2']], barres: [{fromString:5,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯mMaj7": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,2,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,6,'4'],[3,5,'2'],[2,5,'3']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,11,'3'],[4,10,'2']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,13,'3'],[2,13,'4'],[1,12,'2']], barres: [{fromString:5,toString:4,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭mMaj7": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'3'],[2,3,'4'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'4'],[4,4,'3'],[3,3,'1'],[2,3,'2'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,13,'3'],[4,12,'2']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "CmMaj7": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,1,'1'],[3,'o'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'4'],[3,4,'2'],[2,4,'3']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,10,'3'],[4,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'1'],[3,12,'3'],[2,12,'4'],[1,11,'2']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Dsus2": [
+      { fingers: [[6,'x'],[5,'x'],[2,3,'2'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,7,'3'],[3,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[2,10,'4'],[1,10,'4']], barres: [{fromString:5,toString:3,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dsus4": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,'o'],[3,'o'],[2,3,'1'],[1,5,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,7,'2'],[3,7,'3'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,7,'3'],[2,8,'4']], barres: [{fromString:5,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[4,7,'2'],[3,7,'3'],[2,8,'4']], barres: [{fromString:5,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,7,'3'],[2,8,'4'],[1,5,'1']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,12,'2'],[4,12,'3'],[3,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "Asus2": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'1'],[3,4,'4'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,9,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,9,'1'],[3,9,'2'],[2,'o'],[1,'o']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Asus4": [
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,2,'1'],[2,3,'2'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[2,3,'2'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,'x'],[2,3,'1'],[1,'o']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,7,'3'],[4,7,'3'],[3,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'3'],[3,7,'4']], barres: [{fromString:2,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,9,'2'],[2,10,'3'],[1,10,'4']], barres: [{fromString:5,toString:4,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fsus4": [
+      { fingers: [[4,3,'3'],[3,3,'4']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,3,'4']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,5,'3'],[2,6,'4'],[1,6,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,10,'2'],[3,10,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,11,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fsus2": [
+      { fingers: [[3,5,'3'],[2,6,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,10,'3'],[3,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,13,'3'],[3,12,'2'],[2,13,'4'],[1,'x']], barres: [{fromString:5,toString:4,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯sus4": [
+      { fingers: [[4,4,'3'],[3,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,4,'4']], barres: [{fromString:2,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,6,'2'],[2,7,'3'],[1,7,'4']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'1'],[3,6,'3'],[2,7,'4'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,11,'2'],[3,11,'3'],[2,12,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,12,'2'],[1,14,'4']], barres: [{fromString:4,toString:3,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯sus2": [
+      { fingers: [[6,2,'2'],[5,'x'],[4,'x'],[3,1,'1'],[2,2,'3'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,6,'3'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,11,'3'],[3,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,14,'3'],[3,13,'2'],[2,14,'4'],[1,'x']], barres: [{fromString:5,toString:4,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gsus4": [
+      { fingers: [[6,3,'2'],[5,3,'3'],[4,'o'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'3'],[3,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[3,5,'4']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,7,'3'],[2,8,'4'],[1,8,'4']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,12,'2'],[3,12,'3'],[2,13,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gsus2": [
+      { fingers: [[6,3,'1'],[5,'o'],[4,'o'],[3,'o'],[2,3,'2'],[1,3,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,7,'3'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,10,'3'],[2,8,'2'],[1,10,'4']], barres: [{fromString:4,toString:3,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,12,'3'],[3,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭sus4": [
+      { fingers: [[6,'x'],[5,'x'],[2,2,'2'],[1,4,'4']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,6,'3'],[3,6,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,6,'4']], barres: [{fromString:2,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'2'],[2,9,'3'],[1,9,'4']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'1'],[3,8,'3'],[2,9,'4'],[1,9,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,13,'2'],[3,13,'3'],[2,14,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭sus2": [
+      { fingers: [[6,4,'2'],[5,'x'],[4,'x'],[3,3,'1'],[2,4,'3'],[1,4,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,8,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,13,'3'],[3,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭sus4": [
+      { fingers: [[6,'x'],[3,3,'3'],[2,4,'4']], barres: [{fromString:5,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,4,'2'],[1,6,'4']], barres: [{fromString:4,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,8,'3'],[3,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,8,'2'],[4,8,'3'],[3,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,10,'2'],[2,11,'3'],[1,11,'4']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭sus2": [
+      { fingers: [[4,3,'3'],[3,3,'4']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,6,'3'],[3,5,'2'],[2,6,'4'],[1,'x']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,10,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,13,'3'],[2,11,'2'],[1,13,'4']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bsus4": [
+      { fingers: [[4,4,'2'],[3,4,'3'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,4,'3'],[2,5,'4']], barres: [{fromString:5,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,2,'1'],[4,4,'3'],[3,4,'4'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[2,5,'2'],[1,7,'4']], barres: [{fromString:4,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,9,'3'],[3,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,9,'2'],[4,9,'3'],[3,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,11,'3'],[2,12,'4'],[1,12,'4']], barres: [{fromString:5,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bsus2": [
+      { fingers: [[4,4,'3'],[3,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,7,'2'],[5,'x'],[4,'x'],[3,6,'1'],[2,7,'3'],[1,7,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,11,'3'],[2,12,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,14,'3'],[2,12,'2'],[1,14,'4']], barres: [{fromString:4,toString:3,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭sus4": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,4,'4'],[3,1,'1'],[2,2,'2'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,6,'2'],[3,6,'3'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,6,'3'],[2,7,'4']], barres: [{fromString:5,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,11,'2'],[4,11,'3'],[3,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,11,'3'],[3,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "D♭sus2": [
+      { fingers: [[4,6,'3'],[3,6,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[3,13,'3'],[2,14,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭sus4": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,3,'3'],[2,4,'4'],[1,4,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,8,'2'],[3,8,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,8,'3'],[2,9,'4']], barres: [{fromString:5,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,9,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,13,'3'],[3,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,13,'2'],[4,13,'3'],[3,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭sus2": [
+      { fingers: [[3,3,'3'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,8,'3'],[3,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,11,'3'],[3,10,'2'],[2,11,'4'],[1,'x']], barres: [{fromString:5,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Csus4": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,3,'4'],[3,'o']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,3,'2'],[4,3,'3'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'2'],[3,5,'3'],[2,6,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,5,'3'],[2,6,'4']], barres: [{fromString:5,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'2'],[5,8,'3'],[4,'x'],[3,'o'],[2,6,'1'],[1,8,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,10,'2'],[4,10,'3'],[3,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Csus2": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,'o'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'3'],[3,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,3,'1'],[4,'o'],[3,'o'],[2,3,'2'],[1,3,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,8,'2'],[5,'x'],[4,'o'],[3,7,'1'],[2,8,'3'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Esus4": [
+      { fingers: [[6,'o'],[5,'o'],[4,2,'1'],[3,2,'2'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,'o'],[4,2,'1'],[3,4,'3'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[3,4,'2'],[2,5,'3'],[1,5,'4']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,2,'2'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,9,'2'],[3,9,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,10,'2'],[1,'o']], barres: [{fromString:4,toString:3,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Esus2": [
+      { fingers: [[3,4,'3'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'o'],[4,9,'3'],[3,9,'4']], barres: [{fromString:5,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,9,'1'],[4,9,'2'],[3,9,'3'],[2,'o'],[1,'o']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "D6": [
+      { fingers: [[6,'x'],[5,5,'4'],[4,4,'2'],[3,4,'3'],[2,3,'1'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,9,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "E6": [
+      { fingers: [[6,'o'],[3,4,'3'],[1,4,'4']], barres: [{fromString:5,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'4'],[4,6,'2'],[3,6,'3'],[2,5,'1'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "G6": [
+      { fingers: [[6,'x'],[3,7,'3'],[1,7,'4']], barres: [{fromString:5,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "A6": [
+      { fingers: [[6,'x'],[5,12,'4'],[4,11,'2'],[3,11,'3'],[2,10,'1'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "F6": [
+      { fingers: [[6,'x'],[3,5,'3'],[1,5,'4']], barres: [{fromString:5,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'4'],[4,7,'2'],[3,7,'3'],[2,6,'1'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯6": [
+      { fingers: [[6,'x'],[3,6,'3'],[1,6,'4']], barres: [{fromString:5,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭6": [
+      { fingers: [[6,'x'],[5,3,'3']], barres: [{fromString:4,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'3'],[1,8,'4']], barres: [{fromString:5,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'4'],[4,10,'2'],[3,10,'3'],[2,9,'1'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭6": [
+      { fingers: [[6,6,'2'],[5,5,'1'],[4,'o'],[3,'o'],[2,6,'3'],[1,6,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "B6": [
+      { fingers: [[6,'x'],[5,2,'3'],[4,1,'1'],[3,1,'2'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'1'],[5,'x'],[4,9,'3'],[3,8,'2'],[2,9,'4'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭6": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,3,'2'],[3,3,'3'],[2,2,'1'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'4'],[5,8,'2'],[4,8,'3']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭6": [
+      { fingers: [[6,'x'],[5,6,'4'],[4,5,'2'],[3,5,'3'],[2,4,'1'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' }
+    ],
+    "Cm6": [
+      { fingers: [[6,'x'],[5,3,'3'],[3,2,'2'],[1,3,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,10,'2'],[4,10,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Dm6": [
+      { fingers: [[6,'x'],[5,5,'3'],[3,4,'2'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,5,'1'],[4,7,'3'],[3,'x'],[2,6,'2'],[1,7,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "Em6": [
+      { fingers: [[6,'o'],[3,4,'3'],[1,3,'2']], barres: [{fromString:5,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'3'],[3,6,'2'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[3,9,'3'],[2,8,'1'],[1,9,'4']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Gm6": [
+      { fingers: [[5,5,'2'],[4,5,'3'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,7,'3'],[1,6,'2']], barres: [{fromString:5,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'3'],[3,9,'2'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am6": [
+      { fingers: [[5,7,'2'],[4,7,'3'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,9,'3'],[1,8,'2']], barres: [{fromString:5,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm6": [
+      { fingers: [[6,1,'1'],[5,'x'],[4,'o'],[3,1,'2'],[2,1,'3'],[1,1,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[3,5,'3'],[1,4,'2']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'3'],[3,7,'2'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2'],[3,10,'3'],[2,9,'1'],[1,10,'4']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m6": [
+      { fingers: [[6,'x'],[3,6,'3'],[1,5,'2']], barres: [{fromString:5,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'3'],[3,8,'2'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,11,'4'],[3,8,'1'],[2,10,'3'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "G♯m6": [
+      { fingers: [[6,4,'2'],[5,'x'],[4,3,'1'],[3,4,'3'],[2,4,'4'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,6,'2'],[4,6,'3'],[2,6,'4']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[3,8,'3'],[1,7,'2']], barres: [{fromString:5,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'3'],[3,10,'2'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭m6": [
+      { fingers: [[6,'x'],[5,4,'2'],[4,5,'3'],[3,3,'1'],[2,6,'4'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,8,'2'],[4,8,'3'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' }
+    ],
+    "Bm6": [
+      { fingers: [[6,2,'2'],[5,2,'3'],[4,'o'],[3,1,'1'],[2,'o'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[3,4,'3'],[2,3,'1'],[1,4,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'2'],[5,'x'],[4,6,'1'],[3,7,'3'],[2,7,'4'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,9,'2'],[4,9,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "C♯m6": [
+      { fingers: [[6,'x'],[5,4,'3'],[3,3,'2'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[3,6,'3'],[2,5,'1'],[1,6,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'2'],[5,'x'],[4,8,'1'],[3,9,'3'],[2,9,'4'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,11,'2'],[4,11,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭m6": [
+      { fingers: [[6,'x'],[3,3,'3'],[1,2,'2']], barres: [{fromString:5,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'3'],[3,5,'2'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'2'],[3,8,'3'],[2,7,'1'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,13,'2'],[4,13,'3'],[2,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "Dmaj9": [
+      { fingers: [[6,'x'],[5,9,'2'],[4,'o'],[3,9,'3'],[2,7,'1'],[1,9,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯maj9": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[3,3,'1'],[2,6,'4'],[1,4,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "Bmaj9": [
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[3,8,'1'],[2,11,'4'],[1,9,'3']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭maj9": [
+      { fingers: [[6,'x'],[5,'x'],[4,11,'2'],[3,10,'1'],[2,13,'4'],[1,11,'3']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "C9": [
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2'],[3,9,'1'],[2,11,'4'],[1,10,'3']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "D9": [
+      { fingers: [[6,'x'],[5,7,'1'],[4,'o'],[3,7,'2'],[2,7,'3'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "F9": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[3,2,'1'],[2,4,'4'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯9": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[3,3,'1'],[2,5,'4'],[1,4,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭9": [
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[3,5,'1'],[2,7,'4'],[1,6,'3']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "B9": [
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[3,8,'1'],[2,10,'4'],[1,9,'3']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭9": [
+      { fingers: [[6,9,'3'],[5,8,'1'],[4,9,'4'],[3,8,'2'],[2,'x'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'2'],[3,10,'1'],[2,12,'4'],[1,11,'3']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭9": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,'o'],[2,2,'3'],[1,1,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,11,'3'],[5,10,'1'],[4,11,'4'],[3,10,'2'],[2,'x'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Cm9": [
+      { fingers: [[6,'x'],[5,3,'1'],[4,'o'],[3,3,'2'],[2,4,'4'],[1,3,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,10,'3'],[1,10,'4']], barres: [{fromString:6,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Dm9": [
+      { fingers: [[6,1,'1'],[5,'o'],[4,'o'],[3,2,'3'],[2,1,'2'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'1'],[4,7,'4'],[3,5,'2'],[2,6,'3'],[1,'o']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,12,'3'],[1,12,'4']], barres: [{fromString:6,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "Em9": [
+      { fingers: [[6,'o'],[5,2,'2'],[4,'o'],[3,'o'],[2,'o'],[1,2,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,2,'1'],[4,2,'2'],[3,'o'],[2,3,'4'],[1,2,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[4,12,'3'],[3,11,'2'],[2,12,'4']], barres: [{fromString:5,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gm9": [
+      { fingers: [[6,3,'2'],[5,'o'],[4,'o'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'2'],[3,'o']], barres: [{fromString:2,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am9": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'2'],[3,4,'4'],[2,1,'1'],[1,3,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,7,'3'],[1,7,'4']], barres: [{fromString:6,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,8,'1'],[5,'o'],[4,9,'3'],[3,'o'],[2,8,'2'],[1,'o']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Fm9": [
+      { fingers: [[5,3,'3'],[1,3,'4']], barres: [{fromString:6,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,3,'1'],[4,3,'2'],[3,'o'],[2,4,'3'],[1,4,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m9": [
+      { fingers: [[6,2,'2'],[5,'o'],[4,2,'3'],[3,1,'1'],[2,2,'4'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,4,'2'],[1,4,'3']], barres: [{fromString:6,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭m9": [
+      { fingers: [[6,4,'4'],[3,1,'2'],[2,'o'],[1,2,'3']], barres: [{fromString:5,toString:4,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,6,'3'],[1,6,'4']], barres: [{fromString:6,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre6' }
+    ],
+    "B♭m9": [
+      { fingers: [[5,8,'3'],[1,8,'4']], barres: [{fromString:6,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,13,'2'],[4,11,'1'],[3,13,'3'],[2,13,'4'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm9": [
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,2,'2'],[2,2,'3'],[1,2,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,9,'3'],[1,9,'4']], barres: [{fromString:6,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "D♭m9": [
+      { fingers: [[5,11,'3'],[1,11,'4']], barres: [{fromString:6,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭m9": [
+      { fingers: [[5,13,'3'],[1,13,'4']], barres: [{fromString:6,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "C7♭9": [
+      { fingers: [[6,'x'],[5,3,'2'],[3,3,'3'],[1,3,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'3'],[5,7,'2'],[4,8,'4'],[3,6,'1'],[2,'x'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'3'],[3,9,'1'],[2,11,'4'],[1,9,'2']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "D7♭9": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,5,'4'],[2,4,'3'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'2'],[3,5,'3'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'2'],[4,'o'],[2,7,'4']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,10,'3'],[5,9,'2'],[4,10,'4'],[3,8,'1'],[2,'x'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "E7♭9": [
+      { fingers: [[6,'o'],[5,2,'3'],[4,'o'],[3,1,'1'],[2,'o'],[1,1,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,5,'3'],[4,'o'],[2,6,'4']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'2'],[3,7,'3'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,12,'3'],[5,11,'2'],[4,12,'4'],[3,10,'1'],[2,'x'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "G7♭9": [
+      { fingers: [[6,3,'3'],[5,2,'2'],[4,'o'],[2,3,'4']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2'],[2,6,'3']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'2'],[3,10,'3'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "A7♭9": [
+      { fingers: [[6,'x'],[5,'o'],[3,3,'2'],[1,3,'3']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,7,'4'],[3,6,'2'],[1,6,'3']], barres: [{fromString:6,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'2'],[2,8,'3']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,12,'2'],[3,12,'3'],[1,12,'4']], barres: [{fromString:4,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "F7♭9": [
+      { fingers: [[5,3,'4'],[3,2,'2'],[1,2,'3']], barres: [{fromString:6,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[2,4,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'2'],[3,8,'3'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,13,'3'],[5,12,'2'],[4,13,'4'],[3,11,'1'],[2,'x'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯7♭9": [
+      { fingers: [[6,2,'2'],[5,1,'1'],[4,2,'3'],[3,'o'],[2,2,'4'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[2,5,'3']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'2'],[3,9,'3'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,14,'3'],[5,13,'2'],[4,14,'4'],[3,12,'1'],[2,'x'],[1,'x']], barres: [], position: 12, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭7♭9": [
+      { fingers: [[6,'x'],[5,'o'],[1,2,'2']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[2,7,'3']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'2'],[3,11,'3'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭7♭9": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,'o'],[3,1,'2'],[2,'o'],[1,1,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,6,'3'],[5,5,'2'],[4,6,'4'],[3,4,'1'],[2,'x'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,13,'2'],[3,13,'3'],[1,13,'4']], barres: [{fromString:4,toString:2,fret:12}], position: 12, hasBarre: true, kind: 'barre5' }
+    ],
+    "B7♭9": [
+      { fingers: [[6,'x'],[5,2,'2'],[3,2,'3'],[1,2,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,7,'3'],[5,6,'2'],[4,7,'4'],[3,5,'1'],[2,'x'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[2,10,'3']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭7♭9": [
+      { fingers: [[6,'x'],[5,4,'2'],[3,4,'3'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,4,'1'],[4,'o'],[3,4,'2'],[2,6,'3'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'3'],[5,8,'2'],[4,9,'4'],[3,7,'1'],[2,'o'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭7♭9": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'2'],[3,'o'],[2,2,'4'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'2'],[3,6,'3'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[4,8,'3'],[2,8,'4'],[1,'o']], barres: [{fromString:5,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'3'],[5,10,'2'],[4,11,'4'],[3,9,'1'],[2,'x'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "D/F#": [
+      { fingers: [[5,5,'4'],[4,4,'3'],[2,3,'2']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,2,'1'],[2,3,'2'],[1,5,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' }
+    ],
+    "C/G": [
+      { fingers: [[4,5,'2'],[3,5,'3'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2'],[3,5,'3'],[2,5,'4'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "G/B": [
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,'o'],[2,'o'],[1,3,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,4,'3'],[2,'o'],[1,3,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,4,'4'],[2,3,'2'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' }
+    ],
+    "F/E": [
+      { fingers: [[6,'o'],[5,'o'],[4,3,'3'],[3,2,'2']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,3,'3'],[4,3,'4'],[3,2,'2']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'2'],[3,2,'3']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[3,5,'2'],[2,6,'4'],[1,5,'3']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "C/E": [
+      { fingers: [[6,'o'],[5,3,'3'],[4,2,'2'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'2'],[3,'o'],[2,1,'1'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'2'],[3,'o'],[2,1,'1'],[1,3,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "D/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,4,'3'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'3'],[3,2,'1'],[2,3,'2'],[1,5,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'2'],[3,7,'3'],[2,7,'4'],[1,5,'1']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "A/E": [
+      { fingers: [[6,'o'],[5,4,'3'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,4,'3'],[2,5,'4'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,2,'2'],[2,2,'3'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' }
+    ],
+    "A/C#": [
+      { fingers: [[6,'x'],[5,4,'3'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,4,'3'],[2,5,'4'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,12,'4'],[4,11,'3'],[2,10,'2']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "E/G#": [
+      { fingers: [[5,7,'4'],[4,6,'3'],[2,5,'2']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[2,5,'2']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,4,'1'],[2,5,'2'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' }
+    ],
+    "F/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,3,'1'],[3,5,'2'],[2,6,'4'],[1,5,'3']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'3'],[2,6,'2']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'3'],[3,5,'1'],[2,6,'2'],[1,8,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "G/D": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,5,'4'],[3,4,'2']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'2'],[2,'o'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'2']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "G/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,4,'2'],[2,'o'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,4,'2']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,5,'3'],[3,4,'2']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am/G": [
+      { fingers: [[6,3,'4'],[5,'o'],[4,2,'2'],[3,2,'3'],[2,1,'1'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'2'],[4,10,'3'],[3,9,'1'],[2,10,'4'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Am/F#": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'4'],[3,2,'2'],[2,1,'1'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,3,'2'],[2,5,'4'],[1,5,'4']], barres: [{fromString:6,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre6' }
+    ],
+    "D/C": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,4,'4'],[2,3,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'2'],[5,9,'3'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "C/B♭": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,2,'3'],[3,'o'],[2,1,'2'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,6,'2'],[5,7,'3'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "C/B": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,2,'3'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'2'],[5,7,'3'],[1,8,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "C/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,5,'3'],[2,5,'4'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[1,8,'4']], barres: [{fromString:5,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,9,'2']], barres: [{fromString:2,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭/F": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[2,2,'2']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,1,'1'],[2,2,'2'],[1,4,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭/A♭": [
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[3,6,'3'],[2,6,'4'],[1,4,'1']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'3'],[4,11,'4'],[3,10,'2']], barres: [{fromString:2,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭/C♭": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,3,'4'],[2,2,'3']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,7,'2'],[5,8,'3'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,10,'2']], barres: [{fromString:4,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭/C": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,3,'4'],[2,2,'2']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'2'],[5,8,'3'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2'],[3,10,'3']], barres: [{fromString:2,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭/E♭": [
+      { fingers: [[6,'x'],[5,'x'],[2,2,'2']], barres: [{fromString:4,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,9,'4']], barres: [{fromString:5,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,13,'2'],[2,14,'4'],[1,13,'3']], barres: [{fromString:6,toString:4,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "D/C♯": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,4,'4'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,9,'2'],[5,9,'3'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "D/E": [
+      { fingers: [[6,'o'],[5,'o'],[4,4,'3'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,5,'4'],[4,4,'3'],[2,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,3,'2']], barres: [{fromString:4,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭/G": [
+      { fingers: [[5,6,'4'],[4,5,'3'],[2,4,'2']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[2,4,'2']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[3,3,'1'],[2,4,'2'],[1,6,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭/B♭": [
+      { fingers: [[6,'x'],[3,3,'2'],[2,4,'4'],[1,3,'3']], barres: [{fromString:5,toString:4,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'2'],[3,8,'3'],[2,8,'4'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭/D♭": [
+      { fingers: [[6,'x'],[5,4,'2'],[4,5,'4'],[2,4,'3']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,9,'2'],[5,10,'3'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,12,'2']], barres: [{fromString:4,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭/D": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,5,'4'],[2,4,'2']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[2,4,'2']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,8,'3'],[2,8,'4'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,10,'2'],[5,10,'3'],[1,11,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭/F": [
+      { fingers: [[3,3,'2'],[2,4,'4'],[1,3,'3']], barres: [{fromString:6,toString:4,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,4,'2']], barres: [{fromString:4,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,11,'4']], barres: [{fromString:5,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,'x']], barres: [{fromString:5,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "E/B": [
+      { fingers: [[6,'x'],[3,4,'2'],[2,5,'4'],[1,4,'3']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,9,'2'],[3,9,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2'],[3,9,'3'],[2,9,'4'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "E/D": [
+      { fingers: [[6,'x'],[5,5,'2'],[4,6,'4'],[2,5,'3']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[2,5,'2']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,9,'3'],[2,9,'4'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "E/D♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,1,'2'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,11,'2'],[5,11,'3'],[1,12,'4']], barres: [{fromString:4,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "E/F♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'4'],[3,1,'1'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,4,'2'],[2,5,'4'],[1,4,'3']], barres: [{fromString:6,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,5,'2']], barres: [{fromString:4,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "F/C": [
+      { fingers: [[6,'x'],[3,5,'2'],[2,6,'4'],[1,5,'3']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,10,'2'],[3,10,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2'],[3,10,'3'],[2,10,'4'],[1,8,'1']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "F/E♭": [
+      { fingers: [[6,'x'],[5,6,'2'],[4,7,'4'],[2,6,'3']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'2'],[5,12,'3'],[1,13,'4']], barres: [{fromString:4,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F/G": [
+      { fingers: [[3,5,'2'],[2,6,'4'],[1,5,'3']], barres: [{fromString:6,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,6,'2']], barres: [{fromString:4,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,13,'4']], barres: [{fromString:5,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯/A♯": [
+      { fingers: [[5,9,'4'],[4,8,'3'],[2,7,'2']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[2,7,'2']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[3,6,'1'],[2,7,'2'],[1,9,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯/C♯": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,4,'4'],[3,3,'2']], barres: [{fromString:2,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,11,'2'],[3,11,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'2'],[3,11,'3'],[2,11,'4'],[1,9,'1']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯/E": [
+      { fingers: [[6,'o'],[5,4,'3'],[4,4,'4'],[3,3,'2']], barres: [{fromString:2,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,3,'2']], barres: [{fromString:4,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[3,6,'2'],[2,7,'4'],[1,6,'3']], barres: [{fromString:5,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,9,'4'],[4,8,'3'],[2,7,'2']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯/E♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[3,3,'3']], barres: [{fromString:2,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,13,'2'],[5,13,'3'],[1,14,'4']], barres: [{fromString:4,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯/G♯": [
+      { fingers: [[3,6,'2'],[2,7,'4'],[1,6,'3']], barres: [{fromString:6,toString:4,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,7,'2']], barres: [{fromString:4,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,14,'4']], barres: [{fromString:5,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[1,'x']], barres: [{fromString:5,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "G/F": [
+      { fingers: [[6,1,'1'],[5,2,'2'],[4,'o'],[3,'o'],[2,'o'],[1,3,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,1,'1'],[5,2,'2'],[4,'o'],[3,4,'4'],[2,'o'],[1,3,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[3,4,'2']], barres: [{fromString:4,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'2'],[4,9,'4'],[2,8,'3']], barres: [{fromString:3,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "G/F♯": [
+      { fingers: [[6,2,'1'],[5,2,'2'],[4,'o'],[3,'o'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,2,'1'],[5,2,'2'],[4,'o'],[3,'o'],[2,3,'3'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,2,'1'],[5,2,'2'],[4,'o'],[3,4,'4'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭/C": [
+      { fingers: [[6,'x'],[5,3,'3'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,3,'3'],[2,4,'4'],[1,4,'4']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,11,'4'],[4,10,'3'],[2,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭/E♭": [
+      { fingers: [[6,'x'],[5,'x'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'3'],[4,6,'4'],[3,5,'2']], barres: [{fromString:2,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,8,'2'],[2,9,'4'],[1,8,'3']], barres: [{fromString:5,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,13,'2'],[3,13,'3'],[2,13,'4']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭/G♭": [
+      { fingers: [[6,2,'2'],[5,3,'3'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,5,'2']], barres: [{fromString:4,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,10,'4'],[2,9,'3']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭/G": [
+      { fingers: [[6,3,'2'],[5,3,'3'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2'],[3,5,'3']], barres: [{fromString:2,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'3'],[4,10,'4'],[2,9,'2']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭/B♭": [
+      { fingers: [[6,'x'],[1,4,'4']], barres: [{fromString:5,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,8,'2'],[2,9,'4'],[1,8,'3']], barres: [{fromString:6,toString:4,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,9,'2']], barres: [{fromString:4,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "A/G": [
+      { fingers: [[6,3,'2'],[5,4,'3'],[1,5,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,6,'2']], barres: [{fromString:4,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "A/B": [
+      { fingers: [[6,'x'],[1,5,'4']], barres: [{fromString:5,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,9,'2'],[2,10,'4'],[1,9,'3']], barres: [{fromString:6,toString:4,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,10,'2']], barres: [{fromString:4,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'3'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,5,'3'],[2,6,'4'],[1,6,'4']], barres: [{fromString:4,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,3,'1'],[2,6,'4'],[1,6,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭/F": [
+      { fingers: [[4,3,'2'],[3,3,'3'],[2,3,'4']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'3'],[4,8,'4'],[3,7,'2']], barres: [{fromString:2,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭/A♭": [
+      { fingers: [[6,4,'2'],[5,5,'3'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[3,7,'2']], barres: [{fromString:4,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'2'],[4,12,'4'],[2,11,'3']], barres: [{fromString:3,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,3,'2'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,5,'2'],[5,5,'3'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭/C": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,'o'],[3,3,'3'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[1,6,'4']], barres: [{fromString:5,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,10,'2'],[2,11,'4'],[1,10,'3']], barres: [{fromString:6,toString:4,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,11,'2']], barres: [{fromString:4,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "B/D♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,4,'4'],[2,'o'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'3'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'3'],[2,7,'4'],[1,7,'4']], barres: [{fromString:4,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,14,'4'],[4,13,'3'],[2,12,'2']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "B/F♯": [
+      { fingers: [[4,4,'2'],[3,4,'3'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[3,4,'3'],[2,4,'4'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,9,'4'],[3,8,'2']], barres: [{fromString:2,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "B/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,4,'2'],[3,4,'3'],[2,4,'4'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,5,'2'],[5,6,'3'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "B/A♯": [
+      { fingers: [[6,6,'2'],[5,6,'3'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,13,'3'],[4,13,'4'],[2,12,'2']], barres: [{fromString:3,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "B/C♯": [
+      { fingers: [[6,'x'],[1,7,'4']], barres: [{fromString:5,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,11,'2'],[2,12,'4'],[1,11,'3']], barres: [{fromString:6,toString:4,fret:9}], position: 9, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[2,12,'2']], barres: [{fromString:4,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm/E♭": [
+      { fingers: [[6,'x'],[5,6,'2'],[2,8,'4'],[1,8,'4']], barres: [{fromString:4,toString:3,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'4'],[5,10,'2'],[4,10,'3']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm/G": [
+      { fingers: [[4,5,'3'],[3,5,'4'],[2,4,'2']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[3,5,'4'],[2,4,'2'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'1'],[3,8,'4'],[2,8,'4'],[1,8,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,10,'3'],[4,10,'4']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm/B♭": [
+      { fingers: [[6,6,'2'],[5,6,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm/B": [
+      { fingers: [[6,'x'],[5,'x'],[4,9,'2']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,1,'1'],[3,'o'],[2,1,'2'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,5,'3'],[3,5,'4'],[2,4,'2'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,6,'2'],[2,8,'4'],[1,8,'4']], barres: [{fromString:6,toString:3,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,5,'1'],[3,8,'4'],[2,8,'4'],[1,8,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "C♯m/E": [
+      { fingers: [[6,'x'],[5,'x'],[4,2,'2'],[3,1,'1'],[2,2,'3'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[4,6,'3'],[3,6,'4'],[2,5,'2']], barres: [{fromString:5,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,7,'2'],[2,9,'4'],[1,9,'4']], barres: [{fromString:4,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯m/G♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,6,'4'],[2,5,'2'],[1,4,'1']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'1'],[3,9,'4'],[2,9,'4'],[1,9,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,11,'3'],[4,11,'4']], barres: [{fromString:3,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯m/B": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,2,'3'],[3,1,'1'],[2,2,'4'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'2'],[5,7,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯m/B♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,10,'2']], barres: [{fromString:3,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "C♯m/A♯": [
+      { fingers: [[5,7,'2'],[2,9,'4'],[1,9,'4']], barres: [{fromString:6,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'1'],[3,9,'2'],[2,9,'2'],[1,9,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Dm/F": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,2,'2'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,13,'4'],[5,12,'2'],[4,12,'3']], barres: [{fromString:3,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,3,'3'],[3,2,'2'],[2,3,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,7,'3'],[3,7,'4'],[2,6,'2']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'3'],[3,7,'4'],[2,6,'2'],[1,5,'1']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "Dm/C": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,3,'3'],[3,2,'1'],[2,3,'4'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,8,'2'],[5,8,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm/C♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,11,'2']], barres: [{fromString:3,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm/B": [
+      { fingers: [[5,8,'2'],[2,10,'4'],[1,10,'4']], barres: [{fromString:6,toString:3,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'1'],[3,10,'2'],[2,10,'2'],[1,10,'2']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭m/G♭": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,4,'4'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,14,'4'],[5,13,'2'],[4,13,'3']], barres: [{fromString:3,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭m/B♭": [
+      { fingers: [[6,'x'],[3,3,'3'],[2,4,'4'],[1,2,'2']], barres: [{fromString:5,toString:4,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[3,8,'4'],[2,7,'2'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'1'],[3,11,'4'],[2,11,'4'],[1,11,'4']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭m/D♭": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,'x'],[3,3,'2'],[2,4,'4'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'2'],[5,9,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭m/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,3,'2'],[2,4,'3'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,8,'3'],[2,7,'2'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭m/C": [
+      { fingers: [[5,9,'2'],[2,11,'4'],[1,11,'4']], barres: [{fromString:6,toString:3,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'1'],[3,11,'2'],[2,11,'2'],[1,11,'2']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Em/G": [
+      { fingers: [[6,3,'3'],[5,2,'1'],[4,2,'2'],[3,'o'],[2,'o'],[1,3,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'3'],[5,2,'1'],[4,2,'2'],[3,4,'4'],[2,'o'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[3,4,'2'],[2,5,'4'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "Em/B": [
+      { fingers: [[6,'x'],[5,2,'1'],[4,2,'2'],[3,'o'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,2,'1'],[4,2,'2'],[3,4,'4'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[3,4,'3'],[2,5,'4'],[1,3,'2']], barres: [{fromString:5,toString:4,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "Em/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'2'],[2,5,'3'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'2'],[4,5,'3'],[3,4,'1'],[2,5,'4'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,9,'3'],[2,8,'2'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Em/D♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,'o'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "Em/C♯": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,2,'1'],[3,'o'],[2,'o'],[1,3,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,4,'3'],[4,2,'1'],[3,4,'4'],[2,'o'],[1,3,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,10,'2'],[2,12,'4'],[1,12,'4']], barres: [{fromString:6,toString:3,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "Fm/A♭": [
+      { fingers: [[6,4,'4'],[5,3,'2'],[4,3,'3']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'2'],[2,13,'4'],[1,13,'4']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm/C": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,3,'3'],[1,4,'4']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[3,5,'3'],[2,6,'4'],[1,4,'2']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,10,'3'],[3,10,'4'],[2,9,'2']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Fm/E♭": [
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'3'],[4,'x'],[3,5,'2'],[2,6,'4'],[1,4,'1']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,11,'2'],[5,11,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm/E": [
+      { fingers: [[6,'o'],[5,3,'3'],[4,3,'4']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,3,'2'],[4,3,'3'],[1,4,'4']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'2']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[3,5,'3'],[2,6,'4'],[1,4,'2']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,10,'3'],[2,9,'2'],[1,8,'1']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,11,'2'],[2,13,'4'],[1,13,'4']], barres: [{fromString:6,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "F♯m/A": [
+      { fingers: [[6,5,'4'],[5,4,'2'],[4,4,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'3'],[1,5,'4']], barres: [{fromString:3,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'1'],[3,6,'3'],[2,7,'4'],[1,5,'2']], barres: [], position: 4, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m/C♯": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,4,'4']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,4,'2'],[4,4,'3'],[1,5,'4']], barres: [{fromString:3,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,11,'3'],[3,11,'4'],[2,10,'2']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "F♯m/E": [
+      { fingers: [[6,'o'],[5,'o'],[4,4,'3']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,4,'3'],[4,4,'4']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,4,'2'],[4,4,'3'],[1,5,'4']], barres: [{fromString:3,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯m/E♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯m/D♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,2,'2'],[2,2,'2'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,12,'2'],[2,14,'4'],[1,14,'4']], barres: [{fromString:6,toString:3,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gm/B♭": [
+      { fingers: [[6,6,'4'],[5,5,'2'],[4,5,'3']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,6,'4'],[5,5,'2'],[4,5,'3'],[1,'x']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[3,7,'2'],[2,8,'4'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "Gm/D": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,5,'4']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,5,'2'],[4,5,'3'],[1,6,'4']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gm/F": [
+      { fingers: [[6,1,'1'],[5,1,'2'],[4,'o'],[3,'o'],[2,3,'4'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,1,'1'],[5,1,'2'],[4,'o'],[3,'o'],[2,3,'4'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gm/F♯": [
+      { fingers: [[6,2,'2'],[5,1,'1'],[4,'o'],[3,'o'],[2,3,'3'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'4'],[4,8,'2'],[3,7,'1'],[2,8,'3'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Gm/E": [
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,3,'2'],[2,3,'2'],[1,3,'2']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,5,'3'],[4,5,'4']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[5,5,'2'],[4,5,'3'],[1,6,'4']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[3,7,'3'],[2,8,'4'],[1,6,'2']], barres: [{fromString:5,toString:4,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "G♯m/B": [
+      { fingers: [[6,'x'],[5,2,'2'],[2,4,'4'],[1,4,'4']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,7,'4'],[5,6,'2'],[4,6,'3']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'3'],[3,8,'2'],[2,9,'4'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "G♯m/D♯": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,1,'2'],[2,'o'],[1,4,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,4,'4'],[2,4,'4'],[1,4,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'3'],[4,6,'4']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'2'],[4,6,'3'],[1,7,'4']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "G♯m/F♯": [
+      { fingers: [[6,2,'2'],[5,2,'3'],[2,'x'],[1,'x']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,9,'3'],[3,8,'1'],[2,9,'4'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "G♯m/G": [
+      { fingers: [[6,3,'4'],[5,2,'3'],[4,1,'1'],[3,1,'2'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "G♯m/E♯": [
+      { fingers: [[5,2,'2'],[2,4,'4'],[1,4,'4']], barres: [{fromString:6,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,4,'2'],[2,4,'2'],[1,4,'2']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "Am/C": [
+      { fingers: [[6,'x'],[5,3,'2'],[2,5,'4'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'4'],[5,7,'2'],[4,7,'3']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am/E": [
+      { fingers: [[6,'o'],[5,3,'4'],[4,2,'2'],[3,2,'3'],[2,1,'1'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,3,'2'],[2,5,'4'],[1,5,'4']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am/G♯": [
+      { fingers: [[6,4,'3'],[5,3,'2'],[2,5,'4'],[1,'x']], barres: [{fromString:4,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭m/D♭": [
+      { fingers: [[6,'x'],[5,4,'2'],[2,6,'4'],[1,6,'4']], barres: [{fromString:4,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,9,'4'],[5,8,'2'],[4,8,'3']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'3'],[3,10,'2'],[2,11,'4'],[1,9,'1']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭m/F": [
+      { fingers: [[4,3,'3'],[3,3,'4'],[2,2,'2']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,3,'4'],[2,2,'2'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,6,'4'],[2,6,'4'],[1,6,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'3'],[4,8,'4']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭m/A♭": [
+      { fingers: [[6,'x'],[5,'x']], barres: [{fromString:4,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'2'],[4,11,'3'],[3,10,'1'],[2,11,'4'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭m/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,3,'3'],[3,3,'4'],[2,2,'2'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,3,'1'],[3,6,'4'],[2,6,'4'],[1,6,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭m/G": [
+      { fingers: [[5,4,'2'],[2,6,'4'],[1,6,'4']], barres: [{fromString:6,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,4,'2'],[2,6,'4'],[1,'x']], barres: [{fromString:6,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'1'],[3,6,'2'],[2,6,'2'],[1,6,'2']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm/D": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'3'],[2,'o'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'3'],[2,3,'2'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'2'],[2,7,'4'],[1,7,'4']], barres: [{fromString:4,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'1'],[2,7,'4'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm/F♯": [
+      { fingers: [[4,4,'3'],[3,4,'4'],[2,3,'2']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,4,'4'],[2,3,'2'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'1'],[3,7,'4'],[2,7,'4'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,9,'4']], barres: [{fromString:3,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bm/A": [
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,4,'3'],[2,3,'2'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'3'],[3,4,'4'],[2,3,'2'],[1,2,'1']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,4,'1'],[3,7,'4'],[2,7,'4'],[1,7,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm/A♯": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,'o'],[3,4,'4'],[2,'o'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm/G♯": [
+      { fingers: [[6,4,'2'],[5,'x'],[4,4,'3'],[3,4,'4'],[2,3,'1'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,5,'2'],[2,7,'4'],[1,7,'4']], barres: [{fromString:6,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'1'],[3,7,'2'],[2,7,'2'],[1,7,'2']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯11": [
+      { fingers: [[6,2,'3'],[5,1,'1'],[4,2,'4'],[3,1,'2'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "A11": [
+      { fingers: [[6,5,'3'],[5,4,'2'],[4,'o'],[3,'o'],[2,'o'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭11": [
+      { fingers: [[6,6,'4'],[5,5,'2'],[4,'o'],[3,5,'3']], barres: [{fromString:2,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm11": [
+      { fingers: [[6,8,'3'],[4,8,'4'],[3,7,'2']], barres: [{fromString:5,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭m11": [
+      { fingers: [[6,'x'],[5,4,'2'],[3,4,'3']], barres: [{fromString:4,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,9,'3'],[4,9,'4'],[3,8,'2']], barres: [{fromString:5,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,12,'2'],[1,12,'3']], barres: [{fromString:4,toString:3,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm11": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,'o']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,10,'3'],[4,10,'4'],[3,9,'2']], barres: [{fromString:5,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭m11": [
+      { fingers: [[6,'x'],[5,'x'],[2,2,'3'],[1,2,'4']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'3'],[4,11,'4'],[3,10,'2']], barres: [{fromString:5,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Em11": [
+      { fingers: [[6,12,'3'],[4,12,'4'],[3,11,'2']], barres: [{fromString:5,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm11": [
+      { fingers: [[6,'x'],[5,'x'],[2,4,'2'],[1,4,'3']], barres: [{fromString:4,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,13,'3'],[4,13,'4'],[3,12,'2']], barres: [{fromString:5,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯m11": [
+      { fingers: [[6,2,'2'],[5,'o'],[4,2,'3'],[3,1,'1'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[2,5,'2'],[1,5,'3']], barres: [{fromString:4,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭m11": [
+      { fingers: [[6,4,'3'],[4,4,'4'],[3,3,'2']], barres: [{fromString:5,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,7,'2'],[1,7,'3']], barres: [{fromString:4,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "Am11": [
+      { fingers: [[6,5,'3'],[4,5,'4'],[3,4,'2']], barres: [{fromString:5,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭m11": [
+      { fingers: [[6,6,'3'],[4,6,'4'],[3,5,'2']], barres: [{fromString:5,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,9,'2'],[1,9,'3']], barres: [{fromString:4,toString:3,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bm11": [
+      { fingers: [[6,'x'],[5,2,'1'],[4,'o'],[3,2,'2'],[2,2,'3'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'3'],[4,7,'4'],[3,6,'2']], barres: [{fromString:5,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[2,10,'2'],[1,10,'3']], barres: [{fromString:4,toString:3,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cmaj11": [
+      { fingers: [[6,'x'],[3,'o'],[2,'o'],[1,'o']], barres: [{fromString:5,toString:4,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'3'],[5,7,'2'],[4,9,'4'],[3,'o'],[2,6,'1'],[1,'o']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,9,'2'],[3,9,'3']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "D♭maj11": [
+      { fingers: [[3,5,'2'],[2,6,'3']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,10,'2'],[3,10,'3']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "Dmaj11": [
+      { fingers: [[3,6,'2'],[2,7,'3']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,11,'2'],[3,11,'3']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭maj11": [
+      { fingers: [[3,7,'2'],[2,8,'3']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' },
+      { fingers: [[4,12,'2'],[3,12,'3']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "Emaj11": [
+      { fingers: [[6,'o'],[5,'o'],[4,1,'1'],[3,1,'2'],[2,'o'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'o'],[5,'o'],[4,6,'3'],[1,5,'2']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[3,8,'2'],[2,9,'3']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'o'],[5,11,'3'],[2,10,'2'],[1,11,'4']], barres: [{fromString:4,toString:3,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fmaj11": [
+      { fingers: [[4,2,'2'],[3,2,'3']], barres: [{fromString:6,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre6' },
+      { fingers: [[3,9,'2'],[2,10,'3']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "F♯maj11": [
+      { fingers: [[4,3,'2'],[3,3,'3']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,8,'1'],[3,10,'4'],[2,'o'],[1,9,'3']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[3,10,'2'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gmaj11": [
+      { fingers: [[6,3,'4'],[5,2,'2'],[4,'o'],[3,'o'],[2,1,'1'],[1,2,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,4,'2'],[3,4,'3']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' },
+      { fingers: [[3,11,'2'],[2,12,'3']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭maj11": [
+      { fingers: [[6,4,'4'],[5,3,'3'],[4,1,'1'],[3,'o'],[2,2,'2'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[4,5,'2'],[3,5,'3']], barres: [{fromString:6,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[3,12,'2'],[2,13,'3']], barres: [{fromString:6,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre6' }
+    ],
+    "Amaj11": [
+      { fingers: [[6,'x'],[5,'o'],[4,'o'],[3,1,'1'],[2,2,'2'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭maj11": [
+      { fingers: [[6,'x'],[3,2,'2'],[2,3,'3']], barres: [{fromString:5,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[4,7,'2'],[3,7,'3']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' }
+    ],
+    "Bmaj11": [
+      { fingers: [[3,3,'2'],[2,4,'3']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' }
+    ],
+    "C(add11)": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,2,'2'],[3,'o']], barres: [{fromString:2,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,8,'4'],[5,7,'3'],[2,6,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭(add11)": [
+      { fingers: [[6,9,'4'],[5,8,'3'],[2,7,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "D(add11)": [
+      { fingers: [[6,10,'4'],[5,9,'3'],[2,8,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭(add11)": [
+      { fingers: [[6,11,'4'],[5,10,'3'],[2,9,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "E(add11)": [
+      { fingers: [[6,'o'],[2,5,'4'],[1,4,'3']], barres: [{fromString:5,toString:3,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'o'],[3,9,'3'],[2,9,'4']], barres: [{fromString:5,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "F(add11)": [
+      { fingers: [[6,13,'4'],[5,12,'3'],[2,11,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯(add11)": [
+      { fingers: [[6,2,'1'],[5,4,'3'],[4,4,'4'],[3,3,'2'],[2,'o'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,14,'4'],[5,13,'3'],[2,12,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "G(add11)": [
+      { fingers: [[6,3,'3'],[5,2,'2'],[4,'o'],[3,'o'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'3'],[5,2,'2'],[4,'o'],[3,'o'],[2,1,'1'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'3'],[5,2,'2'],[4,'o'],[3,4,'4'],[2,1,'1'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭(add11)": [
+      { fingers: [[6,4,'4'],[5,3,'3'],[2,2,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:1}], position: 1, hasBarre: true, kind: 'barre5' }
+    ],
+    "A(add11)": [
+      { fingers: [[6,'x'],[5,'o'],[4,11,'3'],[3,9,'1'],[2,10,'2'],[1,10,'2']], barres: [], position: 9, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'o'],[4,12,'4'],[2,10,'2']], barres: [{fromString:3,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭(add11)": [
+      { fingers: [[6,6,'4'],[5,5,'3'],[2,4,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "B(add11)": [
+      { fingers: [[6,7,'4'],[5,6,'3'],[2,5,'2'],[1,'x']], barres: [{fromString:4,toString:3,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dmaj13": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'3']], barres: [{fromString:2,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭maj13": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,1,'1'],[3,'o'],[2,3,'4'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'4'],[4,5,'2'],[3,5,'3']], barres: [{fromString:2,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Emaj13": [
+      { fingers: [[6,'x'],[5,7,'4'],[4,6,'2'],[3,6,'3']], barres: [{fromString:2,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fmaj13": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'2'],[3,2,'1'],[2,3,'3'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'4'],[4,7,'2'],[3,7,'3']], barres: [{fromString:2,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' }
+    ],
+    "F♯maj13": [
+      { fingers: [[6,'x'],[5,9,'4'],[4,8,'2'],[3,8,'3']], barres: [{fromString:2,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gmaj13": [
+      { fingers: [[6,'x'],[5,10,'4'],[4,9,'2'],[3,9,'3']], barres: [{fromString:2,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭maj13": [
+      { fingers: [[6,'x'],[5,11,'4'],[4,10,'2'],[3,10,'3']], barres: [{fromString:2,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Amaj13": [
+      { fingers: [[6,'x'],[5,12,'4'],[4,11,'2'],[3,11,'3']], barres: [{fromString:2,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭maj13": [
+      { fingers: [[6,'x'],[5,13,'4'],[4,12,'2'],[3,12,'3']], barres: [{fromString:2,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Bmaj13": [
+      { fingers: [[6,'x'],[5,14,'4'],[4,13,'2'],[3,13,'3']], barres: [{fromString:2,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "D13": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,4,'4'],[2,1,'1'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,10,'1'],[5,'x'],[4,10,'2'],[3,11,'3'],[2,12,'4'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "E13": [
+      { fingers: [[6,'o'],[5,5,'1'],[4,6,'3'],[3,6,'4'],[2,5,'2'],[1,'o']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯13": [
+      { fingers: [[6,'x'],[5,9,'4'],[4,8,'2'],[3,8,'3'],[2,7,'1'],[1,'o']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm7♭5": [
+      { fingers: [[6,7,'2'],[5,'x'],[4,7,'3'],[3,7,'4'],[2,6,'1'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,8,'2'],[4,9,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'1'],[3,10,'2'],[2,10,'2'],[1,10,'2']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Caug": [
+      { fingers: [[6,'x'],[5,3,'3'],[4,2,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,3,'1'],[4,6,'4'],[3,5,'2'],[2,5,'3'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,8,'4'],[5,7,'3'],[4,6,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'4'],[3,9,'2'],[2,9,'3'],[1,8,'1']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Cadd9": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,2,'1'],[3,'o'],[2,3,'3'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,3,'1'],[4,'o'],[3,'o'],[2,3,'3'],[1,'o']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,8,'2'],[5,7,'1'],[4,'o'],[3,'o'],[2,8,'3'],[1,'o']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'3'],[3,9,'2'],[2,8,'1'],[1,10,'4']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Gadd9": [
+      { fingers: [[6,3,'2'],[5,'o'],[4,'o'],[3,2,'1'],[2,'o'],[1,3,'3']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,10,'3'],[4,9,'2'],[2,10,'4']], barres: [{fromString:3,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'2'],[4,9,'1'],[3,'o'],[2,10,'3'],[1,10,'4']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Cm7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[3,5,'2'],[1,6,'4']], barres: [{fromString:4,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,9,'2'],[4,10,'3'],[2,11,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'1'],[3,11,'3'],[2,11,'3'],[1,11,'3']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭m7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[3,6,'2'],[1,7,'4']], barres: [{fromString:4,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,9,'2'],[5,'x'],[4,9,'3'],[3,9,'4'],[2,8,'1'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'1'],[3,12,'2'],[2,12,'2'],[1,12,'2']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Dm7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,5,'3'],[3,5,'4'],[1,4,'2']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'1'],[4,'o'],[3,10,'4'],[2,9,'3'],[1,8,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭m7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,2,'2'],[2,2,'2'],[1,2,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[3,8,'2'],[1,9,'4']], barres: [{fromString:4,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'2'],[5,'x'],[4,11,'3'],[3,11,'4'],[2,10,'1'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Em7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[3,9,'2'],[1,10,'4']], barres: [{fromString:4,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,12,'2'],[5,'x'],[4,12,'3'],[3,12,'4'],[2,11,'1'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Fm7♭5": [
+      { fingers: [[6,1,'1'],[5,'x'],[4,1,'2'],[3,1,'3'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,4,'2'],[2,4,'2'],[1,4,'2']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,13,'2'],[5,11,'1'],[4,13,'3'],[3,13,'4'],[2,'o'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m7♭5": [
+      { fingers: [[6,2,'2'],[5,'o'],[4,2,'3'],[3,2,'4'],[2,1,'1'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'1'],[3,5,'2'],[2,5,'2'],[1,5,'2']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[3,11,'2'],[1,12,'4']], barres: [{fromString:4,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Gm7♭5": [
+      { fingers: [[6,3,'3'],[5,'x'],[4,'x'],[3,3,'4'],[2,2,'2'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'2'],[5,'x'],[4,3,'3'],[3,3,'4'],[2,2,'1'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'1'],[3,6,'2'],[2,6,'2'],[1,6,'2']], barres: [], position: 5, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭m7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,1,'1'],[2,'o'],[1,2,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,4,'2'],[5,'x'],[4,4,'3'],[3,4,'4'],[2,3,'1'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'1'],[3,7,'2'],[2,7,'2'],[1,7,'2']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "Am7♭5": [
+      { fingers: [[6,'x'],[5,'o'],[4,1,'2'],[3,'o'],[2,1,'3'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,5,'2'],[5,'x'],[4,5,'3'],[3,5,'4'],[2,4,'1'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,6,'2'],[4,7,'3'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'1'],[3,8,'2'],[2,8,'2'],[1,8,'2']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭m7♭5": [
+      { fingers: [[6,'x'],[5,'x'],[3,3,'2'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,6,'2'],[5,'x'],[4,6,'3'],[3,6,'4'],[2,5,'1'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'1'],[3,9,'2'],[2,9,'2'],[1,9,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "D♭add9": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,3,'2'],[2,4,'4']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,4,'2'],[4,3,'1'],[3,'x'],[2,4,'3'],[1,4,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'3'],[5,8,'1'],[4,'x'],[3,8,'2'],[2,9,'4'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'3'],[3,10,'2'],[2,9,'1'],[1,11,'4']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "Dadd9": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,4,'2'],[2,5,'4']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,5,'1'],[4,7,'2'],[3,7,'3'],[2,7,'4'],[1,'o']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,12,'3'],[3,11,'2'],[2,10,'1'],[1,12,'4']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "E♭add9": [
+      { fingers: [[6,'x'],[5,6,'3'],[4,5,'2'],[2,6,'4']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,6,'2'],[4,5,'1'],[3,'o'],[2,6,'3'],[1,6,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,11,'3'],[5,10,'1'],[4,'x'],[3,10,'2'],[2,11,'4'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,13,'3'],[3,12,'2'],[2,11,'1'],[1,13,'4']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Eadd9": [
+      { fingers: [[6,'o'],[5,2,'2'],[4,2,'3'],[3,1,'1'],[2,'o'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,7,'3'],[4,6,'2'],[2,7,'4']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'2'],[4,6,'1'],[3,'x'],[2,7,'3'],[1,7,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,14,'3'],[3,13,'2'],[2,12,'1'],[1,14,'4']], barres: [], position: 12, hasBarre: false, kind: 'upper' }
+    ],
+    "Fadd9": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,2,'2'],[2,1,'1'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'3'],[4,7,'2'],[2,8,'4']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'2'],[4,7,'1'],[3,'o'],[2,8,'3'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯add9": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,2,'1'],[1,4,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,8,'2'],[2,9,'4']], barres: [{fromString:3,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,8,'1'],[3,'x'],[2,9,'3'],[1,9,'4']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭add9": [
+      { fingers: [[6,4,'3'],[5,3,'1'],[4,'x'],[3,3,'2'],[2,4,'4'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,5,'2'],[2,4,'1'],[1,6,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,11,'3'],[4,10,'2'],[2,11,'4']], barres: [{fromString:3,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'2'],[4,10,'1'],[3,'x'],[2,11,'3'],[1,11,'4']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Aadd9": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'1'],[3,4,'3'],[2,2,'2'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'3'],[3,6,'2'],[2,5,'1'],[1,7,'4']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,12,'3'],[4,11,'2'],[2,12,'4']], barres: [{fromString:3,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,12,'2'],[4,11,'1'],[3,'x'],[2,12,'3'],[1,12,'4']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭add9": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,'o'],[3,3,'4'],[2,1,'2'],[1,1,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[3,7,'2'],[2,6,'1'],[1,8,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,13,'3'],[4,12,'2'],[2,13,'4']], barres: [{fromString:3,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Badd9": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,1,'1'],[3,'x'],[2,2,'3'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'3'],[3,8,'2'],[2,7,'1'],[1,9,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,14,'3'],[4,13,'2'],[2,14,'4']], barres: [{fromString:3,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "Cm(add9)": [
+      { fingers: [[6,'x'],[5,3,'2'],[4,1,'1'],[3,'o'],[2,3,'3'],[1,3,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,3,'1'],[4,'o'],[3,5,'4'],[2,4,'3'],[1,3,'2']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,10,'3'],[1,10,'4']], barres: [{fromString:3,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭m(add9)": [
+      { fingers: [[6,'x'],[5,4,'3'],[4,2,'2'],[3,1,'1'],[2,4,'4'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,4,'1'],[4,6,'3'],[3,6,'4'],[2,4,'2'],[1,'o']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,9,'3'],[5,7,'1'],[4,'x'],[3,8,'2'],[2,9,'4'],[1,'o']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,11,'3'],[1,11,'4']], barres: [{fromString:3,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Dm(add9)": [
+      { fingers: [[6,'x'],[5,5,'4'],[4,3,'2'],[3,2,'1'],[2,3,'3'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'3'],[4,3,'2'],[3,2,'1'],[2,5,'4'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,5,'1'],[4,7,'3'],[3,7,'4'],[2,6,'2'],[1,'o']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,12,'3'],[1,12,'4']], barres: [{fromString:3,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭m(add9)": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,4,'4'],[1,1,'1']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'3'],[4,4,'2'],[3,3,'1'],[2,6,'4'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'2'],[4,4,'1'],[3,'x'],[2,6,'3'],[1,6,'4']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,13,'3'],[1,13,'4']], barres: [{fromString:3,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "Fm(add9)": [
+      { fingers: [[6,'x'],[5,'x'],[4,3,'3'],[1,3,'4']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'3'],[4,6,'2'],[3,5,'1'],[2,8,'4'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'3'],[4,6,'1'],[3,'o'],[2,6,'2'],[1,8,'4']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,8,'1'],[4,10,'4'],[3,'o'],[2,9,'3'],[1,8,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯m(add9)": [
+      { fingers: [[5,4,'2'],[4,4,'3'],[1,4,'4']], barres: [{fromString:6,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,4,'3'],[1,4,'4']], barres: [{fromString:3,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,7,'2'],[3,6,'1'],[2,9,'4'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,9,'2'],[4,7,'1'],[3,'x'],[2,9,'3'],[1,9,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Gm(add9)": [
+      { fingers: [[6,'x'],[5,'x'],[4,5,'3'],[1,5,'4']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'3'],[4,8,'2'],[3,7,'1'],[2,10,'4'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "A♭m(add9)": [
+      { fingers: [[6,4,'3'],[5,2,'1'],[4,'x'],[3,3,'2'],[2,4,'4'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,6,'2'],[4,6,'3'],[1,6,'4']], barres: [{fromString:6,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'3'],[1,6,'4']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'3'],[4,9,'2'],[3,8,'1'],[2,11,'4'],[1,'x']], barres: [], position: 8, hasBarre: false, kind: 'upper' }
+    ],
+    "Am(add9)": [
+      { fingers: [[6,'x'],[5,'o'],[4,2,'2'],[3,4,'4'],[2,1,'1'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'3'],[1,7,'4']], barres: [{fromString:3,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'1'],[3,9,'3'],[2,'o'],[1,8,'2']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,12,'3'],[4,10,'2'],[3,9,'1'],[2,12,'4'],[1,'x']], barres: [], position: 9, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭m(add9)": [
+      { fingers: [[6,'x'],[5,4,'4'],[4,3,'2'],[3,3,'3'],[2,1,'1'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,6,'3'],[5,4,'1'],[4,'x'],[3,5,'2'],[2,6,'4'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'3'],[1,8,'4']], barres: [{fromString:3,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,13,'3'],[4,11,'2'],[3,10,'1'],[2,13,'4'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Bm(add9)": [
+      { fingers: [[6,'x'],[5,5,'4'],[4,4,'2'],[3,4,'3'],[2,2,'1'],[1,'x']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'3'],[5,5,'1'],[4,'o'],[3,6,'2'],[2,7,'4'],[1,'x']], barres: [], position: 5, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,9,'3'],[1,9,'4']], barres: [{fromString:3,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,14,'3'],[4,12,'2'],[3,11,'1'],[2,14,'4'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "Cdim7": [
+      { fingers: [[6,'x'],[5,'x'],[4,1,'1'],[3,2,'3'],[2,1,'2'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,3,'2'],[4,4,'3'],[2,4,'4']], barres: [{fromString:3,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭dim7": [
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,3,'3'],[2,2,'2'],[1,3,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,4,'2'],[4,5,'3'],[2,5,'4']], barres: [{fromString:3,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre5' }
+    ],
+    "Ddim7": [
+      { fingers: [[6,'x'],[5,5,'2'],[4,6,'3'],[2,6,'4']], barres: [{fromString:3,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'2'],[4,'o'],[3,10,'4'],[2,9,'3'],[1,7,'1']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,11,'2'],[4,12,'3'],[2,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "E♭dim7": [
+      { fingers: [[6,'x'],[5,6,'2'],[4,7,'3'],[2,7,'4']], barres: [{fromString:3,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,7,'1'],[3,8,'3'],[2,7,'2'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "Edim7": [
+      { fingers: [[6,'o'],[5,1,'1'],[4,2,'2'],[3,'o'],[2,2,'3'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,7,'2'],[4,8,'3'],[3,6,'1'],[2,8,'4'],[1,'x']], barres: [], position: 6, hasBarre: false, kind: 'upper' }
+    ],
+    "Fdim7": [
+      { fingers: [[6,1,'1'],[5,'x'],[4,'o'],[3,1,'2'],[2,'o'],[1,1,'3']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,8,'2'],[4,9,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "F♯dim7": [
+      { fingers: [[5,3,'2'],[4,4,'3'],[2,4,'4']], barres: [{fromString:6,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'barre6' },
+      { fingers: [[5,9,'2'],[4,10,'3'],[2,10,'4']], barres: [{fromString:6,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'barre6' }
+    ],
+    "Gdim7": [
+      { fingers: [[6,3,'3'],[5,1,'1'],[4,'x'],[3,3,'4'],[2,2,'2'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'3'],[5,'x'],[4,2,'1'],[3,3,'4'],[2,2,'2'],[1,'o']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,4,'2'],[4,5,'3'],[2,5,'4']], barres: [{fromString:6,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'barre6' }
+    ],
+    "A♭dim7": [
+      { fingers: [[6,'x'],[5,'x'],[4,'o'],[3,1,'1'],[2,'o'],[1,1,'2']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,4,'2'],[5,'x'],[3,4,'3'],[1,4,'4']], barres: [{fromString:4,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[5,11,'2'],[4,12,'3'],[2,12,'4']], barres: [{fromString:6,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'barre6' }
+    ],
+    "Adim7": [
+      { fingers: [[6,'x'],[5,'o'],[4,1,'1'],[3,2,'3'],[2,1,'2'],[1,2,'4']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,6,'2'],[4,7,'3'],[2,7,'4']], barres: [{fromString:6,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'barre6' },
+      { fingers: [[6,'x'],[5,'o'],[4,7,'1'],[3,8,'3'],[2,7,'2'],[1,8,'4']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+    "B♭dim7": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,2,'2'],[3,'o'],[2,2,'3'],[1,'o']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,2,'1'],[3,3,'3'],[2,2,'2'],[1,3,'4']], barres: [], position: 2, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,7,'2'],[4,8,'3'],[2,8,'4']], barres: [{fromString:6,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'barre6' }
+    ],
+    "Bdim7": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,3,'3'],[2,3,'4']], barres: [{fromString:3,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,3,'1'],[3,4,'3'],[2,3,'2'],[1,4,'4']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[5,8,'2'],[4,9,'3'],[2,9,'4']], barres: [{fromString:6,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'barre6' }
+    ],
+    "Eaug": [
+      { fingers: [[6,'x'],[5,7,'3'],[4,6,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,7,'3'],[4,10,'2'],[3,9,'1'],[2,9,'1'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,12,'4'],[5,11,'3'],[4,10,'2'],[1,'o']], barres: [{fromString:3,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "Aaug": [
+      { fingers: [[6,5,'4'],[5,4,'3'],[4,3,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:2}], position: 2, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,12,'3'],[4,11,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "Daug": [
+      { fingers: [[6,'x'],[5,5,'3'],[4,4,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,10,'4'],[5,9,'3'],[4,8,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,10,'1'],[5,'x'],[4,12,'4'],[3,11,'2'],[2,11,'3'],[1,'x']], barres: [], position: 10, hasBarre: false, kind: 'upper' }
+    ],
+    "Gaug": [
+      { fingers: [[6,3,'3'],[5,2,'2'],[4,1,'1'],[3,'o'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,3,'1'],[5,'x'],[4,5,'4'],[3,4,'2'],[2,4,'3'],[1,'x']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,10,'3'],[4,9,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' }
+    ],
+    "Faug": [
+      { fingers: [[6,'x'],[5,8,'3'],[4,7,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,8,'1'],[4,'x'],[3,10,'3'],[2,10,'4'],[1,9,'2']], barres: [], position: 8, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,13,'4'],[5,12,'3'],[4,11,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:10}], position: 10, hasBarre: true, kind: 'barre5' }
+    ],
+    "D♭aug": [
+      { fingers: [[6,9,'4'],[5,8,'3'],[4,7,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:6}], position: 6, hasBarre: true, kind: 'barre5' }
+    ],
+    "E♭aug": [
+      { fingers: [[6,'x'],[5,'x'],[4,5,'4'],[3,4,'2'],[2,4,'3'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,6,'3'],[4,5,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:4}], position: 4, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'4'],[5,10,'3'],[4,9,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:8}], position: 8, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,11,'1'],[5,'x'],[4,13,'4'],[3,12,'2'],[2,12,'3'],[1,'x']], barres: [], position: 11, hasBarre: false, kind: 'upper' }
+    ],
+    "F♯aug": [
+      { fingers: [[6,'x'],[5,'x'],[4,4,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,9,'3'],[4,8,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,14,'4'],[5,13,'3'],[4,12,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:11}], position: 11, hasBarre: true, kind: 'barre5' }
+    ],
+    "A♭aug": [
+      { fingers: [[6,4,'4'],[5,3,'3'],[4,2,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:1}], position: 1, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,4,'1'],[5,'x'],[4,6,'4'],[3,5,'2'],[2,5,'3'],[1,'x']], barres: [], position: 4, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,6,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:5}], position: 5, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,11,'3'],[4,10,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:9}], position: 9, hasBarre: true, kind: 'barre5' }
+    ],
+    "B♭aug": [
+      { fingers: [[6,'x'],[5,1,'1'],[4,4,'4'],[3,3,'2'],[2,3,'3'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,6,'4'],[5,5,'3'],[4,4,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre5' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'4'],[3,7,'2'],[2,7,'3'],[1,6,'1']], barres: [], position: 6, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,8,'2'],[1,'x']], barres: [{fromString:3,toString:2,fret:7}], position: 7, hasBarre: true, kind: 'barre5' }
+    ],
+    "Baug": [
+      { fingers: [[6,'x'],[5,2,'2'],[4,1,'1'],[3,'o'],[2,'o'],[1,'x']], barres: [], position: 1, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,'x'],[5,'x'],[4,5,'4'],[3,4,'2'],[2,4,'3'],[1,3,'1']], barres: [], position: 3, hasBarre: false, kind: 'upper' },
+      { fingers: [[6,7,'1'],[5,'x'],[4,9,'4'],[3,8,'2'],[2,8,'3'],[1,'x']], barres: [], position: 7, hasBarre: false, kind: 'upper' }
+    ],
+  };
+  chords.forEach(function (chord) {
+    if (extra[chord.name]) chord.alternatePositions = (chord.alternatePositions || []).concat(extra[chord.name]);
+  });
+})((typeof window !== 'undefined' ? window : module.exports).CHORDS);
+// <<< GENERADO posiciones
+
 /* Los bundlers del navegador también ven `window`: exportar igualmente. */
 if (typeof module !== 'undefined' && module.exports && typeof window !== 'undefined') module.exports.CHORDS = window.CHORDS;
