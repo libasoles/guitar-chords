@@ -72,7 +72,9 @@ test('matchByNotes: selección vacía → sin resultados', () => {
 test('matchByNotes: Fa-La-Do-Re no trae acordes cuya digitación omite alguna', () => {
   const chords = ['F6', 'B♭maj9', 'Dm9', 'Dm7'].map((n) => chordsByName[n]);
   const result = matchByNotes([5, 9, 0, 2], chords, getPositions);
-  assert.deepEqual(result.map((m) => m.chord.name), ['Dm7']);
+  assert.deepEqual(result.map((m) => m.chord.name), ['F6', 'Dm7']);
+  // El F6 abierto omite el Do: solo entran sus formas de cejilla.
+  assert.ok(result[0].positions.every((p) => p.kind !== 'open'));
 });
 
 test('matchByNotes: C7 sólo con la cejilla en la 5ª (la abierta omite el Sol)', () => {
