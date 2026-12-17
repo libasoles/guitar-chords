@@ -96,22 +96,22 @@ async function run() {
     assert.ok(mobileLayout.resultsScrollHeight < mobileLayout.resultsHeight, 'the fixed title should sit outside the scrolling results area');
     assert.strictEqual(mobileLayout.resultsTextAlign, 'center', 'mobile results should be centered in their column');
 
-    // Default selection (C E G B♭): the open C7 omits G, so only its
-    // 5th-string barre position matches — one position, no chevrons.
+    // Default selection (C E G B♭): the open C7 omits G, so the first card is C7 shown
+    // at its 5th-string barre, with the other matching positions behind the chevrons.
     const defaultCards = await page.evaluate(() => Array.from(document.querySelectorAll('#noteFinderGrid .v7-card')).map((card) => ({
       name: card.querySelector('.name').textContent,
       notes: card.querySelector('.notes').textContent,
       chevrons: Array.from(card.querySelectorAll('.pos-nav')).filter((b) => !b.hidden).length,
     })));
-    assert.deepStrictEqual(defaultCards, [{ name: 'C7', notes: 'C G B♭ E G', chevrons: 0 }]);
+    assert.deepStrictEqual(defaultCards[0], { name: 'C7', notes: 'C G B♭ E G', chevrons: 2 });
 
-    // F A C D: F6, B♭maj9 and Dm9 voicings miss a note; only Dm7 remains,
-    // with two matching positions to cycle through.
+    // F A C D: Dm7 comes first, with several matching positions to cycle through.
     const firstGrid = page.locator('.note-finder-keys').first();
     await page.locator('#noteFinderClear').click();
     for (const i of [3, 1, 6, 5]) await firstGrid.locator('.note-finder-note-natural').nth(i).click();
-    const dm7 = page.locator('#noteFinderGrid .v7-card');
-    assert.deepStrictEqual(await dm7.locator('.name').allTextContents(), ['Dm7']);
+    const dm7 = page.locator('#noteFinderGrid .v7-card').filter({ has: page.locator('.name', { hasText: /^Dm7$/ }) });
+    assert.strictEqual(await dm7.count(), 1);
+    assert.strictEqual(await page.locator('#noteFinderGrid .v7-card .name').first().textContent(), 'Dm7');
     const navSpacing = await dm7.evaluate((card) => {
       const diagram = card.querySelector('.diagram').getBoundingClientRect();
       const prev = card.querySelector('.pos-prev').getBoundingClientRect();

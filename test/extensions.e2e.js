@@ -330,6 +330,16 @@ async function fretSearch(page) {
   await page.keyboard.press('ArrowDown');
   await page.keyboard.type('9');
   await page.getByText('No chord matches those notes.').waitFor();
+  // Forms high on the neck are found too: B, D♯ and G♯ at frets 9, 8, 9 are G♯m over B.
+  await page.locator('.fret-clear').click();
+  await page.locator('.query-tab .ascii-tabs-cell[data-c="0"][data-s="1"]').click();
+  await page.keyboard.type('9');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('8');
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('9');
+  await page.waitForSelector('.fret-card .diagram svg');
+  assert.ok((await page.locator('.fret-card .name').allTextContents()).some(name => /m\/(B|Si)$/.test(name)), 'a high position of G♯m/B is listed');
   await page.locator('.fret-toggle').click();
   await page.locator('#results .msg').waitFor({ state: 'detached' });
   assert.equal(await page.locator('.fret-popup').isVisible(), false);

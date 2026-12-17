@@ -77,6 +77,10 @@
     "message": "Barre on the 5th string",
     "description": "Label for a chord's barre voicing rooted on the 5th string"
   },
+  "posUpper": {
+    "message": "Higher on the neck",
+    "description": "Label for a chord voicing played higher up the neck"
+  },
   "posRoot4": {
     "message": "Root on the 4th string",
     "description": "Root on the 4th string"

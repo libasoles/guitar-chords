@@ -72,7 +72,8 @@ test('matchByNotes: selección vacía → sin resultados', () => {
 test('matchByNotes: Fa-La-Do-Re no trae acordes cuya digitación omite alguna', () => {
   const chords = ['F6', 'B♭maj9', 'Dm9', 'Dm7'].map((n) => chordsByName[n]);
   const result = matchByNotes([5, 9, 0, 2], chords, getPositions);
-  assert.deepEqual(result.map((m) => m.chord.name), ['F6', 'Dm7']);
+  // B♭maj9 no figura: ninguna de sus posiciones suena el Fa, La, Do y Re a la vez.
+  assert.deepEqual(result.map((m) => m.chord.name), ['F6', 'Dm7', 'Dm9']);
   // El F6 abierto omite el Do: solo entran sus formas de cejilla.
   assert.ok(result[0].positions.every((p) => p.kind !== 'open'));
 });
@@ -80,13 +81,17 @@ test('matchByNotes: Fa-La-Do-Re no trae acordes cuya digitación omite alguna', 
 test('matchByNotes: C7 sólo con la cejilla en la 5ª (la abierta omite el Sol)', () => {
   const result = matchByNotes([0, 4, 7, 10], [chordsByName.C7], getPositions);
   assert.equal(result.length, 1);
-  assert.deepEqual(result[0].positions.map((p) => p.kind), ['barre5']);
+  assert.ok(result[0].positions.every((p) => p.kind !== 'open'));
+  assert.equal(result[0].positions[0].kind, 'barre5');
   assert.equal(result[0].positions[0].notes, 'C G B♭ E G');
 });
 
 test('matchByNotes: devuelve todas las posiciones que matchean', () => {
   const result = matchByNotes([7, 11, 2], [chordsByName.G], getPositions);
-  assert.equal(result[0].positions.length, 2);
+  const sounding = getPositions(chordsByName.G).filter((position) =>
+    [7, 11, 2].every((pc) => voicingNotes(chordsByName.G, position).some((n) => n.pc === pc)));
+  assert.ok(sounding.length >= 2);
+  assert.equal(result[0].positions.length, sounding.length);
 });
 
 test('matchByNotes: sin getPositions usa sólo la digitación base', () => {
