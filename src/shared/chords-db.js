@@ -749,42 +749,90 @@
     notes: 'B D♯ A C♯ E', position: 12, barres: [{fromString:3,toString:2,fret:14}],
     fingers: [[6,'x'],[5,14,'3'],[4,13,'2'],[3,14,'4'],[2,14,'4'],[1,12,'1']] },
 
-  // ----- ONCENAS MENORES (m11): sin quinta -----
+  // ----- ONCENAS MENORES (m11): sin quinta; la alternativa omite además la novena -----
   { name: 'Cm11', families: ['otros'], aliases: [],
     notes: 'C E♭ B♭ D F', position: 1, barres: [{fromString:4,toString:1,fret:1},{fromString:3,toString:2,fret:3}],
+    alternatePositions: [{
+      fingers: [[6,8,'2'],[5,'x'],[4,8,'3'],[3,8,'4'],[2,6,'1'],[1,'x']],
+      barres: [], position: 6, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,3,'2'],[3,3,'3'],[2,3,'3']] },
   { name: 'D♭m11', families: ['otros'], aliases: ['C♯m11'],
     notes: 'D♭ F♭ C♭ E♭ G♭', position: 2, barres: [{fromString:4,toString:1,fret:2},{fromString:3,toString:2,fret:4}],
+    alternatePositions: [{
+      fingers: [[6,9,'2'],[5,'x'],[4,9,'3'],[3,9,'4'],[2,7,'1'],[1,'x']],
+      barres: [], position: 7, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,4,'2'],[3,4,'3'],[2,4,'3']] },
   { name: 'Dm11', families: ['otros'], aliases: [],
     notes: 'D F C E G', position: 3, barres: [{fromString:4,toString:1,fret:3},{fromString:3,toString:2,fret:5}],
+    alternatePositions: [{
+      fingers: [[6,10,'2'],[5,'x'],[4,10,'3'],[3,10,'4'],[2,8,'1'],[1,'x']],
+      barres: [], position: 8, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,5,'2'],[3,5,'3'],[2,5,'3']] },
   { name: 'E♭m11', families: ['otros'], aliases: ['D♯m11'],
     notes: 'E♭ G♭ D♭ F A♭', position: 4, barres: [{fromString:4,toString:1,fret:4},{fromString:3,toString:2,fret:6}],
+    alternatePositions: [{
+      fingers: [[6,11,'2'],[5,'x'],[4,11,'3'],[3,11,'4'],[2,9,'1'],[1,'x']],
+      barres: [], position: 9, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,6,'2'],[3,6,'3'],[2,6,'3']] },
   { name: 'Em11', families: ['otros'], aliases: [],
     notes: 'E G D F♯ A', position: 5, barres: [{fromString:4,toString:1,fret:5},{fromString:3,toString:2,fret:7}],
+    alternatePositions: [{
+      fingers: [[6,12,'2'],[5,'x'],[4,12,'3'],[3,12,'4'],[2,10,'1'],[1,'x']],
+      barres: [], position: 10, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,7,'2'],[3,7,'3'],[2,7,'3']] },
   { name: 'Fm11', families: ['otros'], aliases: [],
     notes: 'F A♭ E♭ G B♭', position: 6, barres: [{fromString:4,toString:1,fret:6},{fromString:3,toString:2,fret:8}],
+    alternatePositions: [{
+      fingers: [[6,13,'2'],[5,'x'],[4,13,'3'],[3,13,'4'],[2,11,'1'],[1,'x']],
+      barres: [], position: 11, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,8,'2'],[3,8,'3'],[2,8,'3']] },
   { name: 'F♯m11', families: ['otros'], aliases: ['G♭m11'],
     notes: 'F♯ A E G♯ B', position: 7, barres: [{fromString:4,toString:1,fret:7},{fromString:3,toString:2,fret:9}],
+    alternatePositions: [{
+      fingers: [[6,2,'1'],[5,'x'],[4,2,'2'],[3,2,'3'],[2,'o'],[1,'x']],
+      barres: [], position: 1, hasBarre: false, kind: 'open',
+    }],
     fingers: [[6,'x'],[5,9,'2'],[3,9,'3'],[2,9,'3']] },
   { name: 'Gm11', families: ['otros'], aliases: [],
     notes: 'G B♭ F A C', position: 8, barres: [{fromString:4,toString:1,fret:8},{fromString:3,toString:2,fret:10}],
+    alternatePositions: [{
+      fingers: [[6,3,'2'],[5,'x'],[4,3,'3'],[3,3,'4'],[2,1,'1'],[1,'x']],
+      barres: [], position: 1, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,10,'2'],[3,10,'3'],[2,10,'3']] },
   { name: 'A♭m11', families: ['otros'], aliases: ['G♯m11'],
     notes: 'A♭ C♭ G♭ B♭ D♭', position: 9, barres: [{fromString:4,toString:1,fret:9},{fromString:3,toString:2,fret:11}],
+    alternatePositions: [{
+      fingers: [[6,4,'2'],[5,'x'],[4,4,'3'],[3,4,'4'],[2,2,'1'],[1,'x']],
+      barres: [], position: 2, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,11,'2'],[3,11,'3'],[2,11,'3']] },
   { name: 'Am11', families: ['otros'], aliases: [],
     notes: 'A C G B D', position: 10, barres: [{fromString:4,toString:1,fret:10},{fromString:3,toString:2,fret:12}],
+    alternatePositions: [{
+      fingers: [[6,5,'2'],[5,'x'],[4,5,'3'],[3,5,'4'],[2,3,'1'],[1,'x']],
+      barres: [], position: 3, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,12,'2'],[3,12,'3'],[2,12,'3']] },
   { name: 'B♭m11', families: ['otros'], aliases: ['A♯m11'],
     notes: 'B♭ D♭ A♭ C E♭', position: 11, barres: [{fromString:4,toString:1,fret:11},{fromString:3,toString:2,fret:13}],
+    alternatePositions: [{
+      fingers: [[6,6,'2'],[5,'x'],[4,6,'3'],[3,6,'4'],[2,4,'1'],[1,'x']],
+      barres: [], position: 4, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,13,'2'],[3,13,'3'],[2,13,'3']] },
   { name: 'Bm11', families: ['otros'], aliases: [],
     notes: 'B D A C♯ E', position: 12, barres: [{fromString:4,toString:1,fret:12},{fromString:3,toString:2,fret:14}],
+    alternatePositions: [{
+      fingers: [[6,7,'2'],[5,'x'],[4,7,'3'],[3,7,'4'],[2,5,'1'],[1,'x']],
+      barres: [], position: 5, hasBarre: false, kind: 'movable',
+    }],
     fingers: [[6,'x'],[5,14,'2'],[3,14,'3'],[2,14,'3']] },
 
   // ----- ONCENAS MAYORES (maj11): sin novena -----

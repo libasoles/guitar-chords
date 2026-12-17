@@ -108,7 +108,7 @@ test('matchByNotes: enarmónicos (D♭ y C♯) son la misma clase de altura', ()
 const eleventhRoots = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 const eleventhVoicings = {
   '11': [0, 2, 4, 5, 10], // Sin quinta.
-  'm11': [0, 2, 3, 5, 10], // Sin quinta.
+  'm11': [0, 2, 3, 5, 10], // Sin quinta; las posiciones pueden omitir la novena.
   'maj11': [0, 4, 5, 7, 11], // Sin novena.
   '(add11)': [0, 4, 5, 7], // Sin séptima ni novena.
   'm13': [0, 3, 9, 10], // Sin quinta, novena ni oncena.
@@ -127,7 +127,9 @@ for (const [suffix, intervals] of Object.entries(eleventhVoicings)) {
       const positions = getPositions(chord);
       for (const position of positions) {
         const actual = [...new Set(voicingNotes(chord, position).map((n) => n.pc))].sort((a, b) => a - b);
-        assert.deepEqual(actual, expected, name);
+        const ninth = (pitchClass(root) + 2) % 12;
+        const omitsNinth = suffix === 'm11' && !actual.includes(ninth);
+        assert.deepEqual(actual, omitsNinth ? expected.filter((pc) => pc !== ninth) : expected, name);
         const frets = Object.values(soundingFrets(position.fingers, position.barres)).filter((f) => f > 0);
         assert.ok(Math.max(...frets) - Math.min(...frets) <= 3, `${name}: extensión de la mano`);
       }
