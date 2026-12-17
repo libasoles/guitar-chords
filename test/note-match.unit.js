@@ -164,8 +164,9 @@ for (const [quality, intervals] of [
       const root = pitchClass(chord.name.match(/^[A-G][♭♯]?/)[0]);
       roots.add(root);
       const expected = toMask(intervals.map((i) => (root + i) % 12));
-      // Las séptimas dominantes pueden omitir la quinta (p. ej. C7).
-      const optionalFifth = quality === '7' ? toMask([(root + 7) % 12]) : 0;
+      // Las séptimas dominantes pueden omitir la quinta (p. ej. C7); en m9 es opcional
+      // (Gm9 tiene una forma de cejilla que la incluye y otra que la omite).
+      const optionalFifth = quality === '7' || quality === 'm9' ? toMask([(root + 7) % 12]) : 0;
       assert.equal(toMask([...chordPitchClasses(chord)]) & ~optionalFifth, expected, `${chord.name}: notas declaradas`);
       for (const position of getPositions(chord)) {
         assert.equal(toMask(voicingNotes(chord, position).map((n) => n.pc)) & ~optionalFifth, expected, chord.name);
