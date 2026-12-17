@@ -861,6 +861,12 @@
     this._advancedToggle = advancedToggle;
 
     input.addEventListener('input', function () {
+      var fixed = window.ChordSearch.correctShorthand(input.value);
+      if (fixed !== input.value) {
+        var caret = input.selectionStart;
+        input.value = fixed;
+        input.setSelectionRange(caret, caret);
+      }
       self._activeFilter = 'all';
       self._activeRoot = 'all';
       self._visibleLimit = self._pageSize;

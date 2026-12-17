@@ -498,6 +498,12 @@
   results.addEventListener('scroll', syncResultsFade, { passive: true });
   // One search at a time: whichever is used last takes over.
   input.addEventListener('input', () => {
+    const fixed = window.ChordSearch.correctShorthand(input.value);
+    if (fixed !== input.value) {
+      const caret = input.selectionStart;
+      input.value = fixed;
+      input.setSelectionRange(caret, caret);
+    }
     fretSearch.reset();
     render();
   });

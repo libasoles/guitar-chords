@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const { normalize, matchChords } = require('../src/shared/chord-search.js');
+const { normalize, matchChords, correctShorthand } = require('../src/shared/chord-search.js');
 
 function loadChords() {
   const src = fs.readFileSync(path.join(__dirname, '../src/shared/chords-db.js'), 'utf8');
@@ -54,6 +54,23 @@ test('"º" solo matchea los acordes dim7', () => {
   const r = names('º');
   assert.ok(r.includes('Cdim7'));
   assert.ok(r.includes('Ddim7'));
+});
+
+test('atajos de MuseScore: o → °, 0 → ø', () => {
+  assert.equal(correctShorthand('Bo'), 'B°');
+  assert.equal(correctShorthand('bbo7'), 'bb°7');
+  assert.equal(correctShorthand('Reo'), 'Re°');
+  assert.equal(correctShorthand('B0'), 'Bø');
+  assert.equal(correctShorthand('B07'), 'Bø7');
+  assert.equal(normalize('Bø7'), 'bm7b5');
+  assert.deepEqual(names('Bo'), ['Bdim7']);
+  assert.deepEqual(names('Bo7'), ['Bdim7']);
+});
+
+test('atajos de MuseScore: Do sigue siendo la nota Do', () => {
+  for (const q of ['Do', 'do7', 'Dom', 'so', 'sol', 'C', 'Cmaj7']) {
+    assert.equal(correctShorthand(q), q);
+  }
 });
 
 test('normalize: query vacía / null / sólo espacios → ""', () => {
