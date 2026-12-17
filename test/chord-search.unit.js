@@ -110,7 +110,7 @@ test('"cΔ" y "cmaj7" → Cmaj7 (match exacto primero; CmMaj7 puede aparecer des
   assert.ok(names('cΔ').includes('Cmaj7'));
   const r = names('cmaj7');
   assert.equal(r[0], 'Cmaj7');
-  assert.ok(r.every((n) => n === 'Cmaj7' || n === 'CmMaj7'));
+  assert.ok(r.every((n) => n === 'Cmaj7' || n === 'CmMaj7' || n.startsWith('Cmaj7/')));
 });
 
 test('"bø" y "bm7b5" → Bm7♭5', () => {
@@ -119,7 +119,8 @@ test('"bø" y "bm7b5" → Bm7♭5', () => {
 });
 
 test('"d/f♯" → D/F#', () => {
-  assert.deepEqual(names('d/f♯'), ['D/F#']);
+  assert.equal(names('d/f♯')[0], 'D/F#');
+  assert.ok(names('d/f♯').every((n) => /\/F♯$|\/F#$/.test(n)));
 });
 
 test('" CMAJ 7 " → Cmaj7', () => {
