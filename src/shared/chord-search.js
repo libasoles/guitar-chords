@@ -70,6 +70,18 @@
   const ES_NOTE_PREFIX_WITH_D = /^(sol|do|re|mi|fa|la|si|d(?![a-z]{2})|r(?![a-z]{2})|m(?![a-z]{2})|l(?![a-z]{2})|s(?![a-z]{2}))/;
   const ES_TO_EN_NOTE_WITH_D = Object.assign({ d: 'c' }, ES_TO_EN_NOTE);
 
+  // Atajos de cifrado de MuseScore: "o" → ° (disminuido) y "0" → ø
+  // (semidisminuido), sólo cuando siguen a la nota y, a lo sumo, a un 7.
+  // "Do" y "Do7" se respetan: son la nota Do, no Re disminuido.
+  const SHORTHAND_RE = /^(\s*(?!do7?\s*$)(?:do|re|mi|fa|sol|la|si|[a-g])[#b♯♭]?)([o0])(?=7?\s*$)/i;
+
+  // Corrige lo escrito en el buscador; conserva el largo (y así el cursor).
+  function correctShorthand(text) {
+    return String(text == null ? '' : text).replace(SHORTHAND_RE, function (m, note, symbol) {
+      return note + (symbol === '0' ? 'ø' : '°');
+    });
+  }
+
   // Normaliza un string de acorde/query a una forma comparable.
   //   ♭ → b, ♯ → #, △/Δ → maj, ø → m7b5, °/º/˚ → dim, minúsculas, sin espacios.
   // △ = U+25B3 (triángulo), Δ = U+0394 (delta griega): ambos significan maj7.
@@ -84,7 +96,7 @@
       .replace(/♭/g, 'b')
       .replace(/♯/g, '#')
       .replace(/[△Δ]/g, 'maj')
-      .replace(/ø/g, 'm7b5')
+      .replace(/ø7?/g, 'm7b5')
       .replace(/[°º˚]/g, 'dim')
       .toLowerCase()
       // Tildes del solfejo portugués (Dó, Ré, Fá, Lá) y del español: se buscan sin ellas.
@@ -138,7 +150,7 @@
   // ES_NOTE_PREFIX_WITH_D). No afecta cómo se normalizan los nombres/alias de
   // la base, que siempre están en americano.
   function matchChords(query, chords, notation) {
-    const q = normalize(query, notation);
+    const q = normalize(correctShorthand(query), notation);
     if (q === '') return [];
     const qSplit = isQualityWordPrefix(q) ? { root: '', rest: q } : splitRoot(q);
     const list = chords || [];
@@ -172,5 +184,5 @@
     return scored.map(function (s) { return s.chord; });
   }
 
-  return { normalize: normalize, matchChords: matchChords };
+  return { normalize: normalize, matchChords: matchChords, correctShorthand: correctShorthand };
 });
