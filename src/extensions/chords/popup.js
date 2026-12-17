@@ -153,6 +153,9 @@
     open: ['posOpen', 'Open position'],
     barre6: ['posBarre6', 'Barre on the 6th string'],
     barre5: ['posBarre5', 'Barre on the 5th string'],
+    dim4: ['posRoot4', 'Root on the 4th string'],
+    dim5: ['posRoot5', 'Root on the 5th string'],
+    dim6: ['posRoot6', 'Root on the 6th string'],
   };
 
   function chordPositions(chord) {

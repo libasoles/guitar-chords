@@ -77,6 +77,18 @@
     "message": "Cejilla en la 5ª cuerda",
     "description": "Etiqueta de la posición con cejilla apoyada en la 5ª cuerda"
   },
+  "posRoot4": {
+    "message": "Raíz en la 4ª cuerda",
+    "description": "Raíz en la 4ª cuerda"
+  },
+  "posRoot5": {
+    "message": "Raíz en la 5ª cuerda",
+    "description": "Raíz en la 5ª cuerda"
+  },
+  "posRoot6": {
+    "message": "Raíz en la 6ª cuerda",
+    "description": "Raíz en la 6ª cuerda"
+  },
   "fretSearchLabel": {
     "message": "Buscar por notas en las cuerdas",
     "description": "Magnifier button and drop-down to write frets"

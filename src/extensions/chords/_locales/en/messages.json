@@ -77,6 +77,18 @@
     "message": "Barre on the 5th string",
     "description": "Label for a chord's barre voicing rooted on the 5th string"
   },
+  "posRoot4": {
+    "message": "Root on the 4th string",
+    "description": "Root on the 4th string"
+  },
+  "posRoot5": {
+    "message": "Root on the 5th string",
+    "description": "Root on the 5th string"
+  },
+  "posRoot6": {
+    "message": "Root on the 6th string",
+    "description": "Root on the 6th string"
+  },
   "fretSearchLabel": {
     "message": "Search by notes on the strings",
     "description": "Magnifier button and drop-down to write frets"

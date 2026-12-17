@@ -348,7 +348,15 @@
     fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,5,'2'],[2,6,'4'],[1,4,'1']] },
   { name: 'B♭6', families: ['6ta'], aliases: ['A♯6'],
     notes: 'B♭ F B♭ D G', position: 1, barres: [{fromString:4,toString:1,fret:3}],
-    fingers: [[6,'x'],[5,1,'1']] },
+    fingers: [[6,'x'],[5,1,'1']],
+    // `kind` solo elige el rótulo de la posición (cuerda de la raíz).
+    alternatePositions: [{
+      fingers: [[6,6,'2'],[5,'x'],[4,5,'1'],[3,7,'4'],[2,6,'3'],[1,'x']],
+      barres: [], position: 5, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,10,'3'],[1,10,'4']],
+      barres: [{fromString:4,toString:1,fret:8}], position: 8, hasBarre: true, kind: 'dim4',
+    }] },
   { name: 'B6', families: ['6ta'], aliases: [],
     notes: 'B F♯ B D♯ G♯', position: 2, barres: [{fromString:4,toString:1,fret:4}],
     fingers: [[6,'x'],[5,2,'1']] },
