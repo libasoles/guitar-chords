@@ -597,6 +597,10 @@
     fingers: [[6,'x'],[5,7,'2'],[4,5,'1'],[3,7,'4'],[2,7,'3'],[1,'x']] },
   { name: 'Gm9', families: ['m9'], aliases: ['G-9'], position: 8,
     notes: 'G B♭ F A',
+    alternatePositions: [{
+      fingers: [[5,5,'3'],[1,5,'4']],
+      barres: [{fromString:6,toString:2,fret:3}], position: 3, hasBarre: true, kind: 'barre6',
+    }],
     fingers: [[6,'x'],[5,10,'2'],[4,8,'1'],[3,10,'4'],[2,10,'3'],[1,'x']] },
   { name: 'Am9', families: ['m9'], aliases: ['A-9'], position: 3,
     notes: 'A C G B',
