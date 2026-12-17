@@ -324,28 +324,102 @@
   // ----- SEXTAS (6) -----
   { name: 'C6', families: ['6ta'], aliases: [],
     notes: 'C E A C E',
-    fingers: [[6,'x'],[5,3,'4'],[4,2,'3'],[3,2,'2'],[2,1,'1'],[1,'o']] },
+    fingers: [[6,'x'],[5,3,'4'],[4,2,'3'],[3,2,'2'],[2,1,'1'],[1,'o']],
+    alternatePositions: [{
+      fingers: [[6,'x'],[5,3,'1']],
+      barres: [{fromString:4,toString:1,fret:5}], position: 3, hasBarre: true, kind: 'barre5',
+    }, {
+      fingers: [[6,8,'2'],[5,'x'],[4,7,'1'],[3,9,'4'],[2,8,'3'],[1,'x']],
+      barres: [], position: 7, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,12,'3'],[1,12,'4']],
+      barres: [{fromString:4,toString:1,fret:10}], position: 10, hasBarre: true, kind: 'dim4',
+    }] },
   { name: 'D6', families: ['6ta'], aliases: [],
     notes: 'D A B F♯',
-    fingers: [[6,'x'],[5,'x'],[4,'o'],[3,2,'1'],[2,'o'],[1,2,'2']] },
+    fingers: [[6,'x'],[5,'x'],[4,'o'],[3,2,'1'],[2,'o'],[1,2,'2']],
+    alternatePositions: [{
+      fingers: [[6,'x'],[5,5,'1']],
+      barres: [{fromString:4,toString:1,fret:7}], position: 5, hasBarre: true, kind: 'barre5',
+    }, {
+      fingers: [[6,10,'2'],[5,'x'],[4,9,'1'],[3,11,'4'],[2,10,'3'],[1,'x']],
+      barres: [], position: 9, hasBarre: false, kind: 'dim6',
+    }] },
   { name: 'E6', families: ['6ta'], aliases: [],
     notes: 'E B E G♯ C♯ E',
-    fingers: [[6,'o'],[5,2,'2'],[4,2,'3'],[3,1,'1'],[2,2,'4'],[1,'o']] },
+    fingers: [[6,'o'],[5,2,'2'],[4,2,'3'],[3,1,'1'],[2,2,'4'],[1,'o']],
+    alternatePositions: [{
+      fingers: [[6,'x'],[5,'x'],[3,4,'3'],[1,4,'4']],
+      barres: [{fromString:4,toString:1,fret:2}], position: 2, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,'x'],[5,7,'1']],
+      barres: [{fromString:4,toString:1,fret:9}], position: 7, hasBarre: true, kind: 'barre5',
+    }, {
+      fingers: [[6,12,'2'],[5,'x'],[4,11,'1'],[3,13,'4'],[2,12,'3'],[1,'x']],
+      barres: [], position: 11, hasBarre: false, kind: 'dim6',
+    }] },
   { name: 'G6', families: ['6ta'], aliases: [],
     notes: 'G B D G B E',
-    fingers: [[6,3,'2'],[5,2,'1'],[4,'o'],[3,'o'],[2,'o'],[1,'o']] },
+    fingers: [[6,3,'2'],[5,2,'1'],[4,'o'],[3,'o'],[2,'o'],[1,'o']],
+    alternatePositions: [{
+      fingers: [[6,3,'2'],[5,'x'],[4,2,'1'],[3,4,'4'],[2,3,'3'],[1,'x']],
+      barres: [], position: 2, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,7,'3'],[1,7,'4']],
+      barres: [{fromString:4,toString:1,fret:5}], position: 5, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,'x'],[5,10,'1']],
+      barres: [{fromString:4,toString:1,fret:12}], position: 10, hasBarre: true, kind: 'barre5',
+    }] },
   { name: 'A6', families: ['6ta'], aliases: [],
     notes: 'A E A C♯ F♯', barres: [{fromString:4,toString:1,fret:2}],
-    fingers: [[6,'x'],[5,'o']] },
+    fingers: [[6,'x'],[5,'o']],
+    alternatePositions: [{
+      fingers: [[6,5,'2'],[5,'x'],[4,4,'1'],[3,6,'4'],[2,5,'3'],[1,'x']],
+      barres: [], position: 4, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,9,'3'],[1,9,'4']],
+      barres: [{fromString:4,toString:1,fret:7}], position: 7, hasBarre: true, kind: 'dim4',
+    }] },
   { name: 'F6', families: ['6ta'], aliases: [],
     notes: 'F A D F',
-    fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,2,'2'],[2,3,'4'],[1,1,'1']] },
+    fingers: [[6,'x'],[5,'x'],[4,3,'3'],[3,2,'2'],[2,3,'4'],[1,1,'1']],
+    alternatePositions: [{
+      fingers: [[6,1,'1'],[5,'x'],[4,'o'],[3,2,'3'],[2,1,'2'],[1,'x']],
+      barres: [], position: 1, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,5,'3'],[1,5,'4']],
+      barres: [{fromString:4,toString:1,fret:3}], position: 3, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,'x'],[5,8,'1']],
+      barres: [{fromString:4,toString:1,fret:10}], position: 8, hasBarre: true, kind: 'barre5',
+    }] },
   { name: 'F♯6', families: ['6ta'], aliases: ['G♭6'],
     notes: 'F♯ A♯ D♯ F♯', position: 2,
-    fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,4,'4'],[1,2,'1']] },
+    fingers: [[6,'x'],[5,'x'],[4,4,'3'],[3,3,'2'],[2,4,'4'],[1,2,'1']],
+    alternatePositions: [{
+      fingers: [[6,2,'2'],[5,'x'],[4,1,'1'],[3,3,'4'],[2,2,'3'],[1,'x']],
+      barres: [], position: 1, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,6,'3'],[1,6,'4']],
+      barres: [{fromString:4,toString:1,fret:4}], position: 4, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,'x'],[5,9,'1']],
+      barres: [{fromString:4,toString:1,fret:11}], position: 9, hasBarre: true, kind: 'barre5',
+    }] },
   { name: 'A♭6', families: ['6ta'], aliases: ['G♯6'],
     notes: 'A♭ C F A♭', position: 4,
-    fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,5,'2'],[2,6,'4'],[1,4,'1']] },
+    fingers: [[6,'x'],[5,'x'],[4,6,'3'],[3,5,'2'],[2,6,'4'],[1,4,'1']],
+    alternatePositions: [{
+      fingers: [[6,4,'2'],[5,'x'],[4,3,'1'],[3,5,'4'],[2,4,'3'],[1,'x']],
+      barres: [], position: 3, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,8,'3'],[1,8,'4']],
+      barres: [{fromString:4,toString:1,fret:6}], position: 6, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,'x'],[5,11,'1']],
+      barres: [{fromString:4,toString:1,fret:13}], position: 11, hasBarre: true, kind: 'barre5',
+    }] },
   { name: 'B♭6', families: ['6ta'], aliases: ['A♯6'],
     notes: 'B♭ F B♭ D G', position: 1, barres: [{fromString:4,toString:1,fret:3}],
     fingers: [[6,'x'],[5,1,'1']],
@@ -359,13 +433,34 @@
     }] },
   { name: 'B6', families: ['6ta'], aliases: [],
     notes: 'B F♯ B D♯ G♯', position: 2, barres: [{fromString:4,toString:1,fret:4}],
-    fingers: [[6,'x'],[5,2,'1']] },
+    fingers: [[6,'x'],[5,2,'1']],
+    alternatePositions: [{
+      fingers: [[6,7,'2'],[5,'x'],[4,6,'1'],[3,8,'4'],[2,7,'3'],[1,'x']],
+      barres: [], position: 6, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,11,'3'],[1,11,'4']],
+      barres: [{fromString:4,toString:1,fret:9}], position: 9, hasBarre: true, kind: 'dim4',
+    }] },
   { name: 'D♭6', families: ['6ta'], aliases: ['C♯6'],
     notes: 'D♭ A♭ D♭ F B♭', position: 4, barres: [{fromString:4,toString:1,fret:6}],
-    fingers: [[6,'x'],[5,4,'1']] },
+    fingers: [[6,'x'],[5,4,'1']],
+    alternatePositions: [{
+      fingers: [[6,9,'2'],[5,'x'],[4,8,'1'],[3,10,'4'],[2,9,'3'],[1,'x']],
+      barres: [], position: 8, hasBarre: false, kind: 'dim6',
+    }, {
+      fingers: [[6,'x'],[5,'x'],[3,13,'3'],[1,13,'4']],
+      barres: [{fromString:4,toString:1,fret:11}], position: 11, hasBarre: true, kind: 'dim4',
+    }] },
   { name: 'E♭6', families: ['6ta'], aliases: ['D♯6'],
     notes: 'E♭ B♭ E♭ G C', position: 6, barres: [{fromString:4,toString:1,fret:8}],
-    fingers: [[6,'x'],[5,6,'1']] },
+    fingers: [[6,'x'],[5,6,'1']],
+    alternatePositions: [{
+      fingers: [[6,'x'],[5,'x'],[3,3,'3'],[1,3,'4']],
+      barres: [{fromString:4,toString:1,fret:1}], position: 1, hasBarre: true, kind: 'dim4',
+    }, {
+      fingers: [[6,11,'2'],[5,'x'],[4,10,'1'],[3,12,'4'],[2,11,'3'],[1,'x']],
+      barres: [], position: 10, hasBarre: false, kind: 'dim6',
+    }] },
 
   // ----- SEXTAS MENORES (m6) -----
   { name: 'Cm6', families: ['m6ta'], aliases: [],
