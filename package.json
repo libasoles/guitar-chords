@@ -37,7 +37,7 @@
     "@radix-ui/react-toast": "^1.3.1",
     "esbuild": "^0.28.2",
     "lighthouse": "^13.5.0",
-    "partitura": "github:libasoles/partitura#4cb1881b4376dddef368db7f3b93c7b57d150d10",
+    "partitura": "github:libasoles/partitura#83f5068f889b9f51fc47a3bfcd24d00d34e1aa38",
     "playwright": "^1.61.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
