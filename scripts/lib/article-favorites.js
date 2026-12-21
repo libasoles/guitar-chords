@@ -4,6 +4,8 @@
 
 const { PIECES } = require('./editor-marks');
 const { isTranslated } = require('./translations');
+const { stepLabels } = require('./score-navigation');
+const { escapeAttr } = require('./score-svg');
 
 /* Clave de editor-marks.js -> [modulo de la coleccion, clave del titulo de su articulo en strings, clave de slug de su articulo].
    En un idioma solo salen las colecciones cuyo articulo esta traducido a ese idioma. */
@@ -21,7 +23,29 @@ const COLLECTIONS = {
   'giuliani-arpegios': [require('./article-giuliani-arpegios'), 'artGiulianiArpegiosH1', 'articulo-arpegios-giuliani'],
 };
 
+/* Cada coleccion numera sus chevrons solo entre sus propias favoritas, asi que el primero y el ultimo de cada una quedan
+   desactivados. Aqui se reescriben para que avancen y retrocedan por todas las favoritas de la pagina, en su orden. */
+function linkAcrossCollections(html, locale) {
+  const modals = [...html.matchAll(/<div id="([^"]+)" class="modal modal-full" popover role="dialog" aria-label="([^"]*)">/g)];
+  const labels = stepLabels(locale);
+  let step = 0;
+  return html.replace(/<button type="button" class="modal-step"[^>]*>/g, (button) => {
+    const side = step % 2;
+    const target = modals[Math.floor(step / 2) + (side ? 1 : -1)];
+    step += 1;
+    const attrs = target
+      ? 'popovertarget="' + target[1] + '" popovertargetaction="show" aria-label="' + escapeAttr(labels[side] + ': ' + target[2].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')) + '"'
+      : 'disabled aria-label="' + labels[side] + '"';
+    return '<button type="button" class="modal-step" ' + attrs + '>';
+  });
+}
+
 function renderBody(locale, strings) {
+  const html = renderCollections(locale, strings);
+  return linkAcrossCollections(html, locale);
+}
+
+function renderCollections(locale, strings) {
   return Object.keys(COLLECTIONS)
     .filter((key) => ((PIECES[key] || {}).favorite || []).length && isTranslated(COLLECTIONS[key][2], locale))
     .map((key) => {
