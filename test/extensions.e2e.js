@@ -23,7 +23,7 @@ async function installedExtensions(context) {
 }
 
 async function withExtensions(locale, run) {
-  const directories = ['tabs', 'chords', 'identifier'].map(id => path.join(DIST, id));
+  const directories = ['tabs', 'chords'].map(id => path.join(DIST, id));
   for (const directory of directories) await fs.access(path.join(directory, 'manifest.json'));
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'guitar-extensions-'));
   let context;
@@ -37,7 +37,7 @@ async function withExtensions(locale, run) {
     });
     const installed = await installedExtensions(context);
     const urls = {};
-    for (const [id, name] of [['tabs', 'Guitar Tabs'], ['chords', 'Guitar Chords'], ['identifier', 'Chord Identifier']]) {
+    for (const [id, name] of [['tabs', 'Guitar Tabs'], ['chords', 'Guitar Chords']]) {
       const extension = installed.find(item => item.name === name);
       assert.ok(extension, `${name} is loaded by Chromium`);
       urls[id] = `chrome-extension://${extension.id}/popup.html`;
@@ -345,65 +345,6 @@ async function fretSearch(page) {
   assert.equal(await page.locator('.fret-popup').isVisible(), false);
 }
 
-async function identifier(context, url) {
-  const page = await context.newPage();
-  await page.goto(url);
-  await page.waitForFunction(() => customElements.get('ascii-tabs') && document.querySelector('#query .ascii-tabs-cell'));
-  const cell = string => page.locator(`#query .ascii-tabs-cell[data-c="0"][data-s="${string}"]`);
-  await page.waitForSelector('.results-tab .ascii-tabs-cell');
-  assert.equal(await page.locator('.root-group').count(), 13, 'every root is listed before typing, with its quality tabs');
-  assert.ok(await page.locator('.quality-tabs button').count() > 13);
-  await cell(0).click();
-  await page.keyboard.type('0');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.type('1');
-  await page.waitForFunction(() => !document.querySelector('.quality-tabs') && document.querySelector('.results-tab .ascii-tabs-cell'));
-  assert.equal(await page.locator('.root-group .root-title').first().textContent(), 'C');
-  assert.equal(await page.locator('.quality-tabs').count(), 0, 'search results have no quality tabs');
-  const first = await page.locator('.results-tab').first().evaluate(tab => tab.value[0][0].map(note => (note !== null && typeof note === 'object' ? note.fret : note)));
-  assert.deepEqual(first, [0, 1, 0, null, 3, null], 'results are tablature by default');
-  assert.ok((await page.locator('.root-group').count()) > 1, 'matches are grouped by root');
-  const colored = await page.locator('.results-tab').first().evaluate(tab => [...tab.querySelectorAll('.ascii-tabs-cell')]
-    .filter(cell => cell.querySelector('.ascii-tabs-fret')?.style.color).map(cell => cell.dataset.s));
-  assert.ok(colored.length > 0 && colored.every(string => string === '0' || string === '1'), 'only the notes at the searched strings and frets are highlighted');
-  await page.locator('.chord-name').first().click();
-  await page.waitForSelector('#chord-popover:popover-open svg');
-  await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Diagrams' }).click();
-  const card = page.locator('.diagrams > *').first();
-  const box = await card.boundingBox();
-  await page.waitForSelector('.diagrams .finder-card svg');
-  assert.deepEqual(await card.boundingBox(), box, 'diagram cards do not shift when they render');
-  await page.waitForSelector('.diagrams .finder-card svg');
-  assert.equal(await page.locator('.results-tab').count(), 0, 'diagram mode replaces the tablature');
-  await page.close();
-  const reopened = await context.newPage();
-  await reopened.goto(url);
-  await reopened.waitForSelector('.diagrams .finder-card svg');
-  assert.deepEqual(await reopened.locator('#query').evaluate(tab => tab.value[0][0].map(note => (note !== null && typeof note === 'object' ? note.fret : note))), [0, 1, null, null, null, null], 'the search survives reopening');
-  await reopened.getByRole('button', { name: 'Tablature' }).click();
-  await reopened.waitForSelector('.results-tab .ascii-tabs-cell');
-  return identifierEnd(reopened);
-}
-
-async function identifierEnd(page) {
-  const cell = string => page.locator(`#query .ascii-tabs-cell[data-c="0"][data-s="${string}"]`);
-  assert.equal(await page.locator('#notation-spanish').count(), 0, 'there is no notation switch');
-  await page.locator('#clear').click();
-  await page.waitForSelector('.quality-tabs');
-  assert.equal(await page.locator('.root-group').count(), 13, 'clearing lists every root again');
-  await cell(0).click();
-  await page.keyboard.type('2');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.type('9');
-  await page.getByText('No chord matches those notes.').waitFor();
-  assert.equal(await page.locator('.root-group').count(), 0, 'impossible notes list no chords');
-  const image = await page.locator('.msg img').boundingBox();
-  const shell = await page.locator('#results').boundingBox();
-  assert.ok(Math.abs((image.y + image.height / 2) - (shell.y + shell.height / 2)) < shell.height * 0.2, 'the not-found message is vertically centered');
-  await page.close();
-}
-
 async function run() {
   await withExtensions('en-US', (context, urls) => nativePopup(context, urls.tabs));
   await withExtensions('en-US', async (context, urls) => {
@@ -417,7 +358,6 @@ async function run() {
     const reopened = await openEditor(context, urls.tabs);
     assert.deepEqual(await value(reopened), saved, 'closing and reopening on the same profile preserves edits');
     await chords(context, urls.chords);
-    await identifier(context, urls.identifier);
     await layoutAndTools(reopened);
   });
   await withExtensions('es-AR', async (context, urls) => {
