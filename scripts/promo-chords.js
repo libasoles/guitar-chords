@@ -3,7 +3,7 @@
 /* promo-chords.js — Generates the Guitar Chords Chrome Web Store images in
    store/chords/screenshots/ from the captures capture-{1,2,3}.png (made by capture-chords.js):
    01-search, 02-pinned, 03-strings (1280×800), promo-small-440x280 and promo-marquee-1400x560.
-   The Spanish set goes to store/chords/screenshots/es/.
+   The other languages go to store/chords/screenshots/{es,pt,de}/.
    Usage: node scripts/promo-chords.js */
 
 const path = require('path');
@@ -24,12 +24,12 @@ const IMAGES = [
 
 async function run() {
   const browser = await chromium.launch({ executablePath: playwrightExecutablePath() });
-  for (const lang of ['en', 'es']) for (const { file, query, width, height } of IMAGES) {
+  for (const lang of ['en', 'es', 'pt', 'de']) for (const { file, query, width, height } of IMAGES) {
     const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
     await page.goto(`${PAGE}?${query}&lang=${lang}`);
     await page.waitForFunction(() => [...document.images].every(img => img.complete && img.naturalWidth));
-    await page.screenshot({ path: path.join(OUT, lang === 'es' ? 'es' : '', file) });
-    console.log('saved →', path.join('store/chords/screenshots', lang === 'es' ? 'es' : '', file));
+    await page.screenshot({ path: path.join(OUT, lang === 'en' ? '' : lang, file) });
+    console.log('saved →', path.join('store/chords/screenshots', lang === 'en' ? '' : lang, file));
   }
   await browser.close();
 }

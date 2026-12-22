@@ -59,28 +59,53 @@
   const q = new URLSearchParams(location.search);
   const mode = q.get('mode');
   const icon = '../src/site/guitar-player-cubist-left-head.svg';
-  const es = q.get('lang') === 'es';
-  const shots = [1, 2, 3].map(n => '../store/chords/screenshots/' + (es ? 'es/' : '') + 'capture-' + n + '.png');
-  const copy = es ? {
-    1: ['Escribí el acorde, mirá el diagrama', 'Más de mil digitaciones, con números de dedos, cuerdas al aire y cejillas.'],
-    2: ['Fijá los acordes que usás', 'Pineá acordes y seguí buscando otros sin perderlos de vista.'],
-    3: ['Buscá por cuerdas', 'Escribí los trastes que tocás y encontrá el acorde, con bajo invertido y posiciones altas del mástil.'],
-  } : {
-    1: ['Type a chord, see the diagram', 'Over a thousand fingerings, with finger numbers, open strings and barres.'],
-    2: ['Pin the chords you use', 'Pin chords and keep searching for others without losing them.'],
-    3: ['Search by strings', 'Write the frets you play and find the chord, with slash chords and upper fretboard positions.'],
+  const lang = q.get('lang') || 'en';
+  const dir = lang === 'en' ? '' : lang + '/';
+  const shots = [1, 2, 3].map(n => '../store/chords/screenshots/' + dir + 'capture-' + n + '.png');
+  const COPY = {
+    en: {
+      shots: {
+        1: ['Type a chord, see the diagram', 'Over a thousand fingerings, with finger numbers, open strings and barres.'],
+        2: ['Pin the chords you use', 'Pin chords and keep searching for others without losing them.'],
+        3: ['Search by strings', 'Write the frets you play and find the chord, with slash chords and upper fretboard positions.'],
+      },
+      tagline: 'Guitar chord diagrams, instantly.<br>Works <strong>100% offline</strong>.',
+      chips: ['By strings', 'Slash chords', 'Upper positions'],
+      tile: 'Search · Pin · By strings',
+    },
+    es: {
+      shots: {
+        1: ['Escribí el acorde, mirá el diagrama', 'Más de mil digitaciones, con números de dedos, cuerdas al aire y cejillas.'],
+        2: ['Fijá los acordes que usás', 'Pineá acordes y seguí buscando otros sin perderlos de vista.'],
+        3: ['Buscá por cuerdas', 'Escribí los trastes que tocás y encontrá el acorde, con bajo invertido y posiciones altas del mástil.'],
+      },
+      tagline: 'Diagramas de acordes de guitarra al instante.<br>Funciona <strong>100% sin conexión</strong>.',
+      chips: ['Por cuerdas', 'Bajo invertido', 'Posiciones altas'],
+      tile: 'Buscá · Pineá · Por cuerdas',
+    },
+    pt: {
+      shots: {
+        1: ['Digite o acorde, veja o diagrama', 'Mais de mil digitações, com números dos dedos, cordas soltas e pestanas.'],
+        2: ['Fixe os acordes que você usa', 'Fixe acordes e continue buscando outros sem perdê-los de vista.'],
+        3: ['Busque por cordas', 'Escreva as casas que você toca e encontre o acorde, com baixo invertido e posições mais acima no braço.'],
+      },
+      tagline: 'Diagramas de acordes de violão na hora.<br>Funciona <strong>100% offline</strong>.',
+      chips: ['Por cordas', 'Baixo invertido', 'Posições altas'],
+      tile: 'Busque · Fixe · Por cordas',
+    },
+    de: {
+      shots: {
+        1: ['Akkord tippen, Griffbild sehen', 'Über tausend Griffe, mit Fingerzahlen, leeren Saiten und Barrés.'],
+        2: ['Heft deine Akkorde an', 'Akkorde anheften und weitersuchen, ohne sie aus den Augen zu verlieren.'],
+        3: ['Suche nach Saiten', 'Gib die Bünde ein, die du greifst, und finde den Akkord – mit Slash-Akkorden und Lagen weiter oben am Hals.'],
+      },
+      tagline: 'Gitarrenakkorde als Griffbild, sofort.<br>Funktioniert <strong>100 % offline</strong>.',
+      chips: ['Nach Saiten', 'Slash-Akkorde', 'Hohe Lagen'],
+      tile: 'Suchen · Anheften · Nach Saiten',
+    },
   };
-  const text = es ? {
-    name: 'Guitar Chords',
-    tagline: 'Diagramas de acordes de guitarra al instante.<br>Funciona <strong>100% sin conexión</strong>.',
-    chips: ['Por cuerdas', 'Bajo invertido', 'Posiciones altas'],
-    tile: 'Buscá · Pineá · Por cuerdas',
-  } : {
-    name: 'Guitar Chords',
-    tagline: 'Guitar chord diagrams, instantly.<br>Works <strong>100% offline</strong>.',
-    chips: ['By strings', 'Slash chords', 'Upper positions'],
-    tile: 'Search · Pin · By strings',
-  };
+  const copy = COPY[lang].shots;
+  const text = { name: 'Guitar Chords', ...COPY[lang] };
   document.body.className = mode === 'shot' ? 'shot-page' : mode;
   if (mode === 'shot') {
     const n = +q.get('n');

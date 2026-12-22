@@ -9,12 +9,12 @@ Required size: **1280×800** or **640×400** (same ratio). PNG or JPEG.
 | `03-strings.png` | The by-strings search open, with the shape of C |
 | `promo-small-440x280.png`, `promo-marquee-1400x560.png` | Store tiles |
 
-The Spanish set lives in `es/`.
+The Spanish, Portuguese and German sets live in `es/`, `pt/` and `de/`.
 
 ## How to generate
 
 The popup is 780 px wide. `npm run build:ext:chords && node scripts/capture-chords.js` captures the
-real popup in English and Spanish (`capture-{1,2,3}.png`, `es/capture-{1,2,3}.png`, 2×);
+real popup in English, Spanish, Portuguese and German (`capture-{1,2,3}.png`, `es|pt|de/capture-{1,2,3}.png`, 2×);
 `node scripts/promo-chords.js` composes both sets of store images from them. Edit the texts in
 `scripts/promo-chords.html`.
 
