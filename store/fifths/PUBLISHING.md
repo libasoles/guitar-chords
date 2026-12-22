@@ -6,6 +6,6 @@
 4. Crear una ficha independiente llamada **Circle of Fifths** (en español, **Círculo de quintas**) en Chrome Web Store. Usar [listing.md](listing.md), categoría Education, idiomas inglés y español, distribución gratuita.
 5. Subir **`dist/extensions/fifths.zip`**. Los paquetes de Guitar Chords y Guitar Tabs y sus fichas siguen siendo independientes.
 6. Declarar un único propósito: explorar el círculo de quintas y ver la armadura y los acordes diatónicos de cada tonalidad (en inglés: «Explore the circle of fifths: see each key's signature and diatonic chords.»). Sin permisos especiales, acceso a la página activa ni recopilación de datos; no guarda nada.
-7. Usar la URL de privacidad compartida existente: `https://acordesdeguitarra.com.ar/store/privacy-policy.html`. Ejecutar y publicar el build del sitio para actualizar su contenido antes de enviar la ficha.
+7. Usar la política de privacidad propia de esta extensión (la compartida con Chords y Tabs no la menciona y Chrome Web Store la rechazó): `https://acordesdeguitarra.com.ar/store/fifths/privacy-policy.html`. Ejecutar y publicar el build del sitio para actualizar su contenido antes de enviar la ficha.
 
 La publicación y la creación de la ficha pública requieren una acción manual del propietario; el build y CI solamente generan los paquetes.

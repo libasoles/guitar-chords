@@ -36,7 +36,7 @@ Explore the circle of fifths: see each key's signature and diatonic chords.
 - I do not use or transfer user data for purposes that are unrelated to the item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** https://acordesdeguitarra.com.ar/store/privacy-policy.html
+**Privacy policy URL:** https://acordesdeguitarra.com.ar/store/fifths/privacy-policy.html
 
 ## Chrome Web Store form — Store listing tab
 

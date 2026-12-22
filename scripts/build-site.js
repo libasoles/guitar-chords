@@ -2164,6 +2164,13 @@ copyFile(
   path.join(SRC_STORE, "privacy-policy.html"),
   path.join(storeDist, "privacy-policy.html"),
 );
+// Circle of Fifths has its own privacy policy, which the Chrome Web Store requires.
+const storeFifthsDist = path.join(storeDist, "fifths");
+ensureDir(storeFifthsDist);
+copyFile(
+  path.join(ROOT, "store", "fifths", "privacy-policy.html"),
+  path.join(storeFifthsDist, "privacy-policy.html"),
+);
 
 // ---- PWA: icons ------------------------------------------------------------
 // Use the committed logo renders on every machine, including deployment
@@ -2877,6 +2884,12 @@ addSlugPages(
 sitemapEntries.push({
   loc: "/store/privacy-policy.html",
   file: "store/privacy-policy.html",
+  changefreq: "yearly",
+  priority: "0.3",
+});
+sitemapEntries.push({
+  loc: "/store/fifths/privacy-policy.html",
+  file: "store/fifths/privacy-policy.html",
   changefreq: "yearly",
   priority: "0.3",
 });
