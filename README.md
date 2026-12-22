@@ -4,7 +4,7 @@ Instant guitar chord diagrams for any chord name — Cmaj7, Am7, D/F♯ and more
 
 **Live site →** https://acordesdeguitarra.com.ar/
 
-Available in English and Spanish. Open-position diagrams for 100+ chords.
+Available in English, Spanish, Portuguese and German. Open-position diagrams for 100+ chords.
 Built with vanilla JS, no framework, no build step beyond a Node.js assembly script.
 
 ![Guitar Chords website](src/site/og-image.png)

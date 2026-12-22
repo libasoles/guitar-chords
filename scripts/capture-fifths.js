@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* capture-fifths.js — Captures the real Circle of Fifths popup (780×580 at 2×) in English and
-   Spanish into store/fifths/screenshots/capture-{1,2,3}.png and es/capture-{1,2,3}.png, the source
+   Spanish, Portuguese and German into store/fifths/screenshots/capture-{1,2,3}.png and {es,pt,de}/capture-{1,2,3}.png, the source
    of the store images made by promo-fifths.js:
      1  C major selected (the default view)
      2  E♭ major pinned, its chords lifted off the wheel
@@ -45,14 +45,24 @@ const SHOTS = {
     { n: 2, key: 'Mi♭ mayor', pin: true },
     { n: 3, key: 'La menor' },
   ],
+  pt: [
+    { n: 1, key: 'Dó maior' },
+    { n: 2, key: 'Mi♭ maior', pin: true },
+    { n: 3, key: 'Lá menor' },
+  ],
+  de: [
+    { n: 1, key: 'C-Dur' },
+    { n: 2, key: 'E♭-Dur', pin: true },
+    { n: 3, key: 'A-Moll' },
+  ],
 };
 
 async function run() {
   const server = await serve();
   const url = `http://localhost:${server.address().port}/popup.html`;
   const browser = await chromium.launch({ executablePath: playwrightExecutablePath() });
-  for (const locale of ['en', 'es']) {
-    const messages = JSON.parse(fs.readFileSync(path.join(DIST, '_locales', locale, 'messages.json'), 'utf8'));
+  for (const locale of ['en', 'es', 'pt', 'de']) {
+    const messages = JSON.parse(fs.readFileSync(path.join(DIST, '_locales', locale === 'pt' ? 'pt_BR' : locale, 'messages.json'), 'utf8'));
     const ctx = await browser.newContext({ viewport: { width: 780, height: 580 }, deviceScaleFactor: 2 });
     await ctx.addInitScript(stubChrome, { locale, messages });
     const page = await ctx.newPage();
@@ -62,8 +72,8 @@ async function run() {
       const button = page.getByRole('button', { name: key, exact: true });
       if (pin) await button.click(); else await button.hover();
       await page.waitForTimeout(900); // the lift and the sidebar crossfade settle
-      await page.screenshot({ path: path.join(OUT, locale === 'es' ? 'es' : '', `capture-${n}.png`) });
-      console.log('saved → store/fifths/screenshots/' + (locale === 'es' ? 'es/' : '') + `capture-${n}.png`);
+      await page.screenshot({ path: path.join(OUT, locale === 'en' ? '' : locale, `capture-${n}.png`) });
+      console.log('saved → store/fifths/screenshots/' + (locale === 'en' ? '' : locale + '/') + `capture-${n}.png`);
     }
     await ctx.close();
   }

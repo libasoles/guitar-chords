@@ -4,6 +4,7 @@
   var lang = (document.documentElement.lang || '').slice(0, 2);
   var pt = lang === 'pt';
   var es = lang === 'es';
+  var de = lang === 'de';
   var letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
   var solfege = pt ? ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'] : ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
   var natural = [0, 2, 4, 5, 7, 9, 11];
@@ -25,7 +26,13 @@
     if (content != null) el.textContent = content;
     return el;
   }
+  // German: B natural is H and a single B flat is B; other accidentals keep their symbols.
+  function germanName(note) {
+    if (note[0] !== 'B') return note;
+    return note === 'B♭' ? 'B' : 'H' + note.slice(1);
+  }
   function name(note) {
+    if (de) return germanName(note);
     return es || pt ? solfege[letters.indexOf(note[0])] + note.slice(1) : note;
   }
   function signature(index) {
@@ -58,7 +65,7 @@
       group.appendChild(svg('text', { x: x, y: 66 + (positions[i] - top) * 1.2, 'font-size': labelSize, 'text-anchor': 'middle', class: 'fifths-accidental-names' }, name(note)));
     });
     if (!counts[index]) {
-      group.appendChild(svg('text', { x: 75, y: 78, 'font-size': labelSize, 'text-anchor': 'middle', class: 'fifths-accidental-names' }, es ? 'Sin alteraciones' : pt ? 'Sem alterações' : 'No accidentals'));
+      group.appendChild(svg('text', { x: 75, y: 78, 'font-size': labelSize, 'text-anchor': 'middle', class: 'fifths-accidental-names' }, es ? 'Sin alteraciones' : pt ? 'Sem alterações' : de ? 'Keine Vorzeichen' : 'No accidentals'));
     }
     return group;
   }
@@ -102,7 +109,7 @@
       if (event.key === 'Escape') { el.blur(); if (pinned) click(index, minor, null); }
     });
   }
-  var wheel = svg('svg', { viewBox: '0 0 860 860', class: 'fifths-svg', role: 'group', 'aria-label': es ? 'Tonalidades y armaduras' : pt ? 'Tonalidades e armaduras de clave' : 'Keys and key signatures' });
+  var wheel = svg('svg', { viewBox: '0 0 860 860', class: 'fifths-svg', role: 'group', 'aria-label': es ? 'Tonalidades y armaduras' : pt ? 'Tonalidades e armaduras de clave' : de ? 'Tonarten und Vorzeichen' : 'Keys and key signatures' });
   // The staves stay put behind the ring, which is the only part the zoom scales.
   var staves = svg('g', { class: 'fifths-staves' });
   var ring = svg('g', { class: 'fifths-ring' });
@@ -112,7 +119,7 @@
     var notes = scale(index);
     [false, true].forEach(function (minor) {
       var chord = notes[minor ? 5 : 0] + (minor ? 'm' : '');
-      var g = svg('g', { class: 'fifths-key', tabindex: 0, role: 'button', 'aria-label': name(notes[minor ? 5 : 0]) + (minor ? (es ? ' menor' : pt ? ' menor' : ' minor') : (es ? ' mayor' : pt ? ' maior' : ' major')), 'aria-pressed': 'false' });
+      var g = svg('g', { class: 'fifths-key', tabindex: 0, role: 'button', 'aria-label': name(notes[minor ? 5 : 0]) + (minor ? (es ? ' menor' : pt ? ' menor' : de ? '-Moll' : ' minor') : (es ? ' mayor' : pt ? ' maior' : de ? '-Dur' : ' major')), 'aria-pressed': 'false' });
       g.appendChild(svg('path', { d: sector(minor ? 186 : 254, minor ? 118 : 186, index * 30) }));
       var pos = polar(minor ? 152 : 220, index * 30);
       var label = svg('text', { x: pos[0], y: pos[1], class: 'fifths-chord-name', 'text-anchor': 'middle', 'dominant-baseline': 'central' }, name(notes[minor ? 5 : 0]) + (minor ? 'm' : ''));
@@ -140,7 +147,7 @@
   // Zoom controls: the ring grows in steps so the degree names can be read.
   var zoomLevels = [1, 1.15, 1.3, 1.45];
   var zoomIndex = 0;
-  var zoomLabels = es ? ['Acercar la rueda', 'Alejar la rueda'] : pt ? ['Aproximar a roda', 'Afastar a roda'] : ['Zoom in', 'Zoom out'];
+  var zoomLabels = es ? ['Acercar la rueda', 'Alejar la rueda'] : pt ? ['Aproximar a roda', 'Afastar a roda'] : de ? ['Rad vergrößern', 'Rad verkleinern'] : ['Zoom in', 'Zoom out'];
   var zoomIcons = ['<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
     '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/>'];
   var zoomBar = document.createElement('div');
@@ -260,7 +267,7 @@
     lift.classList.toggle('is-pinned', pinned);
     lift.classList.toggle('is-major-key', !minor);
     wheel.classList.toggle('is-pinned', pinned);
-    var title = name(chords[0].note) + (minor ? (es ? ' menor' : pt ? ' menor' : ' minor') : (es ? ' mayor' : pt ? ' maior' : ' major'));
+    var title = name(chords[0].note) + (minor ? (es ? ' menor' : pt ? ' menor' : de ? '-Moll' : ' minor') : (es ? ' mayor' : pt ? ' maior' : de ? '-Dur' : ' major'));
     // The accidental sits close to its note: the glyph's own advance leaves a visible gap.
     var root = name(chords[0].note);
     var accidental = /[♭♯]$/.test(root) ? root.slice(-1) : '';
@@ -283,7 +290,7 @@
         staffEl.querySelectorAll('.fifths-accidentals:not(.is-leaving)').forEach(retire);
         staffEl.appendChild(fresh);
       }
-      text.textContent = (signature(index).map(name).join(' · ') || (es ? 'Sin alteraciones' : pt ? 'Sem alterações' : 'No accidentals'));
+      text.textContent = (signature(index).map(name).join(' · ') || (es ? 'Sin alteraciones' : pt ? 'Sem alterações' : de ? 'Keine Vorzeichen' : 'No accidentals'));
       var chordList = document.getElementById('fifths-chords');
       chords.forEach(function (chord, i) {
         var item = chordList.children[i];
