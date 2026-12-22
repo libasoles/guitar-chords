@@ -55,3 +55,55 @@ Mirás el mástil de frente. La cuerda más fina (mi agudo, 1ª) está a la dere
 
 **También disponible como app web**
 https://acordesdeguitarra.com.ar/
+
+---
+
+## Português
+
+### Nome
+Guitar Chords
+
+### Resumo (≤ 132 caracteres)
+Veja o diagrama de um acorde de violão na hora — Cmaj7, Am7, D/F♯ e mais. Busca por nome ou pelas notas nas cordas.
+
+### Descrição
+
+**Guitar Chords** é uma ferramenta rápida para consultar acordes de violão. Clique no ícone da barra, digite o nome do acorde e veja o diagrama na hora, sem trocar de aba.
+
+**Recursos**
+- Busque acordes por nome (C, Am, G7, Cmaj7, Bm7b5, D/F♯…), com baixo invertido e posições mais acima no braço
+- Busca por cordas: escreva as casas que você toca e encontre o acorde
+- Diagramas claros com números dos dedos, cordas soltas, cordas abafadas e pestanas
+- Fixe os acordes que você usa para mantê-los à vista enquanto busca outros
+- Cifra americana (C D E) ou solfejo (Dó Ré Mi)
+- Funciona totalmente offline — nada é enviado pela rede
+- Disponível em inglês, espanhol, português e alemão
+
+**Também disponível como app web**
+https://acordesdeguitarra.com.ar/pt/
+
+---
+
+## Deutsch
+
+### Name
+Guitar Chords
+
+### Kurzbeschreibung (≤ 132 Zeichen)
+Schlage Gitarrenakkorde sofort nach — Cmaj7, Am7, D/F♯ und mehr. Suche nach Name oder nach den Noten auf den Saiten.
+
+### Beschreibung
+
+**Guitar Chords** ist ein schnelles Werkzeug zum Nachschlagen von Gitarrenakkorden. Klicke auf das Symbol in der Symbolleiste, tippe den Akkordnamen und sieh sofort das Griffbild — ohne den Tab zu wechseln.
+
+**Funktionen**
+- Akkorde nach Namen suchen (C, Am, G7, Cmaj7, Bm7b5, D/F♯…), mit Slash-Akkorden und Lagen weiter oben am Hals
+- Suche nach Saiten: Gib die Bünde ein, die du greifst, und finde den Akkord
+- Klare Griffbilder mit Fingerzahlen, leeren Saiten, gedämpften Saiten und Barrés
+- Häufig genutzte Akkorde anheften, damit sie sichtbar bleiben, während du weitere suchst
+- Amerikanische Notation (C D E) oder Solmisation (Do Re Mi)
+- Funktioniert komplett offline — es wird nichts über das Netzwerk gesendet
+- Verfügbar auf Englisch, Spanisch, Portugiesisch und Deutsch
+
+**Auch als Web-App verfügbar**
+https://acordesdeguitarra.com.ar/en/

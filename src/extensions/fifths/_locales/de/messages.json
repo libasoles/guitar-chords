@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Quintenzirkel",
+    "description": "Extension name shown in the Chrome toolbar and Web Store"
+  },
+  "appDescription": {
+    "message": "Interaktiver Quintenzirkel: Dur- und Molltonarten, Vorzeichen und leitereigene Akkorde mit einem Klick.",
+    "description": "Extension description in the Web Store"
+  },
+  "siteLabel": {
+    "message": "Auf der Website öffnen",
+    "description": "Footer link to the full page on the website"
+  },
+  "siteUrl": {
+    "message": "https://acordesdeguitarra.com.ar/en/resources/circle-of-fifths",
+    "description": "URL of the circle of fifths page in English"
+  }
+}

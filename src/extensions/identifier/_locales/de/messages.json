@@ -1,0 +1,58 @@
+{
+  "appName": {
+    "message": "Akkord-Finder",
+    "description": "Extension name shown in the Chrome toolbar and Web Store"
+  },
+  "appDescription": {
+    "message": "Schreibe ein paar Noten in eine Tabulatur und finde die Arpeggio-Griffe, die sie enthalten – als Tabulatur oder als Akkorddiagramme.",
+    "description": "Extension description in the Web Store"
+  },
+  "inputLabel": {
+    "message": "Gesuchte Noten",
+    "description": "Accessible label of the one-column tab where the user writes frets"
+  },
+  "hint": {
+    "message": "Gib die Bünde der Noten ein, die du kennst, eine pro Saite.",
+    "description": "Hint beside the empty search tab"
+  },
+  "clearLabel": {
+    "message": "Leeren",
+    "description": "Button that empties the search tab"
+  },
+  "showTabs": {
+    "message": "Tabulatur",
+    "description": "Label of the view button that shows results as tablature"
+  },
+  "showDiagrams": {
+    "message": "Diagramme",
+    "description": "Label of the view button that shows results as chord diagrams"
+  },
+  "resultsLabel": {
+    "message": "Suchergebnisse",
+    "description": "Accessible label of the results region"
+  },
+  "noResults": {
+    "message": "Kein Akkord passt zu diesen Noten.",
+    "description": "Message when no chord has all the typed frets"
+  },
+  "optionsLabel": {
+    "message": "Optionen",
+    "description": "Accessible name of the cog button that opens the options"
+  },
+  "highlightNotes": {
+    "message": "Noten hervorheben",
+    "description": "Option that colors the notes matching the search, in tablature and diagrams"
+  },
+  "closeLabel": {
+    "message": "Schließen",
+    "description": "Close button of the chord diagram popup"
+  },
+  "siteLabel": {
+    "message": "Alle Arpeggio-Tabulaturen",
+    "description": "Footer link to the arpeggio tabs page on the website"
+  },
+  "siteUrl": {
+    "message": "https://acordesdeguitarra.com.ar/en/resources/tabs-for-arpeggios",
+    "description": "URL of the arpeggio tabs page in English"
+  }
+}

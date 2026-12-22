@@ -13,6 +13,10 @@
     return fallback;
   }
 
+  // Solfège notes follow the browser language: accents in Portuguese (Dó Ré), plain otherwise.
+  const uiLanguage = typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage
+    ? chrome.i18n.getUILanguage() : 'en';
+
   // Apply i18n strings to static DOM elements.
   document.getElementById('pinned-header-label').textContent = i18n('pinnedHeader', 'Pinned chords');
   document.getElementById('pinned-clear').textContent = i18n('clearPinned', 'Clear');
@@ -108,24 +112,25 @@
 
   function searchPlaceholder() {
     const examples = SEARCH_EXAMPLE_CHORDS.map((chord) =>
-      notation === 'es' && window.NoteNames ? window.NoteNames.toSpanishName(chord) : chord
+      notation === 'es' && window.NoteNames ? window.NoteNames.toSolfegeName(chord, uiLanguage) : chord
     );
     return i18n('searchPlaceholderPrefix', 'Type') + ' ' + examples.join(', ') + '…';
   }
   input.placeholder = searchPlaceholder();
 
   function displayName(chord) {
-    if (notation === 'es' && window.NoteNames) return window.NoteNames.toSpanishName(chord.name);
+    if (notation === 'es' && window.NoteNames) return window.NoteNames.toSolfegeName(chord.name, uiLanguage);
     return chord.name;
   }
 
   function displayNotes(chord) {
-    if (notation === 'es' && window.NoteNames) return window.NoteNames.toSpanishNotes(chord.notes || '');
+    if (notation === 'es' && window.NoteNames) return window.NoteNames.toSolfegeNotes(chord.notes || '', uiLanguage);
     return chord.notes || '';
   }
 
   notationAmerican.title = i18n('notationAmerican', 'American notation (C D E)');
   notationAmerican.setAttribute('aria-label', notationAmerican.title);
+  notationSpanish.textContent = window.NoteNames ? window.NoteNames.toSolfegeName('C', uiLanguage) : 'Do';
   notationSpanish.title = i18n('notationSpanish', 'Spanish notation (Do Re Mi)');
   notationSpanish.setAttribute('aria-label', notationSpanish.title);
 
@@ -490,7 +495,7 @@
     const diagram = document.createElement('div');
     diagram.className = 'diagram';
     const stringNotes = notation === 'es' && window.NoteNames
-      ? chord.card.stringNotes.map((note) => window.NoteNames.toSpanishName(note))
+      ? chord.card.stringNotes.map((note) => window.NoteNames.toSolfegeName(note, uiLanguage))
       : chord.card.stringNotes;
     diagram.chord = { ...chord.card, stringNotes };
     card.appendChild(diagram);

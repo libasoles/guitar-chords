@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
-/* capture-chords.js — Captures the real Guitar Chords popup (780 px wide at 2×) in English and
-   Spanish into store/chords/screenshots/capture-{1,2,3}.png and es/capture-{1,2,3}.png, the
+/* capture-chords.js — Captures the real Guitar Chords popup (780 px wide at 2×) in English,
+   Spanish, Portuguese and German into store/chords/screenshots/capture-{1,2,3}.png and es/capture-{1,2,3}.png, the
    source of the store images made by promo-chords.js:
      1  searching "C"
      2  G, D7 and Am pinned while searching Cmaj7
@@ -48,8 +48,8 @@ async function run() {
   const server = await serve();
   const url = `http://localhost:${server.address().port}/popup.html`;
   const browser = await chromium.launch({ executablePath: playwrightExecutablePath() });
-  for (const locale of ['en', 'es']) {
-    const dir = path.join(OUT, locale === 'es' ? 'es' : '');
+  for (const locale of ['en', 'es', 'pt', 'de']) {
+    const dir = path.join(OUT, locale === 'en' ? '' : locale);
     fs.mkdirSync(dir, { recursive: true });
     const messages = JSON.parse(fs.readFileSync(path.join(DIST, '_locales', locale, 'messages.json'), 'utf8'));
     const ctx = await browser.newContext({ viewport: { width: 780, height: 600 }, deviceScaleFactor: 2 });

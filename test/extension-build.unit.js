@@ -17,7 +17,7 @@ test('building Chords preserves sibling outputs and packages its complete runtim
   assert.equal(fs.readFileSync(path.join(output, 'other.zip'), 'utf8'), 'other archive');
   const extension = path.join(output, 'chords');
   const manifest = JSON.parse(fs.readFileSync(path.join(extension, 'manifest.json')));
-  assert.equal(manifest.version, '0.16.3');
+  assert.equal(manifest.version, '0.17.0');
   assert.equal(manifest.default_locale, 'en');
   assert.deepEqual(manifest.permissions, []);
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/en/messages.json'))).appName.message, 'Guitar Chords');
@@ -61,10 +61,10 @@ test('both products build independently and Tabs packages its local editor resou
   const extension = path.join(output, 'tabs');
   const manifest = JSON.parse(fs.readFileSync(path.join(extension, 'manifest.json')));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '0.1.1');
+  assert.equal(manifest.version, '0.2.0');
   assert.deepEqual(manifest.permissions || [], []);
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/en/messages.json'))).appName.message, 'Guitar Tabs');
-  for (const file of ['popup.html', 'popup.es.html', 'popup.en.html', 'popup.js', 'popup.css', 'tab-editor.js', 'tab-editor.css', 'vendor/ascii-tabs.js', ...Object.values(manifest.icons)]) {
+  for (const file of ['popup.html', 'popup.es.html', 'popup.en.html', 'popup.pt.html', 'popup.js', 'popup.css', 'tab-editor.js', 'tab-editor.css', 'vendor/ascii-tabs.js', ...Object.values(manifest.icons)]) {
     assert.ok(fs.statSync(path.join(extension, file)).size > 0, file);
   }
   const files = fs.readdirSync(extension, { recursive: true }).filter(file => fs.statSync(path.join(extension, file)).isFile()).sort();
@@ -85,7 +85,7 @@ test('Circle of Fifths builds independently and packages the shared wheel locall
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/es/messages.json'))).appName.message, 'Círculo de quintas');
   // The site links must match the real page paths, English ones carrying the /en prefix.
   const { pagePath } = require('../scripts/lib/slugs');
-  for (const locale of ['en', 'es']) {
+  for (const locale of ['en', 'es', 'pt']) {
     const messages = JSON.parse(fs.readFileSync(path.join(extension, '_locales', locale, 'messages.json')));
     assert.equal(messages.siteUrl.message, 'https://acordesdeguitarra.com.ar' + pagePath('circulo-de-quintas', locale));
   }
@@ -120,4 +120,17 @@ test('Chord Identifier builds independently with the arpeggio positions and its 
   const packaged = execFileSync('unzip', ['-Z1', path.join(output, 'identifier.zip')], { encoding: 'utf8' }).trim().split('\n').filter(name => !name.endsWith('/')).sort();
   const files = fs.readdirSync(extension, { recursive: true }).filter(file => fs.statSync(path.join(extension, file)).isFile()).sort();
   assert.deepEqual(packaged, files);
+});
+
+test('every extension translates the same messages in English, Spanish, Portuguese and German', () => {
+  const root = path.join(__dirname, '..', 'src', 'extensions');
+  for (const product of ['chords', 'tabs', 'fifths', 'identifier']) {
+    const read = locale => JSON.parse(fs.readFileSync(path.join(root, product, '_locales', locale, 'messages.json'), 'utf8'));
+    const keys = Object.keys(read('en')).sort();
+    for (const locale of ['es', 'pt', 'de']) {
+      const messages = read(locale);
+      assert.deepEqual(Object.keys(messages).sort(), keys, product + '/' + locale);
+      for (const key of keys) assert.ok(messages[key].message.trim(), product + '/' + locale + '/' + key);
+    }
+  }
 });

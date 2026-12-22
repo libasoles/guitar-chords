@@ -30,7 +30,7 @@
   const optionsPanel = document.getElementById('options-panel');
   const highlightOption = document.getElementById('opt-highlight');
   const roots = window.ARPEGGIO_ROOTS.map((root) => ({ ...root, chords: root.variants.flatMap((variant) => variant.chords) }));
-  const lang = /^es/i.test(typeof chrome !== 'undefined' && chrome.i18n ? chrome.i18n.getUILanguage() : '') ? 'es' : 'en';
+  const lang = (/^(es|pt)/i.exec(typeof chrome !== 'undefined' && chrome.i18n ? chrome.i18n.getUILanguage() : '') || ['en'])[0].toLowerCase();
   const variantIndex = new Map();
 
   document.title = i18n('appName', 'Chord Identifier');
@@ -48,7 +48,8 @@
   document.getElementById('site-link').href = i18n('siteUrl', 'https://acordesdeguitarra.com.ar/en/resources/tabs-for-arpeggios');
 
   // Note names follow the browser language: no switch.
-  const notation = /^es/i.test(typeof chrome !== 'undefined' && chrome.i18n ? chrome.i18n.getUILanguage() : '') ? 'es' : 'en';
+  const uiLanguage = typeof chrome !== 'undefined' && chrome.i18n ? chrome.i18n.getUILanguage() : '';
+  const notation = /^(es|pt)/i.test(uiLanguage) ? 'es' : 'en';
   // The search and the view survive closing the popup.
   const STATE_KEY = 'identifierSearch';
   function loadState() {
@@ -77,7 +78,7 @@
   let version = 0;
 
   const spanish = () => notation === 'es';
-  const display = (name) => (spanish() ? window.NoteNames.toSpanishName(name) : name);
+  const display = (name) => (spanish() ? window.NoteNames.toSolfegeName(name, uiLanguage) : name);
 
   function fretOf(note) { return note !== null && typeof note === 'object' ? note.fret : note; }
   function active() { return frets.some((fret) => fret !== null); }
@@ -143,7 +144,7 @@
         return [string, fret, fret === 'o' ? marker : { ...marker, text: finger ? String(finger) : '' }];
       });
     }
-    if (spanish()) card.stringNotes = card.stringNotes.map((note) => window.NoteNames.toSpanishName(note));
+    if (spanish()) card.stringNotes = card.stringNotes.map((note) => window.NoteNames.toSolfegeName(note, uiLanguage));
     return card;
   }
 

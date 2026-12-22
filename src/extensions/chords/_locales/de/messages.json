@@ -1,0 +1,134 @@
+{
+  "appName": {
+    "message": "Gitarrenakkorde",
+    "description": "Extension name shown in the Chrome toolbar and Web Store"
+  },
+  "appDescription": {
+    "message": "Schlage ein Akkorddiagramm sofort nach, ohne das Spielen zu unterbrechen.",
+    "description": "Extension description in the Web Store"
+  },
+  "searchPlaceholderPrefix": {
+    "message": "Tippe",
+    "description": "Prefix word in the search input placeholder, followed by example chord names"
+  },
+  "pinnedHeader": {
+    "message": "Angeheftete Akkorde",
+    "description": "Label above the pinned chords section"
+  },
+  "clearPinned": {
+    "message": "Leeren",
+    "description": "Button to remove all pinned chords"
+  },
+  "noteFinderLabel": {
+    "message": "Akkorde anhand der Noten finden",
+    "description": "Link to the chord identifier in the footer"
+  },
+  "noteFinderUrl": {
+    "message": "https://acordesdeguitarra.com.ar/en/resources/identify-chords-by-notes",
+    "description": "URL of the chord identifier in English"
+  },
+  "tabFinderLabel": {
+    "message": "Akkorde anhand der Tabulatur finden",
+    "description": "Link to the tab chord identifier in the footer"
+  },
+  "noResults": {
+    "message": "Keine passenden Akkorde.",
+    "description": "Message shown when search returns no results"
+  },
+  "pinAriaLabel": {
+    "message": "$CHORD$ anheften",
+    "description": "Aria label for the pin button",
+    "placeholders": {
+      "chord": {
+        "content": "$1",
+        "example": "Am7"
+      }
+    }
+  },
+  "unpinAriaLabel": {
+    "message": "$CHORD$ lösen",
+    "description": "Aria label for the unpin button",
+    "placeholders": {
+      "chord": {
+        "content": "$1",
+        "example": "Am7"
+      }
+    }
+  },
+  "notationAmerican": {
+    "message": "Amerikanische Notation (C D E)",
+    "description": "Aria label/title for the American notation option button"
+  },
+  "notationSpanish": {
+    "message": "Solmisation (Do Re Mi)",
+    "description": "Aria label/title for the Spanish notation option button"
+  },
+  "posPrevAriaLabel": {
+    "message": "Vorherige Lage",
+    "description": "Aria label for the button that shows the previous chord position"
+  },
+  "posNextAriaLabel": {
+    "message": "Nächste Lage",
+    "description": "Aria label for the button that shows the next chord position"
+  },
+  "posOpen": {
+    "message": "Offene Lage",
+    "description": "Label for a chord's open-position voicing"
+  },
+  "posBarre6": {
+    "message": "Barré auf der 6. Saite",
+    "description": "Label for a chord's barre voicing rooted on the 6th string"
+  },
+  "posBarre5": {
+    "message": "Barré auf der 5. Saite",
+    "description": "Label for a chord's barre voicing rooted on the 5th string"
+  },
+  "posUpper": {
+    "message": "Weiter oben am Hals",
+    "description": "Label for a chord voicing played higher up the neck"
+  },
+  "posRoot4": {
+    "message": "Grundton auf der 4. Saite",
+    "description": "Root on the 4th string"
+  },
+  "posRoot5": {
+    "message": "Grundton auf der 5. Saite",
+    "description": "Root on the 5th string"
+  },
+  "posRoot6": {
+    "message": "Grundton auf der 6. Saite",
+    "description": "Root on the 6th string"
+  },
+  "fretSearchLabel": {
+    "message": "Nach Noten auf den Saiten suchen",
+    "description": "Magnifier button and drop-down to write frets"
+  },
+  "fretClearSearch": {
+    "message": "Suche löschen",
+    "description": "Magnifier button while it clears the fret search"
+  },
+  "fretClearNotes": {
+    "message": "Noten löschen",
+    "description": "Button that empties the fret tab"
+  },
+  "noFretResults": {
+    "message": "Kein Akkord passt zu diesen Noten.",
+    "description": "No position has all the written frets"
+  },
+  "fretToggleText": {
+    "message": "Nach Saiten",
+    "description": "Text beside the magnifier"
+  },
+  "contactLabel": {
+    "message": "Schreib uns",
+    "description": "Footer link to the issue tracker"
+  },
+  "referenceLabel": {
+    "message": "Hilfe",
+    "description": "Link beside the search input"
+  },
+  "referenceUrl": {
+    "message": "https://acordesdeguitarra.com.ar/en/#decoder",
+    "description": "Home page section on how to read a chord name"
+  }
+}

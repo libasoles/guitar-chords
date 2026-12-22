@@ -7,7 +7,7 @@ function writeArpeggioData({ root, output }) {
   const fs = require('fs');
   const path = require('path');
   const { extensionChords } = require('./article-arpeggios');
-  const strings = Object.fromEntries(['en', 'es'].map(locale =>
+  const strings = Object.fromEntries(['en', 'es', 'pt'].map(locale =>
     [locale, JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/strings.' + locale + '.json'), 'utf8'))]));
   fs.writeFileSync(path.join(output, 'arpeggio-data.js'), 'window.ARPEGGIO_ROOTS = ' + JSON.stringify(extensionChords(strings)) + ';\n');
 }
@@ -45,7 +45,7 @@ module.exports = {
       const { renderSharedTabEditor } = require('./tab-editor');
       const { pagePath } = require('./slugs');
       const template = fs.readFileSync(path.join(root, 'src/extensions/tabs/editor.html'), 'utf8');
-      for (const locale of ['es', 'en']) {
+      for (const locale of ['es', 'en', 'pt']) {
         const strings = JSON.parse(fs.readFileSync(path.join(root, 'src/i18n/strings.' + locale + '.json'), 'utf8'));
         const editor = renderSharedTabEditor(strings, locale, { heading: 'Guitar Tabs' });
         const html = template.replace('%%LOCALE%%', locale).replace('%%TAB_EDITOR%%', editor)

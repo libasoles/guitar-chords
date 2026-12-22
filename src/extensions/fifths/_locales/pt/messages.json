@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Círculo das quintas",
+    "description": "Extension name shown in the Chrome toolbar and Web Store"
+  },
+  "appDescription": {
+    "message": "Círculo das quintas interativo: tonalidades maiores e menores, armaduras de clave e acordes diatônicos a um clique.",
+    "description": "Extension description in the Web Store"
+  },
+  "siteLabel": {
+    "message": "Abrir no site",
+    "description": "Footer link to the full page on the website"
+  },
+  "siteUrl": {
+    "message": "https://acordesdeguitarra.com.ar/pt/recursos/circulo-das-quintas",
+    "description": "URL of the circle of fifths page in English"
+  }
+}
