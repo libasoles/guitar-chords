@@ -2,21 +2,21 @@
 
 Required size: **1280×800** or **640×400** (same ratio). PNG or JPEG.
 
-Recommended shots (5 max in the store):
-
-| File | What to capture |
+| File | What it shows |
 |---|---|
-| `01-search.png` | Typing "C" — chord diagram visible |
-| `02-pinned.png` | Two chords pinned (G + D7 for example) while searching |
-| `03-filters.png` | Filter pills — e.g. "Minor 7th" selected, results filtered |
+| `01-search.png` | Searching "C" — chord diagram visible |
+| `02-pinned.png` | G, D7 and Am pinned while searching Cmaj7 |
+| `03-strings.png` | The by-strings search open, with the shape of C |
+| `promo-small-440x280.png`, `promo-marquee-1400x560.png` | Store tiles |
 
-## How to capture
+The Spanish set lives in `es/`.
 
-1. `npm run build:ext`
-2. Load unpacked from `dist/extensions/chords/` in Chrome
-3. Open the extension popup, resize to ~380×600 px
-4. Take a screenshot with the OS screenshot tool or Chrome DevTools device emulator
-5. Save here as `01-search.png`, etc.
+## How to generate
+
+The popup is 780 px wide. `npm run build:ext:chords && node scripts/capture-chords.js` captures the
+real popup in English and Spanish (`capture-{1,2,3}.png`, `es/capture-{1,2,3}.png`, 2×);
+`node scripts/promo-chords.js` composes both sets of store images from them. Edit the texts in
+`scripts/promo-chords.html`.
 
 ## OG image for the site
 

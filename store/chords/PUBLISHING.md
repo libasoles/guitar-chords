@@ -36,7 +36,7 @@ Use the copy in [`listing.md`](listing.md).
 Place screenshot PNGs in `store/chords/screenshots/`:
 - `01-search.png` — typing a chord name, diagram shown
 - `02-pinned.png` — pinned chords panel
-- `03-filters.png` — filter pills active
+- `03-strings.png` — by-strings search open (Spanish set in `es/`; see `screenshots/README.md`)
 
 ### 4. Privacy
 
