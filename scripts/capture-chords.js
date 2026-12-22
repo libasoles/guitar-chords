@@ -51,7 +51,7 @@ async function run() {
   for (const locale of ['en', 'es', 'pt', 'de']) {
     const dir = path.join(OUT, locale === 'en' ? '' : locale);
     fs.mkdirSync(dir, { recursive: true });
-    const messages = JSON.parse(fs.readFileSync(path.join(DIST, '_locales', locale, 'messages.json'), 'utf8'));
+    const messages = JSON.parse(fs.readFileSync(path.join(DIST, '_locales', locale === 'pt' ? 'pt_BR' : locale, 'messages.json'), 'utf8'));
     const ctx = await browser.newContext({ viewport: { width: 780, height: 600 }, deviceScaleFactor: 2 });
     await ctx.addInitScript(stubChrome, { locale, messages });
     const page = await ctx.newPage();

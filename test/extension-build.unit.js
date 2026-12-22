@@ -17,7 +17,7 @@ test('building Chords preserves sibling outputs and packages its complete runtim
   assert.equal(fs.readFileSync(path.join(output, 'other.zip'), 'utf8'), 'other archive');
   const extension = path.join(output, 'chords');
   const manifest = JSON.parse(fs.readFileSync(path.join(extension, 'manifest.json')));
-  assert.equal(manifest.version, '0.17.2');
+  assert.equal(manifest.version, '0.17.3');
   assert.equal(manifest.default_locale, 'en');
   assert.deepEqual(manifest.permissions, []);
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/en/messages.json'))).appName.message, 'Guitar Chords');
@@ -85,8 +85,8 @@ test('Circle of Fifths builds independently and packages the shared wheel locall
   assert.equal(JSON.parse(fs.readFileSync(path.join(extension, '_locales/es/messages.json'))).appName.message, 'Círculo de quintas');
   // The site links must match the real page paths, English ones carrying the /en prefix.
   const { pagePath } = require('../scripts/lib/slugs');
-  for (const locale of ['en', 'es', 'pt']) {
-    const messages = JSON.parse(fs.readFileSync(path.join(extension, '_locales', locale, 'messages.json')));
+  for (const [locale, folder] of [['en', 'en'], ['es', 'es'], ['pt', 'pt_BR'], ['pt', 'pt_PT']]) {
+    const messages = JSON.parse(fs.readFileSync(path.join(extension, '_locales', folder, 'messages.json')));
     assert.equal(messages.siteUrl.message, 'https://acordesdeguitarra.com.ar' + pagePath('circulo-de-quintas', locale));
   }
   for (const file of ['popup.html', 'popup.js', 'popup.css', 'fifths-wheel.js', 'fifths-wheel.css', 'base.css', 'icon.svg', ...Object.values(manifest.icons)]) {
@@ -101,7 +101,8 @@ test('every extension translates the same messages in English, Spanish, Portugue
   for (const product of ['chords', 'tabs', 'fifths']) {
     const read = locale => JSON.parse(fs.readFileSync(path.join(root, product, '_locales', locale, 'messages.json'), 'utf8'));
     const keys = Object.keys(read('en')).sort();
-    for (const locale of ['es', 'pt', 'de']) {
+    // The Chrome Web Store only knows pt_BR and pt_PT, not a bare pt folder.
+    for (const locale of ['es', 'pt_BR', 'pt_PT', 'de']) {
       const messages = read(locale);
       assert.deepEqual(Object.keys(messages).sort(), keys, product + '/' + locale);
       for (const key of keys) assert.ok(messages[key].message.trim(), product + '/' + locale + '/' + key);

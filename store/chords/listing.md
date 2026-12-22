@@ -64,7 +64,7 @@ https://acordesdeguitarra.com.ar/
 Guitar Chords
 
 ### Resumo (≤ 132 caracteres)
-Veja o diagrama de um acorde de violão na hora — Cmaj7, Am7, D/F♯ e mais. Busca por nome ou pelas notas nas cordas.
+Busque diagramas de acordes de violão na hora — Cmaj7, Am7, D/F♯ e mais. Mais de 100 acordes em posição aberta.
 
 ### Descrição
 
@@ -90,7 +90,7 @@ https://acordesdeguitarra.com.ar/pt/
 Guitar Chords
 
 ### Kurzbeschreibung (≤ 132 Zeichen)
-Schlage Gitarrenakkorde sofort nach — Cmaj7, Am7, D/F♯ und mehr. Suche nach Name oder nach den Noten auf den Saiten.
+Schlage Gitarrenakkorde sofort nach — Cmaj7, Am7, D/F♯ und mehr. Über 100 Akkorde in offener Lage.
 
 ### Beschreibung
 
