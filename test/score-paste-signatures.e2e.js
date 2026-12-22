@@ -20,6 +20,8 @@ const M = require('../src/site/score-model');
     source.rows[0][0] = [{ d: 'q', n: 37 }];
     const fragment = M.copySelection(source, [{ mi: 0, i: 0 }]);
     const paste = async shift => {
+      // The measure may still be drawing when the page reports its first one ready.
+      await page.waitForSelector('#scoreStage:not([aria-busy]) #m2 > g.staff > path', { state: 'attached' });
       const staff = await page.locator('#m2 > g.staff > path').first().boundingBox();
       await page.mouse.click(staff.x + staff.width / 2, staff.y + 10);
       if (shift) await page.keyboard.down('Shift');
