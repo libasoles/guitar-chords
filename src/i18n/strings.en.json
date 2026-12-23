@@ -20,7 +20,6 @@
   "menuScoresSagreras": "Sagreras",
   "menuScoresOther": "Other methods",
   "menuExtensions": "Extensions",
-  "menuTabsExtensionDescription": "Create and edit guitar tabs in your browser.",
   "altLangLabel": "ES",
   "altLangHref": "/",
   "pageTitle": "Chord Finder · Guitar Chords",
@@ -113,7 +112,8 @@
     "<code>D/F#</code> = D with F♯ in bass"
   ],
   "callout": "<strong>Diagram convention:</strong> you're looking at the neck face-on. The thinnest string (high E, 1st) is on the right; the thickest (low E, 6th) is on the left. Numbers above indicate the finger (1=index, 2=middle, 3=ring, 4=pinky). <code>○</code> = open string, <code>✕</code> = muted string.",
-  "tabsExtensionHeading": "Guitar Tabs · Chrome extension",
+  "fifthsExtensionHeading": "Circle of Fifths · Chrome extension",
+  "fifthsExtensionDescription": "Explore keys, key signatures and diatonic chords in your browser.",
   "extensionHeading": "Chrome Extension",
   "extensionComingSoon": "Coming soon on Chrome Web Store",
   "extensionDescription": "Look up a chord diagram in an instant, without leaving what you're playing.",

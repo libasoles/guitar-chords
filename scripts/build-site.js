@@ -284,16 +284,16 @@ function decoderRows(strings) {
   }).join("\n    ");
 }
 
-function tabsExtensionStoreUrl() {
-  return "https://chromewebstore.google.com/detail/guitar-tabs/ikhfhclkbcienaofdjjjnaalcigehkhk?authuser=0&hl=es-419";
+function fifthsExtensionStoreUrl() {
+  return "https://chromewebstore.google.com/detail/circle-of-fifths/ndbbdebigedeafdjdoodihmaigmjfiod";
 }
 
-function tabsExtensionCta(strings) {
-  return '<div class="extension-cta extension-cta-tabs">' +
-    '<img class="ext-icon" src="/assets/guitar-tabs.svg" alt="" width="64" height="64">' +
-    '<div class="ext-body"><p class="ext-heading">' + escapeHtml(strings.tabsExtensionHeading) +
-    '</p><p class="ext-desc">' + escapeHtml(strings.menuTabsExtensionDescription) + '</p>' +
-    ctaButton(strings, tabsExtensionStoreUrl()) + '</div></div>';
+function fifthsExtensionCta(strings) {
+  return '<div class="extension-cta extension-cta-fifths">' +
+    '<img class="ext-icon" src="/assets/circle-of-fifths.svg" alt="" width="64" height="64">' +
+    '<div class="ext-body"><p class="ext-heading">' + escapeHtml(strings.fifthsExtensionHeading) +
+    '</p><p class="ext-desc">' + escapeHtml(strings.fifthsExtensionDescription) + '</p>' +
+    ctaButton(strings, fifthsExtensionStoreUrl()) + '</div></div>';
 }
 
 // Compact list of both extensions, as in the site menu.
@@ -306,13 +306,13 @@ function extensionsList(strings) {
   }
   return '<div class="footer-exts"><p class="footer-exts-heading">' +
     escapeHtml(strings.menuExtensions) + "</p>" +
-    row(tabsExtensionStoreUrl(), "Guitar Tabs", strings.menuTabsExtensionDescription, "guitar-tabs.svg") +
+    row(fifthsExtensionStoreUrl(), strings.menuFifths, strings.fifthsExtensionDescription, "circle-of-fifths.svg") +
     row(extensionStoreUrl(), strings.menuChordFinder, strings.extensionDescription, "guitar-player-cubist-left-head.svg") +
     "</div>";
 }
 
-function tabsExtensionFooter(strings) {
-  return "<footer>" + tabsExtensionCta(strings) + "</footer>";
+function fifthsExtensionFooter(strings) {
+  return "<footer>" + fifthsExtensionCta(strings) + "</footer>";
 }
 
 // Build the extension CTA button.
@@ -1043,7 +1043,7 @@ function renderTabEditorPage(template, strings, locale) {
   html = html.split("%%PAGE_H1%%").join(strings.tabH1 || "");
   html = html.split("%%PAGE_LEAD%%").join(strings.tabLead || "");
   html = html.split("%%TAB_EDITOR%%").join(renderSharedTabEditor(strings, locale));
-  html = html.split("%%EXTENSION_FOOTER%%").join(tabsExtensionFooter(strings));
+  html = html.split("%%EXTENSION_FOOTER%%").join(fifthsExtensionFooter(strings));
   html = html.split("%%ASSETS_PREFIX%%").join(resolvedAssetsPrefix);
   html = html.split("%%homeHref%%").join(homeHref(locale));
   html = html
@@ -1386,7 +1386,7 @@ function renderArticlePage(strings, locale, slug, keys, bodyHtml, backHtml, head
     .join("/assets/manifest." + locale + ".webmanifest");
   html = fillPageChrome(html, strings, locale, slug);
   html = html.split("%%EXTENSION_FOOTER%%").join(
-    slug === ARTICLE_ARPEGGIOS_SLUG ? tabsExtensionFooter(strings) : "",
+    slug === ARTICLE_ARPEGGIOS_SLUG ? fifthsExtensionFooter(strings) : "",
   );
   html = html
     .split("%%PAGE_TITLE%%")
@@ -1952,8 +1952,8 @@ const VENDOR_DIST = path.join(ASSETS_DIST, "vendor");
 ensureDir(ASSETS_DIST);
 ensureDir(VENDOR_DIST);
 copyFile(
-  path.join(ROOT, "src/extensions/tabs/icon.svg"),
-  path.join(ASSETS_DIST, "guitar-tabs.svg"),
+  path.join(ROOT, "src/extensions/fifths/icon.svg"),
+  path.join(ASSETS_DIST, "circle-of-fifths.svg"),
 );
 
 // Shared JS.
@@ -2656,10 +2656,10 @@ function siteMenu(strings, locale, file) {
     '<div class="site-menu-wide"><p class="site-menu-heading">' +
     escapeHtml(strings.menuExtensions) +
     "</p>" +
-    '<a class="site-menu-ext" href="' + escapeHtml(tabsExtensionStoreUrl()) +
-    '" target="_blank" rel="noopener"><span><strong>Guitar Tabs</strong><small>' +
-    escapeHtml(strings.menuTabsExtensionDescription) +
-    '</small></span><img src="/assets/guitar-tabs.svg" alt="" width="48" height="48"></a>' +
+    '<a class="site-menu-ext" href="' + escapeHtml(fifthsExtensionStoreUrl()) +
+    '" target="_blank" rel="noopener"><span><strong>' + escapeHtml(strings.menuFifths) + '</strong><small>' +
+    escapeHtml(strings.fifthsExtensionDescription) +
+    '</small></span><img src="/assets/circle-of-fifths.svg" alt="" width="48" height="48"></a>' +
     '<a class="site-menu-ext" href="' +
     extensionStoreUrl() +
     '" target="_blank" rel="noopener"><span><strong>' +

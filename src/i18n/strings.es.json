@@ -20,7 +20,6 @@
   "menuScoresSagreras": "Sagreras",
   "menuScoresOther": "Otros métodos",
   "menuExtensions": "Extensiones",
-  "menuTabsExtensionDescription": "Creá y editá tablaturas de guitarra desde tu navegador.",
   "altLangLabel": "EN",
   "altLangHref": "/en",
   "pageTitle": "Buscador de acordes · Acordes para la guitarra",
@@ -113,7 +112,8 @@
     "<code>D/F#</code> = D con F♯ abajo"
   ],
   "callout": "<strong>Convención de los diagramas:</strong> mirás el mástil de frente. La cuerda más fina (mi agudo, 1ª) está a la derecha; la más gruesa (mi grave, 6ª) a la izquierda. Los números arriba indican el dedo (1=índice, 2=mayor, 3=anular, 4=meñique). <code>○</code> = cuerda al aire, <code>✕</code> = cuerda que no se toca.",
-  "tabsExtensionHeading": "Guitar Tabs · Extensión para Chrome",
+  "fifthsExtensionHeading": "Círculo de quintas · Extensión para Chrome",
+  "fifthsExtensionDescription": "Explorá las tonalidades, armaduras y acordes diatónicos desde tu navegador.",
   "extensionHeading": "Extensión para Chrome",
   "extensionComingSoon": "Próximamente en Chrome Web Store",
   "extensionDescription": "Buscá el diagrama de un acorde al instante, sin salir de lo que estás tocando.",

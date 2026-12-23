@@ -20,7 +20,6 @@
   "menuScoresSagreras": "Sagreras",
   "menuScoresOther": "Outros métodos",
   "menuExtensions": "Extensões",
-  "menuTabsExtensionDescription": "Crie e edite tablaturas de violão direto no navegador.",
   "altLangLabel": "PT",
   "altLangHref": "/pt",
   "pageTitle": "Buscador de acordes · Acordes para violão",
@@ -113,7 +112,8 @@
     "<code>D/F#</code> = D com F♯ embaixo"
   ],
   "callout": "<strong>Convenção dos diagramas:</strong> você olha o braço de frente. A corda mais fina (Mi agudo, 1ª) fica à direita; a mais grossa (Mi grave, 6ª), à esquerda. Os números em cima indicam o dedo (1=indicador, 2=médio, 3=anelar, 4=mínimo). <code>○</code> = corda solta, <code>✕</code> = corda que não se toca.",
-  "tabsExtensionHeading": "Guitar Tabs · Extensão para Chrome",
+  "fifthsExtensionHeading": "Círculo das quintas · Extensão para Chrome",
+  "fifthsExtensionDescription": "Explore tonalidades, armaduras e acordes diatônicos direto no navegador.",
   "extensionHeading": "Extensão para Chrome",
   "extensionComingSoon": "Em breve na Chrome Web Store",
   "extensionDescription": "Encontre o diagrama de um acorde na hora, sem sair do que você está tocando.",
