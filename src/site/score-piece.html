@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="%%htmlLang%%">
+  <!-- score-piece.html: pagina propia de una partitura (scripts/lib/score-collection.js). Solo el visor, ya abierto. -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>%%PAGE_TITLE%%</title>
+    <meta name="description" content="%%PAGE_META_DESCRIPTION%%" />
+    <link rel="canonical" href="%%canonicalUrl%%" />
+    %%hreflangLinks%%
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="%%PAGE_TITLE%%" />
+    <meta property="og:description" content="%%PAGE_META_DESCRIPTION%%" />
+    <meta property="og:url" content="%%canonicalUrl%%" />
+    <meta property="og:image" content="%%ogImage%%" />
+    <meta property="og:site_name" content="Guitar Chords" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%%PAGE_TITLE%%" />
+    <meta name="twitter:description" content="%%PAGE_META_DESCRIPTION%%" />
+    <meta name="twitter:image" content="%%ogImage%%" />
+    <link rel="icon" type="image/svg+xml" href="%%ASSETS_PREFIX%%favicon.svg" />
+    <link rel="manifest" href="%%MANIFEST_HREF%%" />
+    <meta name="theme-color" content="#fdfaf5" />
+    <link rel="apple-touch-icon" href="%%ASSETS_PREFIX%%icons/icon-192.png" />
+    <link rel="stylesheet" href="%%ASSETS_PREFIX%%site.css" />
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-0S8GH7ZFHT"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-0S8GH7ZFHT");
+    </script>
+  </head>
+  <body class="articles-section">
+    %%SCORE%%
+  </body>
+</html>

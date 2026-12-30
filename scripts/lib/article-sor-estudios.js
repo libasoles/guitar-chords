@@ -12,4 +12,4 @@ function pieceName(piece, locale) {
   throw new Error('article-sor-estudios: idioma sin nombre de pieza: ' + locale);
 }
 
-module.exports = createSorCollection({ folder: 'sor-estudios', catalog: 'estudios.json', prefix: 'sor-est-', pieceName, opus: 35 });
+module.exports = createSorCollection({ folder: 'sor-estudios', catalog: 'estudios.json', prefix: 'sor-est-', pieceName, opus: 35, collectionKey: 'articulo-estudios-sor' });

@@ -43,6 +43,8 @@ const {
   homeJsonLd,
   guideJsonLd,
   toolJsonLd,
+  collectionJsonLd,
+  pieceJsonLd,
   injectJsonLd,
 } = require("./lib/structured-data");
 const { renderSharedTabEditor } = require("./lib/tab-editor");
@@ -62,6 +64,29 @@ const articleFavorites = require("./lib/article-favorites");
 const articleGiuliani = require("./lib/article-giuliani");
 const articleGiulianiArpegios = require("./lib/article-giuliani-arpegios");
 const { renderArticleLinks } = require("./lib/article-link");
+// Score collections (scripts/lib/score-collection.js) -> prefix of their strings (<prefix>H1, <prefix>PageTitle). Each
+// piece of each one also gets its own page under the collection's URL.
+const SCORE_COLLECTIONS = [
+  [articlePreludes, "artPreludes"],
+  [articlePreludes.santisteban, "artSantisteban"],
+  [articlePreludes.waltzes, "artWaltzes"],
+  [articleProgressive, "artProgressive"],
+  [articleAguado, "artAguado"],
+  [articleSagreras, "artSagreras"],
+  [articleSagreras.segundas, "artSagreras2"],
+  [articleSor, "artSor"],
+  [articleSorOp44, "artSorOp44"],
+  [articleSorEstudios, "artSorEstudios"],
+  [articleSorOp6, "artSorOp6"],
+  [articleBarrios, "artBarrios"],
+  [articleGiuliani, "artGiuliani"],
+  [articleGiulianiArpegios, "artGiulianiArpegios"],
+].map(function (entry) {
+  return { collection: entry[0], prefix: entry[1], key: entry[0].collectionKey };
+});
+function scoreCollectionFor(key) {
+  return SCORE_COLLECTIONS.find(function (c) { return c.key === key; });
+}
 const {
   pagePath,
   pageFile,
@@ -205,6 +230,7 @@ const scoreEditorTemplate = fs.readFileSync(
   path.join(SRC_SITE, "score-editor.html"),
   "utf8",
 );
+const scorePieceTemplate = fs.readFileSync(path.join(SRC_SITE, "score-piece.html"), "utf8");
 const articleTemplate = fs.readFileSync(
   path.join(SRC_SITE, "article.html"),
   "utf8",
@@ -1292,41 +1318,52 @@ function renderPrivacyPage(template, strings, locale) {
   );
 }
 
-// The score modal (popover.modal-full) is mirrored in the URL hash (#<modal id>), so a reload or a shared link
-// reopens it. Only on desktop: on mobile the cards download the PDF instead of opening the modal.
+// Score viewer script, shared by the collection pages and the piece pages (scripts/lib/score-collection.js).
+// Collection: each score modal (popover.modal-full) has its own page (data-url); while it is open the address bar shows
+// that page, so a reload or a shared link opens the piece page (old #<modal id> links: withOldScoreLinkRedirect).
+// Only on desktop: on mobile the cards download the PDF instead of opening the modal. The card titles, chevrons and key
+// buttons are links to the piece pages (a[data-score]): here a plain click switches modals instead.
+// Piece page: the same viewer, already open (.modal-standalone); its links are ordinary page loads.
 const MODAL_HASH_SCRIPT = (locale, strings) =>
   "<script>(function(){" +
-  'var modals=document.querySelectorAll(".modal-full");' +
+  'var modals=document.querySelectorAll(".modal-full[popover]");' +
+  'var standalone=document.querySelector(".modal-standalone");' +
   'var desktop=window.matchMedia("(min-width: 48.01rem)");' +
-  "function sync(id){try{history.replaceState(null,''," +
-  "id?'#'+id:location.pathname+location.search);}catch(e){}}" +
-  // The prev/next chevrons live inside the open modal: close it so the target replaces it instead of nesting.
-  "document.querySelectorAll('.modal-step[popovertarget]').forEach(function(b){b.addEventListener('click',function(){" +
-  "var m=b.closest('.modal-full');if(m)m.hidePopover();});});" +
+  "var home=location.pathname+location.search;" +
+  "function openViewer(){return document.querySelector('.modal-full:popover-open')||standalone;}" +
+  "function sync(url){try{history.replaceState(null,'',url);}catch(e){}}" +
+  // A link to another score of the page switches modals: the open one closes so the target replaces it instead of nesting.
+  "document.addEventListener('click',function(e){" +
+  "var a=e.target.closest&&e.target.closest('a[data-score]');" +
+  "if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;" +
+  "var t=document.getElementById(a.getAttribute('data-score'));if(!t||!t.hasAttribute('popover'))return;" +
+  "e.preventDefault();var m=a.closest('.modal-full');if(m&&m!==t)m.hidePopover();try{t.showPopover();}catch(err){}});" +
   // Lazy score pages can take a while: flag each one until it loads so the CSS shows the loading animation.
   "document.querySelectorAll('.modal-page').forEach(function(img){if(img.complete)return;" +
   "img.setAttribute('data-loading','');" +
   "function done(){img.removeAttribute('data-loading');}" +
   "img.addEventListener('load',done);img.addEventListener('error',done);});" +
-  "modals.forEach(function(m){m.addEventListener('toggle',function(e){" +
-  "if(e.newState==='open')sync(m.id);else if(location.hash==='#'+m.id)sync('');});});" +
-  "var target=location.hash&&document.getElementById(location.hash.slice(1));" +
-  "if(target&&target.classList.contains('modal-full')&&desktop.matches){" +
-  "try{target.showPopover();}catch(e){}}" +
+  "modals.forEach(function(m){var url=m.getAttribute('data-url');m.addEventListener('toggle',function(e){" +
+  "if(e.newState==='open')sync(url||'#'+m.id);" +
+  "else if((url&&location.pathname===url)||location.hash==='#'+m.id)sync(home);});});" +
+  // On a piece page Escape leaves the viewer like the X: back to the collection.
+  "document.addEventListener('keydown',function(e){" +
+  "if(e.key!=='Escape'||!standalone||e.defaultPrevented)return;" +
+  "var x=standalone.querySelector('a.modal-close');if(x)location.href=x.href;});" +
   // Arrow keys use the same score navigation as the chevrons, including the collection boundaries.
   "document.addEventListener('keydown',function(e){" +
   "var edge=e.key==='ArrowLeft'?'first-child':e.key==='ArrowRight'?'last-child':'';" +
   "if(!edge||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;" +
   "var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;" +
-  "var open=document.querySelector('.modal-full:popover-open');" +
-  "var step=open&&open.querySelector('.modal-step[popovertarget]:'+edge);if(!step)return;" +
+  "var open=openViewer();" +
+  "var step=open&&open.querySelector('.modal-step:'+edge);if(!step||step.disabled)return;" +
   "e.preventDefault();step.click();});" +
   // "I" sends the open score to the internal editor: its MusicXML (next to the PDF) travels through sessionStorage
   // and the editor adapter (src/site/score-editor.js) opens it as a new tab.
   "document.addEventListener('keydown',function(e){" +
   "if((e.key!=='i'&&e.key!=='I')||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;" +
   "var t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;" +
-  "var open=document.querySelector('.modal-full:popover-open');" +
+  "var open=openViewer();" +
   "var a=open&&open.querySelector('a.modal-download');if(!a)return;" +
   "var url=a.getAttribute('href').replace(/\\.pdf$/i,'.musicxml');e.preventDefault();" +
   "fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(xml){" +
@@ -1340,7 +1377,7 @@ const MODAL_HASH_SCRIPT = (locale, strings) =>
   "function spaceTarget(e){if(e.key!==' '||e.ctrlKey||e.metaKey||e.altKey)return null;" +
   "var t=e.target;if(t&&(t.isContentEditable||/^(TEXTAREA|SELECT)$/.test(t.tagName)||" +
   "(t.tagName==='INPUT'&&t.type!=='range')))return null;" +
-  "return document.querySelector('.modal-full:popover-open');}" +
+  "return openViewer();}" +
   "document.addEventListener('keyup',function(e){if(spaceTarget(e))e.preventDefault();},true);" +
   "document.addEventListener('keydown',function(e){var open=spaceTarget(e);" +
   "if(!open||!open.querySelector('a.modal-download'))return;e.preventDefault();e.stopPropagation();if(e.repeat)return;" +
@@ -1352,7 +1389,7 @@ const MODAL_HASH_SCRIPT = (locale, strings) =>
   // Closing it stores the preference and stops the count. Desktop only, like the viewer. An open modal sits in
   // the top layer, so the toast moves inside it (and back to the body), or it would be hidden behind.
   "var K='spaceTip',tip=null;" +
-  "function placeTip(){if(!tip)return;var host=document.querySelector('.modal-full:popover-open')||document.body;" +
+  "function placeTip(){if(!tip)return;var host=openViewer()||document.body;" +
   "if(tip.parentNode!==host)host.appendChild(tip);}" +
   "modals.forEach(function(m){m.addEventListener('toggle',placeTip);});" +
   "if(desktop.matches)try{var st=localStorage.getItem(K);if(st!=='dismissed'){var n=(parseInt(st,10)||0)+1;" +
@@ -1403,7 +1440,74 @@ function renderArticlePage(strings, locale, slug, keys, bodyHtml, backHtml, head
     .join(backHtml)
     .split("%%ARTICLE_BODY%%")
     .join(renderArticleLinks(bodyHtml) + (bodyHtml.indexOf("modal-full") === -1 ? "" : MODAL_HASH_SCRIPT(locale, strings)));
-  return withGuideJsonLd(html, strings, locale, slug, keys.title, keys.meta);
+  html = withOldScoreLinkRedirect(html, bodyHtml);
+  const scores = scoreCollectionFor(slug);
+  if (!scores) return withGuideJsonLd(html, strings, locale, slug, keys.title, keys.meta);
+  // A score collection also lists its pieces (ItemList of MusicComposition), each with its own page.
+  const opts = structuredDataOpts(locale, v7CanonicalUrl(locale, slug), strings[keys.title] || "", strings[keys.meta] || "");
+  opts.listName = strings[keys.h1];
+  return injectJsonLd(html, collectionJsonLd(opts, scores.collection.publishedPieces().map(function (piece) {
+    return scores.collection.composition(piece, locale);
+  })));
+}
+
+// Old links to a score were the collection with the modal's id in the hash (#prelude-score-8). Before anything renders,
+// the head sends them to the piece's own page (location.replace: no visible collection, no history entry, so Back does
+// not bounce). Favorites map their ids to the piece in its own collection.
+function withOldScoreLinkRedirect(html, bodyHtml) {
+  const targets = {};
+  for (const m of bodyHtml.matchAll(/<div id="([^"]+)" class="modal modal-full" data-url="([^"]+)" popover/g)) targets[m[1]] = m[2];
+  if (!Object.keys(targets).length) return html;
+  const script = "<script>(function(){var u=" + JSON.stringify(targets).replace(/</g, "\\u003c") +
+    "[decodeURIComponent(location.hash.slice(1))];if(u){document.documentElement.style.visibility='hidden';location.replace(u);}})();</script>";
+  return html.replace('<meta charset="UTF-8" />', '<meta charset="UTF-8" />\n    ' + script);
+}
+
+// The own page of one piece of a score collection: only the full-score viewer, already open, with the same
+// previous/next links and PDF as the modal. Title, description and JSON-LD name the piece, its composer and collection.
+function renderPiecePage(strings, locale, scores, page) {
+  const collectionTitle = strings[scores.prefix + "PageTitle"];
+  const collectionName = strings[scores.prefix + "H1"];
+  const site = collectionTitle.slice(collectionTitle.lastIndexOf(" · ") + 3);
+  const composition = scores.collection.composition(page.piece, locale);
+  const fill = function (text) {
+    return text.split("%%PIECE%%").join(page.name).split("%%COLLECTION%%").join(collectionName)
+      .split("%%COMPOSER%%").join(composition.composer).split("%%EDITOR%%").join(composition.editor || "")
+      .split("%%SITE%%").join(site);
+  };
+  const title = fill(strings.scorePiecePageTitle);
+  const description = fill(composition.editor ? strings.scorePieceEditedMetaDescription : strings.scorePieceMetaDescription);
+  let html = scorePieceTemplate
+    .split("%%ASSETS_PREFIX%%")
+    .join("/assets/")
+    .split("%%MANIFEST_HREF%%")
+    .join("/assets/manifest." + locale + ".webmanifest");
+  html = fillPageChrome(html, strings, locale, page.key);
+  html = html
+    .split("%%PAGE_TITLE%%")
+    .join(escapeHtml(title))
+    .split("%%PAGE_META_DESCRIPTION%%")
+    .join(escapeHtml(description))
+    .split("%%SCORE%%")
+    .join(page.html + MODAL_HASH_SCRIPT(locale, strings));
+  const opts = structuredDataOpts(locale, v7CanonicalUrl(locale, page.key), title, description);
+  opts.crumbs = [
+    { name: strings.scoresIndexH1, url: v7CanonicalUrl(locale, SCORES_SLUG) },
+    { name: collectionName, url: v7CanonicalUrl(locale, scores.key) },
+    { name: page.name, url: opts.url },
+  ];
+  return injectJsonLd(html, pieceJsonLd(opts, composition));
+}
+
+function writePiecePages(strings, locale) {
+  SCORE_COLLECTIONS.forEach(function (scores) {
+    if (!isTranslated(scores.key, locale)) return;
+    scores.collection.piecePages(locale, strings).forEach(function (page) {
+      const outFile = path.join(DIST_SITE, pageFile(page.key, locale));
+      ensureDir(path.dirname(outFile));
+      fs.writeFileSync(outFile, renderPiecePage(strings, locale, scores, page), "utf8");
+    });
+  });
 }
 
 function articleCard(slug, locale, image, size, title, summary) {
@@ -1811,6 +1915,7 @@ function writeArticlePages(strings, locale) {
     fs.writeFileSync(outFile, entry[1](strings, locale), "utf8");
     say(path.relative(ROOT, outFile));
   });
+  writePiecePages(strings, locale);
 }
 
 // Render the intervals lesson page (src/site/picking-intervals.html) for one
@@ -2153,6 +2258,9 @@ copyFile(
   const image = edition.cardImage();
   copyFile(image.src, path.join(target, image.name));
   edition.pageSvgFiles().forEach((page) => copyFile(page.src, path.join(target, "full", page.name)));
+  // Card previews as their own files: the collection pages load them as <img> instead of inlining them.
+  ensureDir(path.join(target, "cards"));
+  edition.cardSvgFiles().forEach((card) => fs.writeFileSync(path.join(target, "cards", card.name), card.content, "utf8"));
 });
 const arpeggiosDist = path.join(ASSETS_DIST, "articles", "arpeggios");
 ensureDir(arpeggiosDist);
@@ -2881,6 +2989,12 @@ addSlugPages(
     return page.slug;
   }),
 );
+// The own page of every piece of every score collection, in the languages of its collection.
+SCORE_COLLECTIONS.forEach(function (scores) {
+  addSlugPages(scores.collection.publishedPieces().map(function (piece) {
+    return scores.collection.pieceKey(piece);
+  }), ["0.5", "0.4"]);
+});
 sitemapEntries.push({
   loc: "/store/privacy-policy.html",
   file: "store/privacy-policy.html",

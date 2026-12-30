@@ -11,7 +11,7 @@
    score renderers and the harness, so those fan out to all of them; a score or
    a collection-specific renderer runs only its own suite. */
 const ARTICLE_COMMON = [
-  /^src\/site\/(article\.html|score-fingering\.js)$/,
+  /^src\/site\/(article\.html|score-piece\.html|score-fingering\.js)$/,
   /^src\/shared\//,
   /^scripts\/lib\/(score-|editor-marks|chord-forms|structured-data|lastmod|fingerprint|article-(link|carcassi)\.js)/,
   /^scripts\/og-articles/,
@@ -36,6 +36,8 @@ const ARTICLE_SUITES = {
   'articles-giuliani': articleSuite(/^src\/site\/articles\/giuliani\//, /^scripts\/giuliani\//, /^scripts\/lib\/article-giuliani\.js$/, /^test\/articles-giuliani\./),
   'articles-giuliani-arpegios': articleSuite(/^src\/site\/articles\/giuliani-arpegios\//, /^scripts\/giuliani-arpegios\//, /^scripts\/lib\/article-giuliani-arpegios\.js$/, /^test\/articles-giuliani-arpegios\./),
   'articles-site': articleSuite(/^test\/articles-site\./),
+  // Old #<score id> links and the redirect pages that carry them to the piece pages.
+  'articles-old-links': articleSuite(/^scripts\/lib\/(slugs|translations)\.js$/, /^test\/articles-old-links\./),
 };
 
 const SUITES = {

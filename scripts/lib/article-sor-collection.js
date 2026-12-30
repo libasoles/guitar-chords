@@ -12,9 +12,10 @@ const { createScoreCollection, hasFiles, ROOT } = require('./score-collection');
 const AUTHOR = 'Fernando Sor';
 
 /* options: folder (downloads, vistas y assets), catalog (JSON de scripts/sor), prefix (de los archivos de vista),
-   opus: filtro opcional del catalogo; bodyFolder: prosa independiente con los mismos assets.
+   opus: filtro opcional del catalogo; bodyFolder: prosa independiente con los mismos assets; collectionKey: clave de
+   slugs.js de la pagina; catalogOpus: opus de todo el catalogo cuando sus piezas no lo traen (lecciones: Op. 60).
    pieceName(piece, locale): titulo de la pieza en cada idioma (el ingles fija los nombres de archivo). */
-function createSorCollection({ folder, catalog, prefix, pieceName, opus, bodyFolder = folder }) {
+function createSorCollection({ folder, catalog, prefix, pieceName, opus, bodyFolder = folder, collectionKey, catalogOpus }) {
   const PIECES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'sor', catalog), 'utf8'));
 
   function fileBase(piece) {
@@ -34,6 +35,8 @@ function createSorCollection({ folder, catalog, prefix, pieceName, opus, bodyFol
   const collection = createScoreCollection({
     filesFolder: folder, marks: folder, idPrefix: prefix + 'score-', scorePrefix: prefix, publishedPieces, pieceName,
     bodyDir: path.join(ROOT, 'src', 'site', 'articles', bodyFolder), placeholder: '%%PIECES%%',
+    collectionKey, composer: AUTHOR,
+    metadata: (piece) => ({ position: Number(piece.n), opus: piece.opus || catalogOpus }),
   });
   return { ...collection, PIECES, AUTHOR };
 }

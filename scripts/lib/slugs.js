@@ -52,6 +52,32 @@ function assertComplete(slugs) {
 }
 assertComplete(SLUGS);
 
+/* Paginas de pieza (una por partitura de cada coleccion, ver score-collection.js): viven bajo la URL de su coleccion,
+   /partituras/<coleccion>/<pieza>, con el slug de la pieza derivado de su titulo en cada idioma. Se registran al
+   construir la coleccion, no a mano: son nuevas (sin redireccion) y su clave es la de la coleccion mas el slug espanol. */
+function registerPiecePage(collectionKey, pieceSlugs) {
+  const collection = SLUGS[collectionKey];
+  if (!collection) throw new Error('Slug sin registrar: ' + collectionKey);
+  const key = collectionKey + '/' + pieceSlugs.es;
+  const entry = { isNew: true, collection: collectionKey };
+  LOCALE_CODES.forEach((code) => {
+    if (!pieceSlugs[code]) throw new Error('Slug de pieza sin registrar en ' + code + ': ' + key);
+    entry[code] = collection[code] + '/' + pieceSlugs[code];
+  });
+  const previous = SLUGS[key];
+  if (previous && LOCALE_CODES.some((code) => previous[code] !== entry[code])) throw new Error('Slug de pieza repetido: ' + key);
+  SLUGS[key] = entry;
+  return key;
+}
+
+/* Slug de URL a partir del titulo visible: sin acentos ni signos, «#» en palabras (Fa# y Fa no pueden coincidir). */
+function slugify(text, locale) {
+  const sharp = { es: ' sostenido', en: ' sharp', pt: ' sustenido' }[locale];
+  if (!sharp) throw new Error('slugify: idioma sin nombre de sostenido: ' + locale);
+  return String(text).replace(/#/g, sharp).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
 function slugFor(key, locale) {
   const entry = SLUGS[key];
   if (!entry) throw new Error('Slug sin registrar: ' + key);
@@ -134,9 +160,11 @@ function redirectHtml(baseUrl, to) {
   return '<!doctype html>\n<html><head><meta charset="utf-8">\n' +
     '<title>Redirecting…</title>\n' +
     '<link rel="canonical" href="' + url + '">\n' +
+    /* The script keeps the hash (#<score id>, see build-site.js withOldScoreLinkRedirect), which a meta refresh drops. */
+    '<script>location.replace(' + JSON.stringify(to) + '+location.hash)</script>\n' +
     '<meta http-equiv="refresh" content="0; url=' + to + '">\n' +
     '<meta name="robots" content="noindex">\n' +
     '</head><body><a href="' + to + '">' + url + '</a></body></html>\n';
 }
 
-module.exports = { SLUGS, assertComplete, keyForFile, slugFor, pagePath, pageFile, legacyEnglishRedirects, allRedirects, lastmodRenames, redirectHtml };
+module.exports = { SLUGS, assertComplete, registerPiecePage, slugify, keyForFile, slugFor, pagePath, pageFile, legacyEnglishRedirects, allRedirects, lastmodRenames, redirectHtml };

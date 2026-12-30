@@ -21,14 +21,22 @@ const CLOSE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
   'stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 
 /* Los modales a pantalla completa llevan el logo: `logoHref` permite elegir su destino.
-   Por defecto vuelve al inicio del idioma; `strings` proporciona su etiqueta. */
-function modal({ id, label, closeLabel, className, content, closeContent = '×', locale, strings, logoHref = homeHrefFor(locale) }) {
+   Por defecto vuelve al inicio del idioma; `strings` proporciona su etiqueta.
+   `url`: pagina propia de la partitura (data-url); el script de la coleccion la muestra en la barra de direcciones
+   mientras el modal esta abierto. `standalone`: esa pagina propia, sin popover: el mismo visor ya abierto (sin JS),
+   y la X es un enlace a `closeHref` (la coleccion). */
+function modal({ id, label, closeLabel, className, content, closeContent = '×', locale, strings, logoHref = homeHrefFor(locale), url, standalone = false, closeHref }) {
   const homeHref = className === 'modal-full' ? logoHref : '';
   const homeLabel = homeHref ? strings.wordmark + ' ' + strings.wordmarkSmall : '';
-  return '<div id="' + id + '" class="modal ' + className + '" popover role="dialog" aria-label="' + escapeAttr(label) + '">' +
+  const logo = homeHref ? '<a class="modal-logo" href="' + escapeAttr(homeHref) + '" aria-label="' + escapeAttr(homeLabel) + '"></a>' : '';
+  if (standalone) {
+    return '<main id="' + id + '" class="modal ' + className + ' modal-standalone" aria-label="' + escapeAttr(label) + '">' +
+      '<a class="modal-close" href="' + escapeAttr(closeHref) + '" aria-label="' + escapeAttr(closeLabel) + '">' + closeContent + '</a>' +
+      logo + content + '</main>';
+  }
+  return '<div id="' + id + '" class="modal ' + className + '"' + (url ? ' data-url="' + escapeAttr(url) + '"' : '') + ' popover role="dialog" aria-label="' + escapeAttr(label) + '">' +
     '<button type="button" class="modal-close" popovertarget="' + id + '" popovertargetaction="hide" aria-label="' + escapeAttr(closeLabel) + '">' + closeContent + '</button>' +
-    (homeHref ? '<a class="modal-logo" href="' + escapeAttr(homeHref) + '" aria-label="' + escapeAttr(homeLabel) + '"></a>' : '') +
-    content + '</div>';
+    logo + content + '</div>';
 }
 
 module.exports = { modal, CLOSE_ICON };

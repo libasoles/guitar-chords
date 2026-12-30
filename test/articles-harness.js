@@ -84,7 +84,12 @@ async function checkCollection(env, spec) {
     const expected = spec.titles(locale, published);
     assert.equal(titles.length, expected.length);
     titles.forEach((title, i) => (expected[i] instanceof RegExp ? assert.match(title, expected[i]) : assert.equal(title, expected[i])));
-    assert.equal(await cards.locator('svg.score-svg').count(), published.length);
+    // Previews are their own SVG files; each title is a link to the piece's own page.
+    assert.equal(await cards.locator('img.score-svg').count(), published.length);
+    if (spec.collection) {
+      assert.deepEqual(await cards.locator('a.prelude-open').evaluateAll((els) => els.map((el) => el.getAttribute('href'))),
+        published.map((p) => spec.collection.pieceUrl(p, locale)));
+    }
     assert.equal(await page.locator('.article-back a[href="' + pagePath('partituras', locale) + '"]').count(), 1);
     if (spec.extra) await spec.extra(page, locale);
     await cards.first().click();
@@ -167,7 +172,8 @@ async function checkLateralNav({ base, context, page }, slug, locales = ['es', '
       await steps.last().click();
       assert.equal(await modal.count(), 1);
       assert.equal(await modal.getAttribute('id'), ids[1]);
-      await page.waitForFunction((id) => location.hash === '#' + id, ids[1]);
+      // The address bar shows the open score's own page.
+      await page.waitForFunction((id) => location.pathname === document.getElementById(id).dataset.url, ids[1]);
       await steps.first().click();
       assert.equal(await modal.getAttribute('id'), ids[0]);
       await modal.locator('.modal-close').click();
@@ -182,4 +188,38 @@ async function checkLateralNav({ base, context, page }, slug, locales = ['es', '
   }
 }
 
-module.exports = { run, checkCollection, checkLateralNav, assertPdfServed, overflowOf, BASE_URL, DIST };
+/* A piece's own page: the viewer already open, readable without JS; previous/next and the arrow keys load the
+   neighbouring pages, and the X and Escape go back to the collection. */
+async function checkPiecePage({ base, context, page }, collection, locale = 'es') {
+  const pieces = collection.publishedPieces();
+  const url = collection.pieceUrl(pieces[1], locale);
+  const noJs = await context.browser().newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false });
+  const plain = await noJs.newPage();
+  await plain.goto(base + url);
+  const viewer = plain.locator('.modal-standalone');
+  assert.equal(await viewer.isVisible(), true);
+  assert.deepEqual(await viewer.evaluate((el) => { const r = el.getBoundingClientRect(); return [r.width, r.height]; }), [1280, 800]);
+  const first = viewer.locator('img.modal-page').first();
+  await first.evaluate((img) => img.decode());
+  assert.ok(await first.evaluate((img) => img.naturalWidth > 0));
+  assert.equal(await viewer.locator('.modal-download').isVisible(), true);
+  await noJs.close();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(base + url);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForURL(base + collection.pieceUrl(pieces[2], locale));
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForURL(base + url);
+  await page.locator('.modal-standalone a.modal-step').first().click();
+  await page.waitForURL(base + collection.pieceUrl(pieces[0], locale));
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(page.url(), base + collection.pieceUrl(pieces[0], locale));
+  await page.keyboard.press('Escape');
+  await page.waitForURL(base + pagePath(collection.collectionKey, locale));
+  await page.goto(base + url);
+  await page.locator('.modal-standalone .modal-close').click();
+  await page.waitForURL(base + pagePath(collection.collectionKey, locale));
+}
+
+module.exports = { run, checkCollection, checkLateralNav, checkPiecePage, assertPdfServed, overflowOf, BASE_URL, DIST };

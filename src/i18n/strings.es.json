@@ -863,5 +863,8 @@
   "ninthaddTitle": "Mayores con novena añadida · add9",
   "ninthaddLead": "1 · 3 · 5 · 9. Tríada mayor con novena mayor, sin séptima. Ejemplo: Cadd9 = Do, Mi, Sol y Re.",
   "ninthminorAddTitle": "Menores con novena añadida · m(add9)",
-  "ninthminorAddLead": "1 · ♭3 · 5 · 9. Tríada menor con novena mayor, sin séptima. Ejemplo: Cm(add9) = Do, Mi♭, Sol y Re."
+  "ninthminorAddLead": "1 · ♭3 · 5 · 9. Tríada menor con novena mayor, sin séptima. Ejemplo: Cm(add9) = Do, Mi♭, Sol y Re.",
+  "scorePiecePageTitle": "%%PIECE%% · %%COLLECTION%% · %%SITE%%",
+  "scorePieceMetaDescription": "%%PIECE%%, de %%COMPOSER%% (%%COLLECTION%%), con partitura y tablatura para ver y descargar en PDF.",
+  "scorePieceEditedMetaDescription": "%%PIECE%%, de %%COMPOSER%% en la revisión de %%EDITOR%% (%%COLLECTION%%), con partitura y tablatura para ver y descargar en PDF."
 }

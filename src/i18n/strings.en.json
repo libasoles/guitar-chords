@@ -863,5 +863,8 @@
   "ninthaddTitle": "Major added ninths · add9",
   "ninthaddLead": "1 · 3 · 5 · 9. A major triad with a major ninth, without a seventh. Example: Cadd9 = C, E, G and D.",
   "ninthminorAddTitle": "Minor added ninths · m(add9)",
-  "ninthminorAddLead": "1 · ♭3 · 5 · 9. A minor triad with a major ninth, without a seventh. Example: Cm(add9) = C, E♭, G and D."
+  "ninthminorAddLead": "1 · ♭3 · 5 · 9. A minor triad with a major ninth, without a seventh. Example: Cm(add9) = C, E♭, G and D.",
+  "scorePiecePageTitle": "%%PIECE%% · %%COLLECTION%% · %%SITE%%",
+  "scorePieceMetaDescription": "%%PIECE%% by %%COMPOSER%% (%%COLLECTION%%), with sheet music and tablature to view and download as PDF.",
+  "scorePieceEditedMetaDescription": "%%PIECE%% by %%COMPOSER%%, revised by %%EDITOR%% (%%COLLECTION%%), with sheet music and tablature to view and download as PDF."
 }

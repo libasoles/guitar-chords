@@ -1,8 +1,8 @@
 'use strict';
-/* score-svg.js — Vistas previas de partitura en linea, compartidas por las paginas de Carcassi.
-   Cada vista previa lleva su propio <defs> (clave, cabezas, alteraciones), metadatos y estilos de Verovio: con
-   16 tarjetas la pagina pesaba 620 KB. Se quitan los metadatos y los estilos (las reglas que hacen falta
-   estan en 11-articles.css) y los glifos, identicos entre previews, se declaran una sola vez en la pagina. */
+/* score-svg.js — Vistas previas de partitura de las tarjetas de las colecciones (score-collection.js).
+   Cada vista previa de Verovio lleva metadatos, ids y estilos que no hacen falta: se quitan, y lo que se ve (glifos y
+   las reglas de estilo necesarias) queda dentro del propio SVG, que la pagina carga como <img>. Antes iban en linea
+   con los glifos compartidos en la pagina, y la coleccion mas grande pesaba 3,8 MB de HTML. */
 
 const GLYPH_SUFFIX = /(E[0-9A-F]{3,4})-[a-z0-9]{6,9}/g;
 
@@ -43,23 +43,24 @@ function slimScore(svg, sharedGlyphs) {
     .replace(/ id="[a-z0-9]{6,9}"/g, '');
 }
 
-/* El SVG de Verovio sin saltos entre etiquetas y sin tamano fijo: se escala al ancho de la tarjeta. */
-function inlineScore(svg, alt, sharedGlyphs) {
-  return slimScore(normalizeScoreDirections(svg), sharedGlyphs)
+/* La misma vista previa como archivo propio, para un <img>: lleva sus glifos y, en un <style>, las reglas que
+   11-articles.css aplica a la vista en linea (.example-card .score-svg). El color de los trazos es el del <svg> interno
+   de Verovio (color="black"), igual que en linea. Memorizada: cada vista sale en varias paginas e idiomas. */
+const standaloneCache = new Map();
+const STANDALONE_STYLE = '<style>g.tabDurSym,g.tabRhythm{display:none}g.fing{font-weight:bold}' +
+  'ellipse,path,polygon,polyline,rect{stroke:currentColor}</style>';
+function standaloneScore(svg) {
+  if (standaloneCache.has(svg)) return standaloneCache.get(svg);
+  const glyphs = new Map();
+  const out = slimScore(normalizeScoreDirections(svg), glyphs)
     .trim()
     .replace(/>\s+</g, '><')
-    .replace(/^<svg\b([^>]*)>/, function (_, attrs) {
-      return '<svg class="score-svg"' + attrs + ' role="img" aria-label="' + escapeAttr(alt) + '">';
-    });
-}
-
-/* El <svg> oculto con los glifos compartidos por todas las vistas previas de la pagina. */
-function glyphDefs(sharedGlyphs) {
-  return '<svg class="score-glyphs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" ' +
-    'xmlns:xlink="http://www.w3.org/1999/xlink"><defs>' + Array.from(sharedGlyphs.values()).join('') + '</defs></svg>';
+    .replace(/^<svg\b([^>]*)>/, (_, attrs) => '<svg' + attrs + '>' + STANDALONE_STYLE + '<defs>' + Array.from(glyphs.values()).join('') + '</defs>');
+  standaloneCache.set(svg, out);
+  return out;
 }
 
 const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
   'stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>';
 
-module.exports = { escapeAttr, inlineScore, glyphDefs, DOWNLOAD_ICON, normalizeScoreDirections };
+module.exports = { escapeAttr, standaloneScore, DOWNLOAD_ICON, normalizeScoreDirections };
