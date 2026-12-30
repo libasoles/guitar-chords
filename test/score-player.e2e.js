@@ -52,7 +52,9 @@ function fakeSamples() {
       };
     });
     const id = 'sagreras-segundas-score-4';
-    await page.goto(base + '/partituras/segundas-lecciones-de-sagreras#' + id);
+    // An old #<id> link would land on the lesson's own page: this checks the collection's modal, opened from its card.
+    await page.goto(base + '/partituras/segundas-lecciones-de-sagreras');
+    await page.locator('a.prelude-open[data-score="' + id + '"]').click();
     const modal = page.locator('#' + id);
     await modal.waitFor();
     const bar = modal.locator('.modal-player');

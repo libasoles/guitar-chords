@@ -131,9 +131,6 @@ html:has(.articles-section) {
 .example-card .score-svg rect {
   stroke: currentColor;
 }
-.score-glyphs {
-  position: absolute;
-}
 .example-download {
   display: block;
   border-bottom: 0;
@@ -286,8 +283,12 @@ html:has(.articles-section) {
   width: 1.1rem;
   height: 1.1rem;
 }
-/* The title button opens the full score; its ::after stretches over the whole card so any click on the preview opens it. */
+/* The title opens the full score; its ::after stretches over the whole card so any click on the preview opens it.
+   It is a link to the piece's own page (scripts/lib/score-collection.js) laid out like the button it replaced. */
 .prelude-open {
+  display: inline-block;
+  letter-spacing: normal;
+  word-spacing: normal;
   padding: 0;
   border: 0;
   background: transparent;
@@ -353,10 +354,18 @@ html:has(.articles-section) {
   overscroll-behavior: contain;
 }
 /* Only while open: a `display` on the closed popover would defeat its default `display: none`.
-   A short score still leaves the footer at the bottom of the viewport. */
-.modal-full:popover-open {
+   A short score still leaves the footer at the bottom of the viewport. A piece's own page (.modal-standalone) is the
+   same viewer, always open. */
+.modal-full:popover-open,
+.modal-full.modal-standalone {
   display: flex;
   flex-direction: column;
+}
+/* On a collection page the modal inherits the text of .article-page; its own page gets the same. */
+.modal-standalone {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.65;
 }
 .modal-full > * {
   flex-shrink: 0;
@@ -508,9 +517,11 @@ html:has(.articles-section) {
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 600;
+  line-height: normal;
   cursor: pointer;
 }
 .modal-key:hover {
+  border-color: var(--brand-blue);
   background: #0000000a;
 }
 .modal-key svg {
@@ -551,7 +562,10 @@ html:has(.articles-section) {
     background: var(--paper);
   }
 }
+/* The chevrons and key buttons that reach another score are links to its page (scripts/lib/score-navigation.js):
+   border-box and the button line height keep them identical to the buttons. */
 .modal-step {
+  box-sizing: border-box;
   width: 2.8rem;
   height: 2.8rem;
   display: inline-flex;
@@ -565,6 +579,7 @@ html:has(.articles-section) {
   cursor: pointer;
 }
 .modal-step:hover:not(:disabled) {
+  border-color: var(--brand-blue);
   background: #0000000a;
 }
 .modal-step:disabled {
@@ -705,7 +720,8 @@ html:has(.articles-section) {
   animation: modal-player-wait 1s ease-in-out infinite alternate;
 }
 @keyframes modal-player-wait { to { opacity: 0.3; } }
-body:has(.modal-full:popover-open) {
+body:has(.modal-full:popover-open),
+body:has(.modal-standalone) {
   overflow: hidden;
 }
 

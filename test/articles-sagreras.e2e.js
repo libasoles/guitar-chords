@@ -17,11 +17,11 @@ run('articles-sagreras', async (env) => {
 
   const { base, page } = env;
   const url = base + '/partituras/primeras-lecciones-de-sagreras';
-  const openModal = page.locator('.modal-full:popover-open');
+  // Old #<modal id> links land on the lesson's own page; the arrow keys walk the neighbouring pages.
   async function expectLesson(number) {
-    const hash = '#sagreras-score-' + number;
-    await page.waitForFunction((hash) => location.hash === hash && document.querySelector(hash + ':popover-open'), hash);
-    assert.equal(await openModal.count(), 1);
+    const lesson = sagreras.publishedPieces().find((p) => p.number === number);
+    await page.waitForURL(base + sagreras.pieceUrl(lesson, 'es'));
+    assert.equal(await page.locator('.modal-standalone').getAttribute('id'), 'sagreras-score-' + number);
   }
 
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -38,9 +38,11 @@ run('articles-sagreras', async (env) => {
     await page.goto(url + '?edge=' + number + '#sagreras-score-' + number);
     await expectLesson(number);
     await page.keyboard.press(key);
-    assert.equal(await openModal.getAttribute('id'), 'sagreras-score-' + number);
+    await page.waitForTimeout(300);
+    await expectLesson(number);
   }
   await page.keyboard.press('Escape');
+  await page.waitForURL(url);
   await page.keyboard.press('ArrowLeft');
-  assert.equal(await openModal.count(), 0);
+  assert.equal(await page.locator('.modal-full:popover-open').count(), 0);
 });

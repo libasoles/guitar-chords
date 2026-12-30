@@ -1,15 +1,18 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { pagePath } = require('../scripts/lib/slugs');
-const { publishedPreludes, santisteban } = require('../scripts/lib/article-carcassi-preludes');
-const { run, checkLateralNav, assertPdfServed } = require('./articles-harness');
+const preludes = require('../scripts/lib/article-carcassi-preludes');
+const { run, checkLateralNav, checkPiecePage, assertPdfServed } = require('./articles-harness');
+
+const { santisteban } = preludes;
 
 run('articles-preludios', async ({ base, context, page, BASE_URL }) => {
   // Carcassi preludes: one card per published prelude, in numeric order.
   for (const [editionKey, catalog, otherKey] of [
-    ['articulo-preludios-carcassi', { publishedPreludes }, 'articulo-preludios-santisteban'],
+    ['articulo-preludios-carcassi', preludes, 'articulo-preludios-santisteban'],
     ['articulo-preludios-santisteban', santisteban, 'articulo-preludios-carcassi'],
   ]) {
+    const edition = catalog;
     const published = catalog.publishedPreludes();
     for (const locale of ['es', 'en']) {
       const url = pagePath(editionKey, locale);
@@ -22,9 +25,9 @@ run('articles-preludios', async ({ base, context, page, BASE_URL }) => {
       assert.deepEqual(hrefs.map((href) => href.split('/').pop()), published.map((p) => p.pdf));
       const titles = await cards.locator('.prelude-open').allTextContents();
       titles.forEach((title, i) => assert.match(title, new RegExp('^' + (locale === 'es' ? 'Preludio ' : 'Prelude ') + published[i].number + ' (en|in) ')));
-      // Inline static SVG with alternative text naming the prelude; no extra JS.
-      assert.equal(await cards.locator('svg.score-svg').count(), published.length);
-      const alts = await cards.locator('svg.score-svg').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+      // Static SVG preview files with alternative text naming the prelude; no extra JS.
+      assert.equal(await cards.locator('img.score-svg').count(), published.length);
+      const alts = await cards.locator('img.score-svg').evaluateAll((els) => els.map((el) => el.getAttribute('alt')));
       alts.forEach((alt, i) => assert.ok(alt.includes(titles[i]), alt));
       const scripts = await page.locator('script[src]').evaluateAll((els) => els.map((el) => el.src));
       assert.ok(scripts.every((src) => src.includes('googletagmanager')), scripts.join(','));
@@ -84,18 +87,19 @@ run('articles-preludios', async ({ base, context, page, BASE_URL }) => {
         assert.equal(await page.locator('.modal-full:popover-open').count(), 0);
         if (k === 0) await cards.first().click();
       }
-      // The open modal is mirrored in the URL hash: opening sets it, closing clears it, and a reload or a shared link reopens it.
+      // While open, the address bar shows the prelude's own page: a reload or a shared link opens that page, the
+      // same viewer; closing goes back to the collection URL. Old #<modal id> links still open the modal.
       await cards.first().click();
       const openId = await page.locator('.modal-full:popover-open').getAttribute('id');
-      await page.waitForFunction((id) => location.hash === '#' + id, openId);
+      const pieceUrl = edition.pieceUrl(published[0], locale);
+      await page.waitForFunction((path) => location.pathname === path, pieceUrl);
+      await page.locator('.modal-full:popover-open .modal-close').click();
+      await page.waitForFunction((path) => location.pathname === path && location.hash === '', url);
+      await cards.first().click();
+      await page.waitForFunction((path) => location.pathname === path, pieceUrl);
       await page.reload();
-      assert.equal(await page.locator('.modal-full:popover-open').getAttribute('id'), openId);
-      await page.locator('.modal-full:popover-open .modal-close').click();
-      await page.waitForFunction(() => location.hash === '');
-      await page.goto('about:blank');
-      await page.goto(base + url + '#' + openId);
-      assert.equal(await page.locator('.modal-full:popover-open').getAttribute('id'), openId);
-      await page.locator('.modal-full:popover-open .modal-close').click();
+      assert.equal(await page.locator('.modal-standalone').getAttribute('id'), openId);
+      await page.goto(base + url);
       await page.setViewportSize({ width: 375, height: 800 });
       // Every card's PDF link serves a PDF; the first one is also clicked, which downloads it with the expected name.
       const pdfLinks = await page.locator('.prelude-card > .example-download').evaluateAll((els) => els.map((el) => el.getAttribute('href')));
@@ -115,4 +119,5 @@ run('articles-preludios', async ({ base, context, page, BASE_URL }) => {
 
   }
   for (const slug of ['articulo-preludios-carcassi', 'articulo-preludios-santisteban']) await checkLateralNav({ base, context, page }, slug);
+  await checkPiecePage({ base, context, page }, preludes, 'en');
 });

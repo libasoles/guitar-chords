@@ -45,6 +45,9 @@ function pieceName(piece, locale) {
 const collection = createScoreCollection({
   filesFolder: FOLDER, marks: 'carcassi-progresivas', idPrefix: 'progressive-score-', scorePrefix: SCORE_PREFIX,
   publishedPieces, pieceName, bodyDir: path.join(ROOT, 'src', 'site', 'articles', FOLDER), placeholder: '%%PIECES%%',
+  collectionKey: 'articulo-piezas-progresivas-carcassi', composer: 'Matteo Carcassi',
+  /* Tercera Parte del Metodo, Op. 59 (artProgressiveLead); el numero es el del libro. */
+  metadata: (piece) => ({ position: piece.number, opus: 59 }),
 });
 
 module.exports = { ...collection, publishedWaltzes, allPublishedPieces, PIECES };

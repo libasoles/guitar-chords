@@ -89,26 +89,28 @@ function createEdition(edition) {
     return word + ' ' + prelude.number + ' ' + preposition + ' ' + keyName(prelude, locale);
   }
 
-  /* El boton azul de descarga va en un pie fijo, como el de Partitura y tablatura. Los preludios suman en
-     .modal-keys la tonalidad relativa y la dominante. */
-  function keyButtons(prelude, all, locale, strings) {
+  /* Los preludios suman en .modal-keys la tonalidad relativa y la dominante: enlaces a sus paginas, que en la
+     coleccion cambian de modal como los chevrons. */
+  function keyButtons(prelude, all, locale, strings, link) {
     const keyButton = (target, label) => target
-      ? '<button type="button" class="modal-key" popovertarget="' + ID_PREFIX + target.number + '" popovertargetaction="show">' +
-        MUSIC_ICON + '<span>' + escapeAttr(preludeName(target, locale)) + '</span><span class="modal-key-label">' + label + '</span></button>'
+      ? '<a class="modal-key" href="' + escapeAttr(link(target).url) + '" data-score="' + link(target).id + '">' +
+        MUSIC_ICON + '<span>' + escapeAttr(preludeName(target, locale)) + '</span><span class="modal-key-label">' + label + '</span></a>'
       : '';
     const relative = relativeOf(prelude, all);
     return keyButton(relative, relative && relative.mode === 'Minor' ? strings.artPreludesRelativeMinor : strings.artPreludesRelativeMajor) +
       keyButton(dominantOf(prelude, all), strings.artPreludesDominant);
   }
 
-  /* Un popover abierto desde dentro de otro queda apilado; el boton de la tonalidad relativa cierra el actual. */
-  const CLOSER = '<script>document.querySelectorAll(".modal-key").forEach(function(b){b.addEventListener("click",function(){' +
-    'b.closest("[popover]").hidePopover();});});</script>';
-
   const collection = createScoreCollection({
     filesFolder, marks: folder, idPrefix: ID_PREFIX, scorePrefix: SCORE_PREFIX, publishedPieces: publishedPreludes,
-    pieceName: preludeName, bodyDir: BODY_DIR, placeholder: '%%PRELUDES%%', keyButtons, gridSuffix: CLOSER,
-    cardImageSize: waltzes,
+    pieceName: preludeName, bodyDir: BODY_DIR, placeholder: '%%PRELUDES%%', keyButtons, cardImageSize: waltzes,
+    collectionKey: waltzes ? 'articulo-valses-carcassi' : edition === 'santisteban' ? 'articulo-preludios-santisteban' : 'articulo-preludios-carcassi',
+    composer: 'Matteo Carcassi',
+    /* La revision de 1906 (el MusicXML la acredita: «Ed. G. C. Santisteban (1906)»). */
+    editor: edition === 'santisteban' ? 'G. C. Santisteban' : undefined,
+    /* Numero y tonalidad salen del nombre de archivo (o de pieces.json en los valses). Los textos de los preludios
+       originales y de los valses los ubican en el Op. 59; los de la revision de Santisteban no lo dicen. */
+    metadata: (prelude) => ({ position: prelude.number, opus: edition === 'santisteban' ? undefined : 59, musicalKey: keyName(prelude, 'en') }),
   });
 
   return { ...collection, publishedPreludes, keyName };

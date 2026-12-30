@@ -35,7 +35,9 @@ function pieceName(piece, locale) {
 const collection = createScoreCollection({
   filesFolder: FOLDER, marks: 'giuliani-arpegios', idPrefix: 'giuliani-arpegios-score-', scorePrefix: SCORE_PREFIX,
   publishedPieces, pieceName, bodyDir: path.join(ROOT, 'src', 'site', 'articles', FOLDER), placeholder: '%%EXERCISES%%',
-  navInKeys: true,
+  navInKeys: true, collectionKey: 'articulo-arpegios-giuliani', composer: AUTHOR,
+  /* Los 120 arpegios del Op. 1 (artGiulianiArpegiosLead), con su numero. */
+  metadata: (piece) => ({ position: piece.number, opus: 1 }),
 });
 
 module.exports = { ...collection, AUTHOR };

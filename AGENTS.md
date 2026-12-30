@@ -36,6 +36,8 @@ Playwright and Lighthouse are dev dependencies, so `npm ci` is the only install 
 
 Every new page registers its slug in Spanish and English in `scripts/lib/slugs.js` (see `docs/adr/0003-slugs-por-idioma-y-redireccion-de-urls-viejas.md`). New pages get no redirect.
 
+Each score of a collection also has its own page under the collection's URL (`/partituras/<collection>/<piece>`, slug from the piece title in each language). `scripts/lib/score-collection.js` registers them with `registerPiecePage` in `slugs.js`, and the build writes them and lists them in the sitemap: a new score needs no slug entry. Old `#<score id>` links to a collection redirect to the piece page from the collection's head.
+
 ## Modals
 
 Full-screen modals (`modal-full` in `scripts/lib/modal.js`) always show the home logo top left; pass `locale` and `strings` to `modal()` and it renders it. Do not add per-page logo code.

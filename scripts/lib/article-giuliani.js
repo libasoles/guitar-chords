@@ -40,6 +40,9 @@ function publishedPieces() {
 const collection = createScoreCollection({
   filesFolder: FOLDER, marks: 'giuliani', idPrefix: 'giuliani-score-', scorePrefix: SCORE_PREFIX, publishedPieces, pieceName,
   bodyDir: path.join(ROOT, 'src', 'site', 'articles', FOLDER), placeholder: '%%PIECES%%',
+  collectionKey: 'articulo-estudios-giuliani', composer: AUTHOR,
+  /* Los 24 Esercizi, Op. 48 (artGiulianiLead); el numero es el del titulo («Estudio N»). */
+  metadata: (piece) => ({ position: Number(piece.title.match(/^Estudio (\d+)$/)[1]), opus: 48 }),
 });
 
 module.exports = { ...collection, PIECES, AUTHOR };

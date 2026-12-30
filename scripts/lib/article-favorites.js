@@ -4,8 +4,7 @@
 
 const { PIECES } = require('./editor-marks');
 const { isTranslated } = require('./translations');
-const { stepLabels } = require('./score-navigation');
-const { escapeAttr } = require('./score-svg');
+const { stepHtml } = require('./score-navigation');
 
 /* Clave de editor-marks.js -> [modulo de la coleccion, clave del titulo de su articulo en strings, clave de slug de su articulo].
    En un idioma solo salen las colecciones cuyo articulo esta traducido a ese idioma. */
@@ -24,19 +23,19 @@ const COLLECTIONS = {
 };
 
 /* Cada coleccion numera sus chevrons solo entre sus propias favoritas, asi que el primero y el ultimo de cada una quedan
-   desactivados. Aqui se reescriben para que avancen y retrocedan por todas las favoritas de la pagina, en su orden. */
+   desactivados. Aqui se reescriben para que avancen y retrocedan por todas las favoritas de la pagina, en su orden.
+   Cada chevron enlaza a la pagina de la pieza en su coleccion (data-url del modal): las favoritas no tienen paginas
+   propias. */
+const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+
 function linkAcrossCollections(html, locale) {
-  const modals = [...html.matchAll(/<div id="([^"]+)" class="modal modal-full" popover role="dialog" aria-label="([^"]*)">/g)];
-  const labels = stepLabels(locale);
+  const modals = [...html.matchAll(/<div id="([^"]+)" class="modal modal-full" data-url="([^"]+)" popover role="dialog" aria-label="([^"]*)">/g)];
   let step = 0;
-  return html.replace(/<button type="button" class="modal-step"[^>]*>/g, (button) => {
+  return html.replace(/<(a|button)\b[^>]*class="modal-step"[^>]*>[\s\S]*?<\/\1>/g, () => {
     const side = step % 2;
     const target = modals[Math.floor(step / 2) + (side ? 1 : -1)];
     step += 1;
-    const attrs = target
-      ? 'popovertarget="' + target[1] + '" popovertargetaction="show" aria-label="' + escapeAttr(labels[side] + ': ' + target[2].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&')) + '"'
-      : 'disabled aria-label="' + labels[side] + '"';
-    return '<button type="button" class="modal-step" ' + attrs + '>';
+    return stepHtml(target && { id: target[1], url: unescape(target[2]), name: unescape(target[3]) }, side, locale);
   });
 }
 

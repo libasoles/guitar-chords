@@ -59,6 +59,7 @@ function publishedPieces() {
 const collection = createScoreCollection({
   filesFolder: FOLDER, marks: 'aguado', idPrefix: 'aguado-score-', scorePrefix: SCORE_PREFIX, publishedPieces, pieceName,
   bodyDir: path.join(ROOT, 'src', 'site', 'articles', FOLDER), placeholder: '%%PIECES%%',
+  collectionKey: 'articulo-partituras-aguado', composer: AUTHOR,
 });
 
 module.exports = { ...collection, PIECES, AUTHOR };

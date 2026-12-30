@@ -36,7 +36,9 @@ const TRANSLATED_COLLECTIONS = {
 
 const ARTICLE_KEYS = new Set(Object.values(COLLECTIONS).flat());
 
+/* Una pagina de pieza (clave `<coleccion>/<pieza>`, slugs.js registerPiecePage) existe donde existe su coleccion. */
 function isTranslated(key, locale) {
+  key = key.split('/')[0];
   if (!ARTICLE_KEYS.has(key)) return true;
   const translated = TRANSLATED_COLLECTIONS[locale];
   if (!translated) return true;
