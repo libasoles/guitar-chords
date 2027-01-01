@@ -7,9 +7,9 @@
   var svg = wheel.svg;
   var lang = (document.documentElement.lang || '').slice(0, 2);
   var text = {
-    es: { pin: 'Pinear ', unpin: 'Despinear ', move: 'Reordenar ', list: 'Escalas pineadas' },
-    pt: { pin: 'Fixar ', unpin: 'Desafixar ', move: 'Reordenar ', list: 'Escalas fixadas' },
-    en: { pin: 'Pin ', unpin: 'Unpin ', move: 'Reorder ', list: 'Pinned scales' }
+    es: { pin: 'Pinear ', unpin: 'Despinear ', move: 'Reordenar ', list: 'Escalas pineadas', few: 'Elegí al menos dos escalas para compararlas', diff: 'Comparar con la primera escala' },
+    pt: { pin: 'Fixar ', unpin: 'Desafixar ', move: 'Reordenar ', list: 'Escalas fixadas', few: 'Escolha pelo menos duas escalas para compará-las', diff: 'Comparar com a primeira escala' },
+    en: { pin: 'Pin ', unpin: 'Unpin ', move: 'Reorder ', list: 'Pinned scales', few: 'Choose at least two scales to compare them', diff: 'Compare with the first scale' }
   }[lang];
   var letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
   var STORAGE_KEY = 'fifthsExperimentPins';
@@ -47,13 +47,15 @@
     var start = letters.indexOf(notes[0][0]);
     if (start === 6) start = -1;
     notes.concat(notes[0]).forEach(function (note, i) {
+      var group = svg('g', { class: 'fifths-scale-step', 'data-pc': wheel.pc(note) });
+      el.appendChild(group);
       var x = 130 + i * 36;
       var cy = 59 - (start + i) * 4;
       // Ledger lines: C4 and below, A5 and above.
       for (var low = 59; low <= cy; low += 8) el.appendChild(svg('line', { x1: x - 9, x2: x + 9, y1: low, y2: low, stroke: 'currentColor', 'stroke-width': 0.8 }));
       for (var high = 11; high >= cy; high -= 8) el.appendChild(svg('line', { x1: x - 9, x2: x + 9, y1: high, y2: high, stroke: 'currentColor', 'stroke-width': 0.8 }));
-      el.appendChild(svg('ellipse', { cx: x, cy: cy, rx: 5.2, ry: 3.7, transform: 'rotate(-20 ' + x + ' ' + cy + ')', class: 'fifths-scale-note' }));
-      el.appendChild(svg('text', { x: x, y: 83, 'font-size': 13, 'text-anchor': 'middle', class: 'fifths-scale-name' }, wheel.name(note)));
+      group.appendChild(svg('ellipse', { cx: x, cy: cy, rx: 5.2, ry: 3.7, transform: 'rotate(-20 ' + x + ' ' + cy + ')', class: 'fifths-scale-note' }));
+      group.appendChild(svg('text', { x: x, y: 83, 'font-size': 13, 'text-anchor': 'middle', class: 'fifths-scale-name' }, wheel.name(note)));
     });
     return el;
   }
@@ -65,6 +67,44 @@
   tool.insertBefore(list, tool.firstChild);
   // The wheel releases its selected region on any outside click; working with the rows is not one.
   list.addEventListener('click', function (event) { event.stopPropagation(); });
+
+  // DIFF, at the right end of the title line: the first row is the reference, and in the others the
+  // notes that do not sound in its scale are colored. Notes are compared by pitch, so F♯ and G♭
+  // count as the same one. With a single row it is disabled with aria-disabled, not with the
+  // attribute, so that its tooltip still shows on hover and focus.
+  var heading = document.querySelector('h1');
+  var header = document.createElement('div');
+  header.className = 'fifths-heading';
+  heading.replaceWith(header);
+  var diffButton = document.createElement('button');
+  diffButton.type = 'button';
+  diffButton.className = 'fifths-diff tooltip';
+  diffButton.textContent = 'DIFF';
+  diffButton.setAttribute('aria-label', 'DIFF'); // or the tooltip's text would join the name
+  header.append(heading, diffButton);
+  var diffing = false;
+  function updateDiff() {
+    var rows = Array.from(list.children);
+    var enough = rows.length > 1;
+    if (!enough) diffing = false;
+    diffButton.hidden = !rows.length;
+    diffButton.setAttribute('aria-disabled', String(!enough));
+    diffButton.setAttribute('aria-pressed', String(diffing));
+    diffButton.setAttribute('data-tooltip', enough ? text.diff : text.few);
+    diffButton.setAttribute('aria-description', enough ? text.diff : text.few);
+    var reference = rows.length ? wheel.scale(Number(rows[0].dataset.key)).map(wheel.pc) : [];
+    rows.forEach(function (row) {
+      row.querySelectorAll('.fifths-scale-step').forEach(function (step) {
+        step.classList.toggle('is-different', diffing && reference.indexOf(Number(step.dataset.pc)) === -1);
+      });
+    });
+  }
+  diffButton.addEventListener('click', function (event) {
+    event.stopPropagation(); // keep the wheel's selected region
+    if (list.children.length < 2) return;
+    diffing = !diffing;
+    updateDiff();
+  });
 
   function rowFor(index) { return list.querySelector('[data-key="' + index + '"]'); }
   function save() {
@@ -84,6 +124,7 @@
     var other = down ? row.nextElementSibling : row.previousElementSibling;
     if (!other) return false;
     if (down) list.insertBefore(other, row); else list.insertBefore(other, row.nextElementSibling);
+    updateDiff();
     return true;
   }
   function makeDraggable(row, handle) {
@@ -161,10 +202,12 @@
     var row = rowFor(index);
     if (row) row.remove(); else addRow(index);
     refresh(index);
+    updateDiff();
     save();
   }
 
   load().forEach(function (index) { if (!rowFor(index)) addRow(index); });
+  updateDiff();
   // The whole staff is the button, so it stays easy to hit on a phone; the pin is its sign. The
   // staves move a little outward to keep the pins clear of the ring when its keys are lifted.
   staves.forEach(function (staff, index) {

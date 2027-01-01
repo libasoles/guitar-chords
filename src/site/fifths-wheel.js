@@ -320,7 +320,7 @@
   restore();
   // For pages that build on the wheel (fifths-experiment.js).
   window.fifthsWheel = {
-    svg: svg, scale: scale, signature: signature, name: name,
+    svg: svg, scale: scale, signature: signature, name: name, pc: pc,
     keyLabel: function (index) { return buttons.find(function (b) { return b.index === index && !b.minor; }).el.getAttribute('aria-label'); }
   };
 })();
