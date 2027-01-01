@@ -880,6 +880,7 @@ function renderCirclePage(template, strings, locale, page) {
     .split("%%hreflangLinks%%")
     .join(hreflangLinks(function (loc) { return SITE_BASE_URL + v7PageHref(loc, page.slug); }, localesFor(page.slug)));
   html = html.split("%%ogImage%%").join(ogImage);
+  html = html.split("%%FIFTHS_EXTENSION_CTA%%").join(fifthsExtensionCta(strings));
   html = html.split("%%EXTENSION_CTA_BUTTON%%").join(ctaButton(strings));
   html = html
     .split("%%MANIFEST_HREF%%")
