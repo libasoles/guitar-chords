@@ -88,7 +88,10 @@
   // Hovering or focusing a key selects it, and leaving it keeps that selection. Clicking pins its
   // region; while one is pinned, pointer and focus movement change nothing and only a click
   // releases it (see click()).
-  function restore() { show(selected.index, selected.minor); }
+  function restore() {
+    show(selected.index, selected.minor);
+    host.dispatchEvent(new CustomEvent('fifths-select'));
+  }
   function preview(index, minor) {
     if (pinned) return;
     selected = { index: index, minor: minor };
@@ -321,6 +324,9 @@
   // For pages that build on the wheel (fifths-pins.js).
   window.fifthsWheel = {
     svg: svg, scale: scale, signature: signature, name: name, pc: pc,
+    // The active key's index; a minor key shares it, and its notes, with its relative major.
+    // #fifths-wheel fires 'fifths-select' whenever it may have changed.
+    selectedIndex: function () { return selected.index; },
     keyLabel: function (index) { return buttons.find(function (b) { return b.index === index && !b.minor; }).el.getAttribute('aria-label'); }
   };
 })();

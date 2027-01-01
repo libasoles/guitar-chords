@@ -7,9 +7,9 @@
   var svg = wheel.svg;
   var lang = (document.documentElement.lang || '').slice(0, 2);
   var text = {
-    es: { pin: 'Pinear ', unpin: 'Despinear ', move: 'Reordenar ', list: 'Escalas pineadas', few: 'Elegí al menos dos escalas para compararlas', diff: 'Comparar con la primera escala' },
-    pt: { pin: 'Fixar ', unpin: 'Desafixar ', move: 'Reordenar ', list: 'Escalas fixadas', few: 'Escolha pelo menos duas escalas para compará-las', diff: 'Comparar com a primeira escala' },
-    en: { pin: 'Pin ', unpin: 'Unpin ', move: 'Reorder ', list: 'Pinned scales', few: 'Choose at least two scales to compare them', diff: 'Compare with the first scale' }
+    es: { pin: 'Pinear ', unpin: 'Despinear ', move: 'Reordenar ', list: 'Escalas pineadas', diff: 'Comparar con la tonalidad activa del círculo' },
+    pt: { pin: 'Fixar ', unpin: 'Desafixar ', move: 'Reordenar ', list: 'Escalas fixadas', diff: 'Comparar com a tonalidade ativa do círculo' },
+    en: { pin: 'Pin ', unpin: 'Unpin ', move: 'Reorder ', list: 'Pinned scales', diff: 'Compare with the active key of the circle' }
   }[lang];
   var letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
   var STORAGE_KEY = 'fifthsPins';
@@ -68,11 +68,9 @@
   // The wheel releases its selected region on any outside click; working with the rows is not one.
   list.addEventListener('click', function (event) { event.stopPropagation(); });
 
-  // DIFF, at the right end of the title line: the first row is the reference, and in the others the
-  // notes that do not sound in its scale are colored. Notes are compared by pitch, so F♯ and G♭
-  // count as the same one. With a single row it is disabled with aria-disabled, not with the
-  // attribute, so that its tooltip still shows on hover and focus. It turns on by itself when the
-  // second row arrives; turned off by hand, it stays off while there are rows to compare.
+  // DIFF, at the right end of the title line: in every row, the notes that do not sound in the key
+  // active on the wheel (hovered, focused or fixed by a click) are colored. Notes are compared by
+  // pitch, so F♯ and G♭ count as the same one. It starts on, and shows only while there are rows.
   var diffButton = document.createElement('button');
   diffButton.type = 'button';
   diffButton.setAttribute('role', 'switch');
@@ -85,28 +83,21 @@
   toggleIcon.append(knob, svg('rect', { width: 22, height: 14, x: 1, y: 5, rx: 7 }));
   diffButton.appendChild(toggleIcon);
   document.querySelector('.fifths-heading').appendChild(diffButton);
-  var diffing = false;
-  var comparable = false;
+  diffButton.setAttribute('data-tooltip', text.diff);
+  diffButton.setAttribute('aria-description', text.diff);
+  var diffing = true;
   function updateDiff() {
-    var rows = Array.from(list.children);
-    var enough = rows.length > 1;
-    if (enough !== comparable) diffing = comparable = enough;
-    diffButton.hidden = !rows.length;
-    diffButton.setAttribute('aria-disabled', String(!enough));
+    diffButton.hidden = !list.children.length;
     diffButton.setAttribute('aria-checked', String(diffing));
     knob.setAttribute('cx', diffing ? 16 : 8);
-    diffButton.setAttribute('data-tooltip', enough ? text.diff : text.few);
-    diffButton.setAttribute('aria-description', enough ? text.diff : text.few);
-    var reference = rows.length ? wheel.scale(Number(rows[0].dataset.key)).map(wheel.pc) : [];
-    rows.forEach(function (row) {
-      row.querySelectorAll('.fifths-scale-step').forEach(function (step) {
-        step.classList.toggle('is-different', diffing && reference.indexOf(Number(step.dataset.pc)) === -1);
-      });
+    var active = wheel.scale(wheel.selectedIndex()).map(wheel.pc);
+    list.querySelectorAll('.fifths-scale-step').forEach(function (step) {
+      step.classList.toggle('is-different', diffing && active.indexOf(Number(step.dataset.pc)) === -1);
     });
   }
+  document.getElementById('fifths-wheel').addEventListener('fifths-select', updateDiff);
   diffButton.addEventListener('click', function (event) {
     event.stopPropagation(); // keep the wheel's selected region
-    if (list.children.length < 2) return;
     diffing = !diffing;
     updateDiff();
   });
@@ -129,7 +120,6 @@
     var other = down ? row.nextElementSibling : row.previousElementSibling;
     if (!other) return false;
     if (down) list.insertBefore(other, row); else list.insertBefore(other, row.nextElementSibling);
-    updateDiff();
     return true;
   }
   function makeDraggable(row, handle) {

@@ -28,7 +28,6 @@
 .fifths-diff[hidden] { display: none; }
 .fifths-diff-toggle { width: 30px; height: 30px; }
 .fifths-diff:focus-visible { outline: 2px solid var(--blue-france); outline-offset: 3px; }
-.fifths-diff[aria-disabled="true"] { color: #9a9489; cursor: default; }
 .fifths-diff[aria-checked="true"] .fifths-diff-toggle { color: var(--blue-france); }
 /* The switch sits at the page's right edge: its tooltip opens toward the left, its arrow under the toggle. */
 .fifths-diff.tooltip::before { right: 13px; left: auto; transform: rotate(45deg); }
