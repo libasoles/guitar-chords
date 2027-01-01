@@ -108,11 +108,11 @@
       var bar = narrow ? 82 : 140;
       var dx = (w - bar - (narrow ? 4 : 16)) / count;
       var body = M.staff(1, w - 1, y) + text(cx, 22, scale.name, { size: narrow ? 14 : 16, bold: true }) + stack(scale.chord, cx, y, function (n) { return ROLE_COLORS[n.role || 'chord']; }) +
-        line(bar, y, bar, y - 4 * S) + scale.notes.map(function (n, i) {
+        M.staffMark('chord', cx, y, w - 2) + line(bar, y, bar, y - 4 * S) + scale.notes.map(function (n, i) {
           var x = bar + dx * (i + 0.5) + 2;
           var color = ROLE_COLORS[n.role];
-          return '<g class="hf-chord' + (opts.selected === i ? ' is-selected' : '') + '"' + button(opts, 'data-note="' + i + '"', noteName(n, opts.solfege) + ', ' + n.label) + '>' +
-            hit(x - dx / 2 + 1, 4, dx - 2, 150) + M.head(n, x, y, color, 'black') + text(x, 148, shown(n), { size: narrow ? 13 : 16, fill: color, bold: true }) + '</g>';
+          return '<g class="hf-chord"' + button(opts, 'data-note="' + i + '"', noteName(n, opts.solfege) + ', ' + n.label) + '>' +
+            hit(x - dx / 2 + 1, 4, dx - 2, 150) + M.head(n, x, y, color, 'black') + text(x, 148, shown(n), { size: narrow ? 13 : 16, fill: color, bold: true }) + M.staffMark(i, x, y, w - 2) + '</g>';
         }).join('');
       return svg(w, 160, opts.label, body, { cls: cls, group: opts.interactive });
     });
@@ -129,7 +129,7 @@
       return '<g class="hf-chord"' + button(opts, 'data-clash="' + i + '"', t.names[i]) + '>' + hit(left + 1, 1, 166, 138) + M.staff(left + 4, left + 164, y) +
         text(left + 84, 20, t.names[i], { size: 13.5, bold: true }) +
         stack(notes, x, y, function (n, k) { return k === 4 ? color : k === 1 ? INK : ROLE_COLORS.chord; }) +
-        text(left + 84, 128, t.notes[i], { size: 12, fill: color, bold: true }) + '</g>';
+        text(left + 84, 128, t.notes[i], { size: 12, fill: color, bold: true }) + M.staffMark(i, x, y, left + 164) + '</g>';
     }).join('');
     return svg(340, 140, opts.label, body, { group: opts.interactive });
   }
@@ -144,10 +144,10 @@
       var y = 46 + r * 30;
       var before = r ? BRIGHTNESS[r - 1].notes : row.notes;
       var lowered = row.notes.filter(function (n) { return before.indexOf(n) === -1; })[0];
-      return '<g class="hf-chord' + (opts.selected === r ? ' is-selected' : '') + '"' + button(opts, 'data-mode="' + r + '"', t.modes[row.mode]) + '>' + hit(0, y - 14, 340, 28) +
+      return '<g class="hf-chord"' + button(opts, 'data-mode="' + r + '"', t.modes[row.mode]) + '>' + hit(0, y - 14, 340, 28) +
         text(6, y + 5, t.modes[row.mode], { size: 13.5, anchor: 'start', bold: true }) + line(x0, y, x0 + 11 * dx, y, '#ddd7c9') +
         (lowered === undefined ? '' : '<circle cx="' + (x0 + (lowered + 1) * dx) + '" cy="' + y + '" r="6.5" fill="#fff" stroke="' + ROLE_COLORS.avoid + '" stroke-dasharray="2.5 2"/>') +
-        row.notes.map(function (n) { return '<circle cx="' + (x0 + n * dx) + '" cy="' + y + '" r="7.5" fill="' + (n === lowered ? ROLE_COLORS.avoid : ROLE_COLORS.chord) + '"/>'; }).join('') + '</g>';
+        row.notes.map(function (n) { return '<circle cx="' + (x0 + n * dx) + '" cy="' + y + '" r="7.5" fill="' + (n === lowered ? ROLE_COLORS.avoid : ROLE_COLORS.chord) + '"/>' + M.mark(r + '-' + n, x0 + n * dx, y - 13, y + 13, 338); }).join('') + '</g>';
     }).join('');
     return svg(340, 246, opts.label, body, { group: opts.interactive });
   }
@@ -157,8 +157,7 @@
     var xs = [78, 180, 288];
     var body = M.staff(1, 339, y) + CADENCE.map(function (chord, i) {
       var on = guides(chord);
-      return (opts.selected === i ? '<rect x="' + (xs[i] - 42) + '" y="2" width="84" height="164" rx="6" fill="#f6efdd"/>' : '') +
-        text(xs[i], 20, chord.name, { size: 15, bold: true }) + text(xs[i], 38, chord.roman, { size: 12, fill: SOFT }) +
+      return M.staffMark(i, xs[i], y, 338) + text(xs[i], 20, chord.name, { size: 15, bold: true }) + text(xs[i], 38, chord.roman, { size: 12, fill: SOFT }) +
         stack(chord.notes, xs[i], y, function (n) { return on.indexOf(n) === -1 ? '#a39c8c' : ROLE_COLORS.avoid; }) +
         text(xs[i], 140, t.scales[i], { size: 12.5, bold: true }) +
         text(xs[i], 158, on.map(function (n) { return noteName(n, opts.solfege); }).join(' · '), { size: 12.5, fill: ROLE_COLORS.avoid, bold: true });
@@ -226,28 +225,26 @@
 
     /* Figura con una escala sobre su acorde: clic en una nota la toca sobre el acorde, y el boton recorre la escala. */
     function scaleFigure(el, current, label, idle, ending) {
-      var selected = null;
+      function select(i) { detail(el, i === null ? idle() : noteDetail(current(), i, T)); }
       function render() {
-        var scale = current();
-        draw(el, drawScale(scale, { label: label(), selected: selected, interactive: true, solfege: T.solfege }));
-        detail(el, selected === null ? idle() : noteDetail(scale, selected, T));
+        draw(el, drawScale(current(), { label: label(), interactive: true, solfege: T.solfege }));
+        select(null);
       }
-      function select(i) { selected = i; render(); }
       ui.onPick(el, 'note', function (i) {
         var scale = current();
-        ui.play([{ at: 0, notes: low(scale.chord) }, { at: 0.35, notes: [scale.notes[i]] }]);
+        ui.play([{ at: 0, notes: low(scale.chord), mark: 'chord' }, { at: 0.35, notes: [scale.notes[i]], mark: i }], null, null, null, el);
         select(i);
       });
       ui.onPlay($(el, '.hf-play'), function (button) {
         var scale = current();
         var count = scale.notes.length;
         var end = 0.5 + count * 0.42;
-        var events = [{ at: 0, notes: low(scale.chord), until: end }];
+        var events = [{ at: 0, notes: low(scale.chord), until: end, mark: 'chord' }];
         scale.notes.forEach(function (n, i) { events.push({ at: 0.5 + i * 0.42, notes: [n], step: i, until: 0.5 + (i + 1) * 0.42 }); });
         events.push({ at: end, notes: ending ? ending(scale) : low(scale.chord).concat({ midi: scale.notes[0].midi + 12 }), step: null });
         ui.play(events, button, select, function () { select(null); });
       });
-      return { reset: function () { ui.stop(); select(null); }, render: render };
+      return { reset: function () { ui.stop(); render(); }, render: render };
     }
 
     // Modos
@@ -277,7 +274,7 @@
     ui.all(figure('stack'), '.hf-play').forEach(function (button, i) {
       var scale = H.scaleNotes('C', 4, 'major', 8);
       ui.onPlay(button, function () {
-        ui.play((i ? scale : tower().chord).map(function (n, k) { return { at: k * (i ? 0.35 : 0.22), notes: [n] }; }), button);
+        ui.play((i ? scale : tower().chord).map(function (n, k) { return { at: k * (i ? 0.35 : 0.22), notes: [n], mark: !i ? 'chord' : k < 7 ? k : null }; }), button);
       });
     });
 
@@ -285,27 +282,24 @@
     (function () {
       var el = figure('clash');
       draw(el, drawClash(T.clash, { label: T.clash.label, interactive: true }));
-      ui.onPick(el, 'clash', function (i) { ui.play([{ at: 0, notes: CLASH[i].slice(0, 4) }, { at: 0.6, notes: [CLASH[i][4]] }]); });
+      ui.onPick(el, 'clash', function (i) { ui.play([{ at: 0, notes: CLASH[i].slice(0, 4), mark: i }, { at: 0.6, notes: [CLASH[i][4]] }], null, null, null, el); });
     })();
 
     // Brillo de los modos
     (function () {
       var el = figure('brightness');
-      var render = function (selected) { draw(el, drawBrightness(T, { label: T.brightnessLabel, interactive: true, selected: selected })); };
+      draw(el, drawBrightness(T, { label: T.brightnessLabel, interactive: true }));
       ui.onPick(el, 'mode', function (r) {
-        ui.play(BRIGHTNESS[r].notes.concat(12).map(function (n, i) { return { at: i * 0.35, notes: [{ midi: 60 + n }] }; }));
-        render(r);
+        ui.play(BRIGHTNESS[r].notes.concat(12).map(function (n, i) { return { at: i * 0.35, notes: [{ midi: 60 + n }], mark: n < 12 ? r + '-' + n : null }; }), null, null, null, el);
       });
-      render(null);
     })();
 
     // II - V - I
     (function () {
       var el = figure('cadence');
-      var render = function (selected) { draw(el, drawCadence(T.cadence, { label: T.cadence.label, selected: selected, solfege: T.solfege })); };
       ui.all(el, '.hf-play').forEach(function (button, i) {
         ui.onPlay(button, function () {
-          ui.play(ui.sequence(CADENCE.map(function (chord) { return i ? guides(chord) : chord.notes; })), button, render, function () { render(null); });
+          ui.play(ui.sequence(CADENCE.map(function (chord) { return i ? guides(chord) : chord.notes; })), button);
         });
       });
     })();

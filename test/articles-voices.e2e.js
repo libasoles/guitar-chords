@@ -18,12 +18,17 @@ run('articles-voices', async ({ base, page }) => {
   const play = panel.locator('.hf-play');
   await play.click();
   assert.equal(await play.textContent(), 'Detener');
-  await panel.locator('.is-selected').waitFor();
+  // The red line moves forward with the sound and goes away when it stops.
+  const x = () => panel.locator('.hf-playhead').getAttribute('x1').then(Number);
+  const before = await x();
+  await page.waitForFunction((from) => Number(document.querySelector('[data-panel="contrary"] .hf-playhead').getAttribute('x1')) > from + 20, before);
   await play.click();
   assert.equal(await play.textContent(), 'Escuchar');
+  assert.equal(await page.locator('.hf-playhead').count(), 0);
   await panel.locator('[data-event="1"]').focus();
   await page.keyboard.press('Enter');
-  assert.equal(await panel.locator('.is-selected').getAttribute('aria-label'), 'G: Sol Si Re Sol');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('aria-label')), 'G: Sol Si Re Sol');
+  assert.ok(await x() > before, 'the line stands on the picked chord');
 
   await page.goto(base + pagePath('articulo-escala-menor', 'es'));
   const scales = page.locator('[data-hf="minor-scales"]');

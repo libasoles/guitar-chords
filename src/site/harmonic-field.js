@@ -94,11 +94,11 @@
           var on = opts.selected === n;
           var main = chord.fn ? COLORS[chord.fn] : INK;
           var color = opts.color ? function (item) { return opts.color(chord, item); } : main;
-          return '<g class="hf-chord' + (on ? ' is-selected' : '') + '" data-chord="' + n + '"' +
+          return '<g class="hf-chord" data-chord="' + n + '"' +
             (opts.interactive ? ' role="button" tabindex="0" aria-pressed="' + on + '" aria-label="' + esc(chord.name + ', ' + chord.roman) + '"' : '') + '>' +
             '<rect class="hf-hit" x="' + (x - dx / 2 + 1) + '" y="' + (top + 4) + '" width="' + (dx - 2) + '" height="' + (rowHeight - 8) + '" rx="6" fill="transparent"/>' +
             text(x, top + 24, chord.name, { size: narrow ? 14 : 16, bold: true }) + stack(chord.notes, x, y, color) +
-            text(x, top + 160, chord[opts.romans || 'roman'], { size: narrow ? 13 : 14, fill: chord.fn ? main : SOFT, bold: true }) + '</g>';
+            text(x, top + 160, chord[opts.romans || 'roman'], { size: narrow ? 13 : 14, fill: chord.fn ? main : SOFT, bold: true }) + M.staffMark(n, x, y, w - 2) + '</g>';
         }).join('');
       }).join('');
       return svg(w, rows.length * rowHeight, opts.label, body, { cls: cls, group: opts.interactive });
@@ -125,7 +125,8 @@
       var bar = w - (narrow ? 58 : 110);
       var cx = w - (narrow ? 28 : 55);
       body += line(bar, y, bar, y - 4 * S) + stack(chord, cx, y, function (n, i) { return i === 3 ? COLORS.s : COLORS.t; });
-      return svg(w, 122, label, body, { cls: cls });
+      // Suena la triada y despues el acorde con septima, en el mismo lugar.
+      return svg(w, 122, label, body + M.staffMark(0, cx, y, w - 2) + M.staffMark(1, cx, y, w - 2), { cls: cls });
     });
   }
 
@@ -195,7 +196,7 @@
       arrow(118, noteY(from[3], y), 268, noteY(to[3], y), COLORS.d) + arrow(118, noteY(from[1], y) + 2, 268, noteY(to[1], y), COLORS.d) +
       text(193, y - 48, t.up, { size: 14, fill: COLORS.d }) + text(193, y + 22, t.down, { size: 14, fill: COLORS.d }) +
       text(90, 20, 'G7 (V)', { size: 16, bold: true }) + text(285, 20, 'C (I)', { size: 16, bold: true });
-    return svg(340, 126, label, body);
+    return svg(340, 126, label, body + M.staffMark(0, 90, y, 338) + M.staffMark(1, 285, y, 338));
   }
 
   /* Campo menor de La: en rojo las notas alteradas respecto de la menor natural. */
@@ -227,8 +228,10 @@
     var T = JSON.parse(article.textContent);
     var ui = M.controls(doc, T.stop);
     var all = ui.all, stop = ui.stop, onPlay = ui.onPlay, onChord = ui.onPick, segmented = ui.segmented;
-    /* chords: listas de notas; una sola suena al instante. */
+    /* chords: listas de notas, una tras otra. */
     var play = function (chords, button, onStep, done) { ui.play(ui.sequence(chords), button, onStep, done); };
+    /* Un acorde del dibujo, tocado con un clic. */
+    var pluck = function (el, notes, i) { ui.play([{ at: 0, notes: notes, mark: i }], null, null, null, el); };
     var $ = function (el, sel) { return el.querySelector(sel); };
     var figure = function (name) { return $(doc, '[data-hf="' + name + '"]'); };
     function draw(el, html) { $(el, '.hf-drawing').innerHTML = html; }
@@ -260,7 +263,7 @@
         $(el, 'select').value = key;
       };
       view.select = function (i) { view.selected = i; view.render(); };
-      onChord(el, 'chord', function (i) { play([view.chords()[i].notes]); view.select(i); });
+      onChord(el, 'chord', function (i) { pluck(el, view.chords()[i].notes, i); view.select(i); });
       onPlay($(el, '.hf-play'), function () {
         play(view.chords().map(function (c) { return c.notes; }), $(el, '.hf-play'), view.select);
       });
@@ -290,7 +293,7 @@
       draw(el, drawTriads(T.types, { label: T.types.label, interactive: true }));
       onChord(el, 'triad', function (i) {
         var row = TRIADS[i];
-        play([[{ midi: 60 }, { midi: 60 + row[1] }, { midi: 60 + row[1] + row[2] }]]);
+        pluck(el, [{ midi: 60 }, { midi: 60 + row[1] }, { midi: 60 + row[1] + row[2] }], i);
       });
     })();
 
@@ -331,7 +334,7 @@
         $(el, '.hf-detail').innerHTML = chordDetail(chords[selected], T);
       }
       segmented(el, function (value) { stop(); scale = value; render(); });
-      onChord(el, 'chord', function (i) { selected = i; play([field('A', scale, 4)[i].notes]); render(); });
+      onChord(el, 'chord', function (i) { selected = i; pluck(el, field('A', scale, 4)[i].notes, i); render(); });
       onPlay($(el, '.hf-play'), function () {
         play(field('A', scale, 4).map(function (c) { return c.notes; }), $(el, '.hf-play'), function (i) { selected = i; render(); });
       });

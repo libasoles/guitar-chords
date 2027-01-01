@@ -79,7 +79,7 @@
   function list(names) { return names.split(' ').map(parse); }
 
   // ----- Dibujo -----
-  /* subs: texto bajo cada evento (grado, papel de la nota). active: evento que suena. */
+  /* subs: texto bajo cada evento (grado, papel de la nota). */
   function drawPanel(id, opts) {
     var panel = PANELS[id];
     if (!panel) throw new Error('Panel desconocido: ' + id);
@@ -122,12 +122,12 @@
       var color = function (_, k) { return COLORS[(info.c || '')[k] || 'k']; };
       if (info.bar) body += M.line(startOf(i), bottom, startOf(i), y - 4 * S);
       var label = (info.name ? info.name + ': ' : '') + (info.b ? [parse(info.b)] : []).concat(notes[i]).map(function (n) { return M.noteName(n, opts.solfege); }).join(' ');
-      body += '<g class="hf-chord' + (opts.active === i ? ' is-selected' : '') + '" data-event="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + M.esc(label) + '"' : '') + '>' +
+      body += '<g class="hf-chord" data-event="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + M.esc(label) + '"' : '') + '>' +
         '<rect class="hf-hit" x="' + (startOf(i) + 0.5).toFixed(1) + '" y="2" width="' + (unit * room[i] - 1).toFixed(1) + '" height="' + (height - 4) + '" rx="5" fill="transparent"/>' +
         (info.name ? M.text(x, 20, info.name, { size: 15, bold: true }) : '') +
         (single ? M.head(notes[i][0], x, y, color(null, 0), 'black') : M.stack(notes[i], x, y, color)) +
         (info.b ? M.head(raised(info.b), x, low, COLORS.k, 'whole') : '') +
-        (opts.subs[i] ? M.text(x, bottom + 46, opts.subs[i], { size: panel.full && w < 400 ? 10.5 : 12.5, fill: M.SOFT, bold: true }) : '') + '</g>';
+        (opts.subs[i] ? M.text(x, bottom + 46, opts.subs[i], { size: panel.full && w < 400 ? 10.5 : 12.5, fill: M.SOFT, bold: true }) : '') + M.mark(i, x, y - 54, bottom + 24, w - 2) + '</g>';
     });
     // Las flechas van al final, encima de las zonas que se pueden tocar, y no reciben el clic.
     var arrows = '';
@@ -181,9 +181,9 @@
       var body = M.staff(1, w - 1, y) + notes.map(function (n, i) {
         var mark = i === 5 || i === 6 ? pattern[i - 5] : '';
         var color = mark === 'x' ? COLORS.t : mark === 'y' ? COLORS.d : COLORS.k;
-        return '<g class="hf-chord' + (opts.active === i ? ' is-selected' : '') + '" data-event="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + M.esc(M.noteName(n, opts.solfege)) + '"' : '') + '>' +
+        return '<g class="hf-chord" data-event="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + M.esc(M.noteName(n, opts.solfege)) + '"' : '') + '>' +
           '<rect class="hf-hit" x="' + (at(i) - dx / 2 + 0.5) + '" y="2" width="' + (dx - 1) + '" height="116" rx="5" fill="transparent"/>' +
-          M.head(n, at(i), y, color, 'black') + M.text(at(i), y + 44, (i + 1) + (mark ? ' ' + mark : ''), { size: 14, fill: mark ? color : M.SOFT, bold: true }) + '</g>';
+          M.head(n, at(i), y, color, 'black') + M.text(at(i), y + 44, (i + 1) + (mark ? ' ' + mark : ''), { size: 14, fill: mark ? color : M.SOFT, bold: true }) + M.staffMark(i, at(i), y, w - 2) + '</g>';
       }).join('');
       for (var i = 0; i < 7; i++) {
         var size = notes[i + 1].midi - notes[i].midi;
@@ -211,29 +211,26 @@
       var id = el.dataset.panel;
       var subs = el.dataset.subs ? el.dataset.subs.split(';') : [];
       var label = el.querySelector('svg').getAttribute('aria-label');
-      var render = function (active) {
-        el.querySelector('.hf-drawing').innerHTML = drawPanel(id, { subs: subs, label: label, active: active, interactive: true, solfege: T.solfege });
-      };
-      ui.onPlay(el.querySelector('.hf-play'), function (button) { ui.play(timeline(id), button, render, function () { render(null); }); });
-      ui.onPick(el, 'event', function (i) { ui.play([{ at: 0, notes: eventNotes(PANELS[id].events[i]) }]); render(i); });
-      render(null);
+      el.querySelector('.hf-drawing').innerHTML = drawPanel(id, { subs: subs, label: label, interactive: true, solfege: T.solfege });
+      ui.onPlay(el.querySelector('.hf-play'), function (button) { ui.play(timeline(id), button); });
+      ui.onPick(el, 'event', function (i) { ui.play([{ at: 0, notes: eventNotes(PANELS[id].events[i]), mark: i }], null, null, null, el); });
     });
 
     var el = doc.querySelector('[data-hf="minor-scales"]');
     if (!el) return;
     var tonic = 'A';
     var kind = 0;
-    var render = function (active) {
-      el.querySelector('.hf-drawing').innerHTML = drawMinorScale(tonic, kind, { label: minorLabel(tonic, kind, T), active: active, interactive: true, solfege: T.solfege });
+    var render = function () {
+      el.querySelector('.hf-drawing').innerHTML = drawMinorScale(tonic, kind, { label: minorLabel(tonic, kind, T), interactive: true, solfege: T.solfege });
       el.querySelector('.hf-detail').innerHTML = minorDetail(tonic, kind, T);
     };
-    el.querySelector('select').addEventListener('change', function (event) { ui.stop(); tonic = event.target.value; render(null); });
-    ui.segmented(el, function (value) { ui.stop(); kind = Number(value); render(null); });
-    ui.onPick(el, 'event', function (i) { ui.play([{ at: 0, notes: [minorNotes(tonic, kind)[i]] }]); render(i); });
+    el.querySelector('select').addEventListener('change', function (event) { ui.stop(); tonic = event.target.value; render(); });
+    ui.segmented(el, function (value) { ui.stop(); kind = Number(value); render(); });
+    ui.onPick(el, 'event', function (i) { ui.play([{ at: 0, notes: [minorNotes(tonic, kind)[i]], mark: i }], null, null, null, el); });
     ui.onPlay(el.querySelector('.hf-play'), function (button) {
-      ui.play(minorNotes(tonic, kind).map(function (n, i) { return { at: i * 0.42, notes: [n], step: i, until: i < 7 ? (i + 1) * 0.42 : undefined }; }), button, render, function () { render(null); });
+      ui.play(minorNotes(tonic, kind).map(function (n, i) { return { at: i * 0.42, notes: [n], step: i, until: i < 7 ? (i + 1) * 0.42 : undefined }; }), button);
     });
-    render(null);
+    render();
   }
 
   return {

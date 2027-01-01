@@ -27,6 +27,10 @@ run('articles-harmonic-field', async ({ base, page }) => {
   // Mouse and keyboard select a chord; focus survives the redraw.
   await chord('sevenths', 4).click();
   assert.match(await figure('sevenths').locator('.hf-detail').textContent(), /^F7 · V7 · dominante/);
+  // While it sounds, the red line is the only mark: no background, not even under the pointer.
+  await figure('sevenths').locator('.hf-playhead').waitFor({ state: 'attached' });
+  const fill = await chord('sevenths', 4).locator('.hf-hit').evaluate((el) => getComputedStyle(el).fill);
+  assert.ok(['transparent', 'rgba(0, 0, 0, 0)'].includes(fill), fill);
   await chord('triads', 1).focus();
   await page.keyboard.press('Enter');
   assert.match(await figure('triads').locator('.hf-detail').textContent(), /^Cm · IIm · subdominanteDo \(1\) · Mi♭ \(♭3\) · Sol \(5\)/);

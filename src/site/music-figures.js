@@ -104,6 +104,13 @@
       (opts.cls ? ' class="' + opts.cls + '"' : '') + ' font-family="' + FONT + '" role="' + (opts.group ? 'group' : 'img') + '" aria-label="' + esc(label) + '">' + body + '</svg>';
   }
 
+  /* Lugar por donde pasa la linea roja al sonar el evento `id` (ver playhead). end: donde termina su renglon. */
+  function mark(id, x, y1, y2, end) {
+    return '<g data-mark="' + id + '" data-at="' + [r(x), r(y1), r(y2), r(end)].join(' ') + '"/>';
+  }
+  /* La marca de un pentagrama cuya linea inferior es y. */
+  function staffMark(id, x, y, end) { return mark(id, x, y - 56, y + 24, end); }
+
   /* Dos versiones de la misma figura: la ancha y la de telefono. CSS muestra una (13-harmonic-field.css). */
   function responsive(draw) { return draw(false, 'hf-wide') + draw(true, 'hf-narrow'); }
 
@@ -147,15 +154,59 @@
       old.gain.gain.cancelScheduledValues(audio.currentTime);
       old.gain.gain.setTargetAtTime(0, audio.currentTime, 0.03);
       old.nodes.forEach(function (node) { node.stop(audio.currentTime + 0.2); });
+      if (old.bar) old.bar.remove();
       if (old.button) setButton(old.button, false);
       if (old.done) old.done();
     }
     function setButton(button, on) {
       button.innerHTML = (on ? ICONS.stop : ICONS.play) + '<span>' + esc(on ? stopLabel : button.dataset.label) + '</span>';
     }
-    /* events: [{ at (segundos), notes: [{ midi }], until (segundos, opcional), step (opcional) }]. onStep(step) se llama
-       cuando empieza cada evento que lo trae; done al terminar o detener. */
-    function play(events, button, onStep, done) {
+    /* Linea roja que acompana al sonido: va de la marca de cada evento a la del siguiente. Una marca null es el final
+       del renglon; si la siguiente esta en otro renglon, termina el actual y salta. `through`: al llegar a la ultima
+       marca sigue hasta el final (un recorrido completo); si no, se queda en ella mientras suena. Se busca el SVG
+       visible en cada cuadro porque la figura se puede redibujar o cambiar de version. */
+    function playhead(mine, figure, events, start, through) {
+      var stops = events.map(function (event) { return { at: event.at, mark: event.mark !== undefined ? event.mark : event.step }; })
+        .filter(function (stop) { return stop.mark !== undefined; });
+      var ids = stops.map(function (stop) { return stop.mark; }).filter(function (id, i, list) { return list.indexOf(id) === i; });
+      if (!stops.length) return;
+      if (through && ids.length > 1 && stops[stops.length - 1].mark !== null) {
+        stops.push({ at: 2 * stops[stops.length - 1].at - stops[stops.length - 2].at, mark: null });
+      }
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var bar = doc.createElementNS('http://www.w3.org/2000/svg', 'line');
+      bar.setAttribute('class', 'hf-playhead');
+      mine.bar = bar;
+      function place(svgEl, id) {
+        var el = id === null ? null : svgEl.querySelector('[data-mark="' + id + '"]');
+        return el && el.dataset.at.split(' ').map(Number);
+      }
+      function frame() {
+        if (playing !== mine) return;
+        window.requestAnimationFrame(frame);
+        var now = Math.max(0, audio.currentTime - start);
+        var i = stops.length - 1;
+        while (i > 0 && stops[i].at > now) i--;
+        var svgEl = all(figure, '.hf-drawing svg').filter(function (el) { return el.getClientRects().length; })[0];
+        var from = svgEl && place(svgEl, stops[i].mark);
+        if (!from) { bar.remove(); return; }
+        var x = from[0];
+        var next = stops[i + 1];
+        if (next && !still) {
+          var to = place(svgEl, next.mark);
+          var target = to && to[1] === from[1] && to[0] >= x ? to[0] : from[3];
+          x += (target - x) * Math.min(1, Math.max(0, (now - stops[i].at) / (next.at - stops[i].at)));
+        }
+        bar.setAttribute('x1', x); bar.setAttribute('x2', x);
+        bar.setAttribute('y1', from[1]); bar.setAttribute('y2', from[2]);
+        if (bar.parentNode !== svgEl) svgEl.appendChild(bar);
+      }
+      frame();
+    }
+    /* events: [{ at (segundos), notes: [{ midi }], until (segundos, opcional), step, mark (opcionales) }]. onStep(step) se
+       llama cuando empieza cada evento que lo trae; done al terminar o detener. La linea roja sigue `mark` (o `step`)
+       en la figura del boton o, si suena por un clic en el dibujo, en `figure`. */
+    function play(events, button, onStep, done, figure) {
       stop();
       var Context = window.AudioContext || window.webkitAudioContext;
       if (!Context) return;
@@ -187,6 +238,7 @@
       });
       mine.timers.push(setTimeout(function () { if (playing === mine) stop(); }, last * 1000 + 2300));
       if (button) setButton(button, true);
+      if (button || figure) playhead(mine, figure || button.closest('.hf-figure'), events, start, !!button);
     }
     /* Un acorde tras otro; cada uno se apaga al llegar el siguiente. */
     function sequence(chords) {
@@ -212,7 +264,7 @@
           event.preventDefault();
         }
         var index = Number(target.dataset[attr]);
-        var focused = doc.activeElement === target;
+        var focused = event.type === 'keydown';
         act(index);
         if (!focused) return;
         all(el, '[data-' + attr + '="' + index + '"]').forEach(function (g) { if (g.getClientRects().length) g.focus(); });
@@ -238,6 +290,6 @@
   return {
     PITCH: PITCH, COLORS: COLORS, INK: INK, SOFT: SOFT, S: S, WHOLE: WIDTHS.whole * S / 250,
     note: note, noteName: noteName, esc: esc, text: text, line: line, arrow: arrow, staff: staff, noteY: noteY, head: head, stack: stack,
-    svg: svg, responsive: responsive, controls: controls,
+    mark: mark, staffMark: staffMark, svg: svg, responsive: responsive, controls: controls,
   };
 });

@@ -21,8 +21,13 @@
 [data-hf="tritone"] .hf-drawing { max-width: 30rem; }
 
 .hf-chord[role="button"] { cursor: pointer; outline: none; }
-.hf-chord.is-selected .hf-hit { fill: #f6efdd; }
-.hf-chord[role="button"]:hover .hf-hit { fill: #f3eee3; }
+/* Moves with the sound (playhead in music-figures.js). */
+.hf-playhead { stroke: #e0301e; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+@media (hover: hover) {
+  .hf-chord[role="button"]:hover .hf-hit { fill: #f3eee3; }
+}
+/* While it sounds, the red line is the only mark. */
+.hf-drawing:has(.hf-playhead) .hf-chord .hf-hit { fill: transparent; }
 .hf-chord[role="button"]:focus-visible .hf-hit { stroke: var(--accent); stroke-width: 2; }
 
 .hf-controls {

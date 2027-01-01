@@ -36,12 +36,12 @@ run('articles-chord-scales', async ({ base, page }) => {
   const play = figure('dominants').locator('.hf-play');
   await play.click();
   assert.equal(await play.textContent(), 'Detener');
-  await page.waitForFunction(() => document.querySelector('[data-hf="dominants"] .is-selected'));
+  await page.waitForFunction(() => document.querySelector('[data-hf="dominants"] .hf-playhead'));
   await play.click();
   assert.equal(await play.textContent(), 'Escuchar');
   assert.match(await detail('dominants'), /^G7 · Alterada/);
 
   await figure('brightness').locator('[data-mode="2"]').click();
-  assert.equal(await figure('brightness').locator('.is-selected').getAttribute('data-mode'), '2');
+  await figure('brightness').locator('.hf-playhead').waitFor({ state: 'attached' });
   await figure('clash').locator('[data-clash="0"]').click();
 });
