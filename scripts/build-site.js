@@ -63,6 +63,7 @@ const articleBarrios = require("./lib/article-barrios");
 const articleFavorites = require("./lib/article-favorites");
 const articleGiuliani = require("./lib/article-giuliani");
 const articleGiulianiArpegios = require("./lib/article-giuliani-arpegios");
+const articleHarmonicField = require("./lib/article-harmonic-field");
 const { renderArticleLinks } = require("./lib/article-link");
 // Score collections (scripts/lib/score-collection.js) -> prefix of their strings (<prefix>H1, <prefix>PageTitle). Each
 // piece of each one also gets its own page under the collection's URL.
@@ -494,6 +495,7 @@ const SCORE_EDITOR_SLUG = "partitura";
 const ARTICLES_SLUG = "articulos";
 const SCORES_SLUG = "partituras";
 const ARTICLE_CARCASSI_SLUG = "articulo-carcassi";
+const ARTICLE_HARMONIC_FIELD_SLUG = "articulo-campo-armonico";
 const ARTICLE_ARPEGGIOS_SLUG = "articulo-tablaturas-arpegios";
 const ARTICLE_PRELUDES_SLUG = "articulo-preludios-carcassi";
 const ARTICLE_SANTISTEBAN_SLUG = "articulo-preludios-santisteban";
@@ -568,6 +570,9 @@ function socialImage(url) {
     }
     if (url === v7CanonicalUrl(locale, ARTICLE_ARPEGGIOS_SLUG)) {
       return SITE_BASE_URL + "/assets/og-score-arpeggios.png";
+    }
+    if (url === v7CanonicalUrl(locale, ARTICLE_HARMONIC_FIELD_SLUG)) {
+      return SITE_BASE_URL + "/assets/og-score-harmonic-field.png";
     }
     if (url === v7CanonicalUrl(locale, NOTE_FINDER_SLUG)) {
       return SITE_BASE_URL + "/assets/og-note-finder-" + ogImageLocale(locale) + ".png";
@@ -1553,6 +1558,14 @@ function renderArticlesIndex(strings, locale) {
       [684, 240],
       strings.artArpeggiosH1,
       strings.artArpeggiosIntro,
+    ) +
+    articleCard(
+      ARTICLE_HARMONIC_FIELD_SLUG,
+      locale,
+      articleHarmonicField.cardImage().url,
+      articleHarmonicField.cardImage().size,
+      strings.artFieldH1,
+      strings.artFieldCardSummary,
     );
   return renderArticlePage(
     strings,
@@ -1627,6 +1640,17 @@ function renderCarcassiArticle(strings, locale) {
     articleCarcassi.renderBody(locale, strings),
     back,
   );
+}
+
+function renderHarmonicFieldArticle(strings, locale) {
+  const back = '<p class="article-back"><a href="' + pagePath(ARTICLES_SLUG, locale) + '">' +
+    escapeHtml(strings.artBackToIndex) + '</a></p>';
+  return renderArticlePage(strings, locale, ARTICLE_HARMONIC_FIELD_SLUG, {
+    title: "artFieldPageTitle",
+    meta: "artFieldMetaDescription",
+    h1: "artFieldH1",
+    lead: "artFieldLead",
+  }, articleHarmonicField.renderBody(locale, strings), back);
 }
 
 function renderArpeggiosArticle(strings, locale) {
@@ -1912,6 +1936,7 @@ function writeArticlePages(strings, locale) {
     [ARTICLES_SLUG, renderArticlesIndex],
     [SCORES_SLUG, renderScoresIndex],
     [ARTICLE_CARCASSI_SLUG, renderCarcassiArticle],
+    [ARTICLE_HARMONIC_FIELD_SLUG, renderHarmonicFieldArticle],
     [ARTICLE_PRELUDES_SLUG, renderPreludesArticle],
     [ARTICLE_SANTISTEBAN_SLUG, (strings, locale) => renderPreludesArticle(strings, locale, true)],
     [ARTICLE_WALTZES_SLUG, renderWaltzesArticle],
@@ -2242,7 +2267,7 @@ require("esbuild").buildSync({
 });
 writeVerovioBrowser(path.join(SRC_VENDOR, "verovio-toolkit-wasm.js"), VENDOR_DIST);
 // Raster score previews used by article and guide link cards.
-["carcassi", "preludes", "arpeggios"].forEach(function (name) {
+["carcassi", "preludes", "arpeggios", "harmonic-field"].forEach(function (name) {
   copyFile(
     path.join(SRC_SITE, "og-score-" + name + ".png"),
     path.join(ASSETS_DIST, "og-score-" + name + ".png"),
@@ -2287,6 +2312,10 @@ copyFile(
   ensureDir(path.join(target, "cards"));
   edition.cardSvgFiles().forEach((card) => fs.writeFileSync(path.join(target, "cards", card.name), card.content, "utf8"));
 });
+const harmonicFieldDist = path.join(ASSETS_DIST, "articles", "harmonic-field");
+ensureDir(harmonicFieldDist);
+fs.writeFileSync(path.join(harmonicFieldDist, articleHarmonicField.cardImage().name), articleHarmonicField.cardImage().content, "utf8");
+copyFile(path.join(SRC_SITE, "harmonic-field.js"), path.join(ASSETS_DIST, "harmonic-field.js"));
 const arpeggiosDist = path.join(ASSETS_DIST, "articles", "arpeggios");
 ensureDir(arpeggiosDist);
 copyFile(articleArpeggios.cardImage().src, path.join(arpeggiosDist, articleArpeggios.cardImage().name));
@@ -2754,7 +2783,10 @@ function siteMenu(strings, locale, file) {
         links
       : "";
   };
-  const articleLinks = menuLinks([[ARTICLE_CARCASSI_SLUG, strings.artCarcH1]]);
+  const articleLinks = menuLinks([
+    [ARTICLE_CARCASSI_SLUG, strings.artCarcH1],
+    [ARTICLE_HARMONIC_FIELD_SLUG, strings.artFieldH1],
+  ]);
   const scoreLinks =
     scoreGroup(strings.menuScoresCarcassi, carcassiScores) +
     scoreGroup(strings.menuScoresSor, sorScores) +
@@ -3008,7 +3040,7 @@ addSlugPages([NINTH_SLUG, DIM_SLUG, NOTE_FINDER_SLUG, SIXTHS_SLUG]);
 addSlugPages([TAB_EDITOR_SLUG], ["0.7", "0.6"]);
 addSlugPages([SCORE_EDITOR_SLUG], ["0.8", "0.7"]);
 addSlugPages([PRIVACY_SLUG], ["0.3", "0.3"]);
-addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
+addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_HARMONIC_FIELD_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
 addSlugPages(
   ALL_PICKING_PAGES.map(function (page) {
     return page.slug;

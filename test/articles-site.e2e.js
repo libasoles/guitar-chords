@@ -23,7 +23,7 @@ run('articles-site', async ({ DIST, BASE_URL }) => {
     });
   }
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');
-  ['articulos', 'partituras', 'articulo-carcassi', 'articulo-preludios-carcassi', 'articulo-preludios-santisteban', 'articulo-tablaturas-arpegios'].forEach((key) => ['es', 'en'].forEach((locale) => {
+  ['articulos', 'partituras', 'articulo-carcassi', 'articulo-preludios-carcassi', 'articulo-preludios-santisteban', 'articulo-tablaturas-arpegios', 'articulo-campo-armonico'].forEach((key) => ['es', 'en'].forEach((locale) => {
     assert.ok(sitemap.includes('<loc>' + BASE_URL + pagePath(key, locale) + '</loc>'), key + ' ' + locale);
   }));
 

@@ -79,6 +79,7 @@ test('las vistas previas usan la imagen de cada pagina y reservan la extension p
       ['articulo-preludios-carcassi', 'og-score-preludes.png'],
       ['articulo-preludios-santisteban', 'og-score-preludes.png'],
       ['articulo-tablaturas-arpegios', 'og-score-arpeggios.png'],
+      ['articulo-campo-armonico', 'og-score-harmonic-field.png'],
       ['crear-tablaturas-de-guitarra', 'og-tab-editor.png'],
       ['identificar-acordes-por-notas', `og-note-finder-${locale}.png`],
       ['circulo-de-quintas', `og-fifths-${locale}.png`],

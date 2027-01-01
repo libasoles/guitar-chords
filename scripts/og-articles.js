@@ -11,6 +11,7 @@ const { playwrightExecutablePath } = require('./lib/chrome-path');
 const SITE = path.join(__dirname, '..', 'src', 'site');
 const previews = {
   arpeggios: require('./lib/article-arpeggios').cardImage(),
+  'harmonic-field': require('./lib/article-harmonic-field').cardImage(),
   carcassi: require('./lib/article-carcassi').cardImage(),
   preludes: require('./lib/article-carcassi-preludes').cardImage(),
 };
@@ -20,7 +21,7 @@ async function run() {
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     for (const [name, preview] of Object.entries(previews)) {
-      const svg = fs.readFileSync(preview.src).toString('base64');
+      const svg = Buffer.from(preview.content || fs.readFileSync(preview.src)).toString('base64');
       await page.setContent(`<!doctype html><meta charset="utf-8"><style>
         body { margin: 0; width: 1200px; height: 630px; background: white;
           display: flex; align-items: center; justify-content: center; }

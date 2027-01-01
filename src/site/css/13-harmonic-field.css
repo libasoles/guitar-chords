@@ -1,0 +1,94 @@
+
+/* ----- Harmonic field article (src/site/harmonic-field.js) ----- */
+
+.hf-figure { margin: 1.2rem 0; }
+.hf-drawing {
+  padding: 0.6rem;
+  border: 1px solid var(--rule);
+  background: #fff;
+}
+.hf-drawing svg { display: block; width: 100%; height: auto; }
+/* Each staff has a wide drawing and a phone one (two rows of chords); .article-page is the size container. */
+.hf-drawing .hf-narrow { display: none; }
+@container (max-width: 34rem) {
+  .hf-drawing .hf-narrow { display: block; }
+  .hf-drawing .hf-wide { display: none; }
+}
+[data-hf="types"] .hf-drawing,
+[data-hf="tritone"] .hf-drawing { max-width: 30rem; }
+
+.hf-chord[role="button"] { cursor: pointer; outline: none; }
+.hf-chord.is-selected .hf-hit { fill: #f6efdd; }
+.hf-chord[role="button"]:hover .hf-hit { fill: #f3eee3; }
+.hf-chord[role="button"]:focus-visible .hf-hit { stroke: var(--accent); stroke-width: 2; }
+
+.hf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+.hf-controls button,
+.hf-controls select {
+  min-height: 2.4rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.hf-controls button:hover,
+.hf-controls select:hover { border-color: var(--accent-brand); }
+.hf-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hf-segmented { display: flex; }
+.hf-segmented button { border-radius: 0; margin-left: -1px; padding-inline: 0.7rem; }
+.hf-segmented button:first-child { border-radius: 4px 0 0 4px; margin-left: 0; }
+.hf-segmented button:last-child { border-radius: 0 4px 4px 0; }
+.hf-segmented button[aria-pressed="true"] { background: var(--brand-blue-dark); color: #fff; }
+/* Play keeps its slot at the right edge and its width while it reads "stop". */
+.hf-play { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 7.5rem; }
+.hf-figure:not([data-hf="functions"]) .hf-play { margin-left: auto; }
+[data-hf="tritone"] .hf-controls { max-width: 30rem; }
+.hf-play svg { width: 1rem; height: 1rem; flex: none; }
+@container (max-width: 34rem) {
+  .hf-segmented { width: 100%; }
+  .hf-segmented button { flex: 1; padding-inline: 0.2rem; }
+}
+
+.article-page .hf-detail { min-height: 3.3em; margin: 0.5rem 0 0; }
+.hf-detail small { color: var(--ink-soft); }
+
+.hf-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.hf-legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.hf-legend .hf-t::before { background: #1f6fb2; }
+.hf-legend .hf-s::before { background: #2e7d4f; }
+.hf-legend .hf-d::before { background: #b5371f; }
+
+.hf-table { overflow-x: auto; margin: 1.2rem 0; }
+.hf-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.hf-table th,
+.hf-table td { padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: center; white-space: nowrap; }
+.hf-table thead th { color: var(--ink-soft); }
+
+.hf-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.6rem; }
+.hf-cards .finder-card { width: auto; min-width: 0; margin: 0; }

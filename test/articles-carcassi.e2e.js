@@ -17,7 +17,7 @@ run('articles-carcassi', async ({ base, page, tmp, BASE_URL }) => {
 
     // Index: one card per article, linking to it.
     await page.goto(base + index);
-    assert.equal(await page.locator('.article-card').count(), 2);
+    assert.equal(await page.locator('.article-card').count(), 3);
     assert.equal(await page.locator('.article-card').first().getAttribute('href'), article);
     assert.equal(await page.locator('.article-card').nth(1).getAttribute('href'), pagePath('articulo-tablaturas-arpegios', locale));
     assert.match(await page.locator('.article-card p').first().textContent(), /Carcassi/);

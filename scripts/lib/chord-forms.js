@@ -31,6 +31,10 @@ function fingersToForm(fingers) {
   return form;
 }
 
+function hasChord(name) {
+  return chordsDb().some((c) => c.name === name);
+}
+
 function chordFingers(name) {
   const chord = chordsDb().find((c) => c.name === name);
   if (!chord) throw new Error('Acorde fuera de la base: ' + name);
@@ -65,4 +69,4 @@ function chordCard(chord, label) {
 const CHORD_CARD_LOADER = '<script src="/assets/vendor/svguitar.umd.js"></script>' +
   '<script src="/assets/chord-diagram.js"></script><script src="/assets/chord-card.js"></script>';
 
-module.exports = { fullForm, chordFingers, chordObject, chordCard, CHORD_CARD_LOADER };
+module.exports = { hasChord, fullForm, chordFingers, chordObject, chordCard, CHORD_CARD_LOADER };
