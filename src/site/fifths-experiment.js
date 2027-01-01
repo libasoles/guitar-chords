@@ -71,25 +71,34 @@
   // DIFF, at the right end of the title line: the first row is the reference, and in the others the
   // notes that do not sound in its scale are colored. Notes are compared by pitch, so F♯ and G♭
   // count as the same one. With a single row it is disabled with aria-disabled, not with the
-  // attribute, so that its tooltip still shows on hover and focus.
+  // attribute, so that its tooltip still shows on hover and focus. It turns on by itself when the
+  // second row arrives; turned off by hand, it stays off while there are rows to compare.
   var heading = document.querySelector('h1');
   var header = document.createElement('div');
   header.className = 'fifths-heading';
   heading.replaceWith(header);
   var diffButton = document.createElement('button');
   diffButton.type = 'button';
+  diffButton.setAttribute('role', 'switch');
   diffButton.className = 'fifths-diff tooltip';
   diffButton.textContent = 'DIFF';
   diffButton.setAttribute('aria-label', 'DIFF'); // or the tooltip's text would join the name
+  // Lucide toggle-left / toggle-right, as in the arpeggio page's switches: only the knob moves.
+  var toggleIcon = icon('fifths-diff-toggle');
+  var knob = svg('circle', { cy: 12, r: 3 });
+  toggleIcon.append(knob, svg('rect', { width: 22, height: 14, x: 1, y: 5, rx: 7 }));
+  diffButton.appendChild(toggleIcon);
   header.append(heading, diffButton);
   var diffing = false;
+  var comparable = false;
   function updateDiff() {
     var rows = Array.from(list.children);
     var enough = rows.length > 1;
-    if (!enough) diffing = false;
+    if (enough !== comparable) diffing = comparable = enough;
     diffButton.hidden = !rows.length;
     diffButton.setAttribute('aria-disabled', String(!enough));
-    diffButton.setAttribute('aria-pressed', String(diffing));
+    diffButton.setAttribute('aria-checked', String(diffing));
+    knob.setAttribute('cx', diffing ? 16 : 8);
     diffButton.setAttribute('data-tooltip', enough ? text.diff : text.few);
     diffButton.setAttribute('aria-description', enough ? text.diff : text.few);
     var reference = rows.length ? wheel.scale(Number(rows[0].dataset.key)).map(wheel.pc) : [];

@@ -12,10 +12,13 @@
 .fifths-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 .fifths-heading h1 { margin: 0; }
 .fifths-diff {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   flex: none;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
+  height: 36px;
+  padding: 0 2px;
+  border: 0;
   background: transparent;
   color: var(--ink-soft);
   font: 600 0.72rem var(--sans);
@@ -23,16 +26,17 @@
   cursor: pointer;
 }
 .fifths-diff[hidden] { display: none; }
-.fifths-diff:hover { background: #eee9df; }
-.fifths-diff:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 2px; }
-.fifths-diff[aria-disabled="true"] { background: transparent; color: #9a9489; cursor: default; }
-.fifths-diff[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
-/* The button sits at the page's right edge: its tooltip opens toward the left. */
+.fifths-diff-toggle { width: 30px; height: 30px; }
+.fifths-diff:focus-visible { outline: 2px solid var(--blue-france); outline-offset: 3px; }
+.fifths-diff[aria-disabled="true"] { color: #9a9489; cursor: default; }
+.fifths-diff[aria-checked="true"] .fifths-diff-toggle { color: var(--blue-france); }
+/* The switch sits at the page's right edge: its tooltip opens toward the left, its arrow under the toggle. */
+.fifths-diff.tooltip::before { right: 13px; left: auto; transform: rotate(45deg); }
 .fifths-diff.tooltip::after { right: 0; left: auto; transform: none; width: max-content; max-width: calc(100vw - 3rem); box-sizing: border-box; white-space: normal; letter-spacing: 0; }
 .fifths-scale-step.is-different .fifths-scale-note { fill: var(--accent); }
 .fifths-scale-step.is-different .fifths-scale-name { fill: var(--accent); font-weight: 700; }
 
-.fifths-pins { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.fifths-pins { list-style: none; margin: 0 0 4rem; padding: 0; }
 .fifths-pins:empty { display: none; }
 .fifths-pin-row {
   position: relative;
