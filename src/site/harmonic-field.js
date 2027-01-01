@@ -22,6 +22,7 @@
     natural: [0, 2, 3, 5, 7, 8, 10],
     harmonic: [0, 2, 3, 5, 7, 8, 11],
     melodic: [0, 2, 3, 5, 7, 9, 11],
+    dorian: [0, 2, 3, 5, 7, 9, 10],
   };
   var KEYS = ['C', 'G', 'D', 'A', 'E', 'B', 'F♯', 'D♭', 'A♭', 'E♭', 'B♭', 'F'];
   var QUALITIES = {

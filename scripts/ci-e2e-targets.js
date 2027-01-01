@@ -23,6 +23,7 @@ const ARTICLE_SUITES = {
   // chord-scales.js draws with music-figures.js and takes its chords from harmonic-field.js.
   'articles-harmonic-field': articleSuite(/^src\/site\/(articles\/harmonic-field\/|(harmonic-field|music-figures)\.js$|og-score-harmonic-field\.)/, /^scripts\/lib\/article-(harmonic-field|figures)\.js$/, /^test\/articles-harmonic-field\./),
   'articles-chord-scales': articleSuite(/^src\/site\/(articles\/chord-scales\/|(chord-scales|harmonic-field|music-figures)\.js$|og-score-chord-scales\.)/, /^scripts\/lib\/article-(chord-scales|figures)\.js$/, /^test\/articles-chord-scales\./),
+  'articles-voices': articleSuite(/^src\/site\/(articles\/(voice-leading|minor-scale|melodic-line)\/|(voice-figures|harmonic-field|music-figures)\.js$)/, /^scripts\/lib\/article-(voices|figures)\.js$/, /^test\/articles-voices\./),
   'articles-arpeggios': articleSuite(/^src\/site\/(articles\/arpeggios\/|og-score-arpeggios\.)/, /^scripts\/lib\/article-arpeggio/, /^test\/articles-arpeggios\./),
   'articles-arpeggio-layout': articleSuite(/^src\/site\/(articles\/arpeggios\/|og-score-arpeggios\.)/, /^scripts\/lib\/article-arpeggio/, /^test\/articles-arpeggio-layout\./),
   'articles-preludios': articleSuite(/^src\/site\/(articles\/(carcassi|santisteban)-preludios\/|og-score-preludes\.)/, /^scripts\/carcassi-preludios\//, /^scripts\/lib\/article-carcassi-preludes\.js$/, /^test\/articles-preludios\./),

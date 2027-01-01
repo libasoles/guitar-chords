@@ -65,6 +65,7 @@ const articleGiuliani = require("./lib/article-giuliani");
 const articleGiulianiArpegios = require("./lib/article-giuliani-arpegios");
 const articleHarmonicField = require("./lib/article-harmonic-field");
 const articleChordScales = require("./lib/article-chord-scales");
+const articleVoices = require("./lib/article-voices");
 const { renderArticleLinks } = require("./lib/article-link");
 // Score collections (scripts/lib/score-collection.js) -> prefix of their strings (<prefix>H1, <prefix>PageTitle). Each
 // piece of each one also gets its own page under the collection's URL.
@@ -579,6 +580,8 @@ function socialImage(url) {
     if (url === v7CanonicalUrl(locale, ARTICLE_CHORD_SCALES_SLUG)) {
       return SITE_BASE_URL + "/assets/og-score-chord-scales.png";
     }
+    const theory = articleVoices.PAGES.find((page) => url === v7CanonicalUrl(locale, page.slug));
+    if (theory) return SITE_BASE_URL + "/assets/og-score-" + theory.image + ".png";
     if (url === v7CanonicalUrl(locale, NOTE_FINDER_SLUG)) {
       return SITE_BASE_URL + "/assets/og-note-finder-" + ogImageLocale(locale) + ".png";
     }
@@ -1677,6 +1680,18 @@ function renderChordScalesArticle(strings, locale) {
   }, articleChordScales.renderBody(locale, strings), back);
 }
 
+// Supporting theory pages: indexed, but reached only from the theory articles (not in the menu or the articles index).
+function renderTheoryPage(page, strings, locale) {
+  const back = '<p class="article-back"><a href="' + pagePath(page.parent, locale) + '">← ' +
+    escapeHtml(strings[page.parentTitle]) + '</a></p>';
+  return renderArticlePage(strings, locale, page.slug, {
+    title: page.prefix + "PageTitle",
+    meta: page.prefix + "MetaDescription",
+    h1: page.prefix + "H1",
+    lead: page.prefix + "Lead",
+  }, articleVoices.renderBody(page, locale, strings), back);
+}
+
 function renderArpeggiosArticle(strings, locale) {
   const back = '<p class="article-back"><a href="' + pagePath(ARTICLES_SLUG, locale) + '">' +
     escapeHtml(strings.artBackToIndex) + '</a></p>';
@@ -1962,6 +1977,7 @@ function writeArticlePages(strings, locale) {
     [ARTICLE_CARCASSI_SLUG, renderCarcassiArticle],
     [ARTICLE_HARMONIC_FIELD_SLUG, renderHarmonicFieldArticle],
     [ARTICLE_CHORD_SCALES_SLUG, renderChordScalesArticle],
+    ...articleVoices.PAGES.map((page) => [page.slug, (strings, locale) => renderTheoryPage(page, strings, locale)]),
     [ARTICLE_PRELUDES_SLUG, renderPreludesArticle],
     [ARTICLE_SANTISTEBAN_SLUG, (strings, locale) => renderPreludesArticle(strings, locale, true)],
     [ARTICLE_WALTZES_SLUG, renderWaltzesArticle],
@@ -2338,7 +2354,7 @@ copyFile(
   edition.cardSvgFiles().forEach((card) => fs.writeFileSync(path.join(target, "cards", card.name), card.content, "utf8"));
 });
 // Music theory articles: their figures' scripts and the generated card images.
-["music-figures.js", "harmonic-field.js", "chord-scales.js"].forEach(function (name) {
+["music-figures.js", "harmonic-field.js", "chord-scales.js", "voice-figures.js"].forEach(function (name) {
   copyFile(path.join(SRC_SITE, name), path.join(ASSETS_DIST, name));
 });
 [articleHarmonicField, articleChordScales].forEach(function (article) {
@@ -3072,6 +3088,7 @@ addSlugPages([NINTH_SLUG, DIM_SLUG, NOTE_FINDER_SLUG, SIXTHS_SLUG]);
 addSlugPages([TAB_EDITOR_SLUG], ["0.7", "0.6"]);
 addSlugPages([SCORE_EDITOR_SLUG], ["0.8", "0.7"]);
 addSlugPages([PRIVACY_SLUG], ["0.3", "0.3"]);
+addSlugPages(articleVoices.PAGES.map((page) => page.slug));
 addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_HARMONIC_FIELD_SLUG, ARTICLE_CHORD_SCALES_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
 addSlugPages(
   ALL_PICKING_PAGES.map(function (page) {

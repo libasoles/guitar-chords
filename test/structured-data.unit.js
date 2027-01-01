@@ -81,6 +81,8 @@ test('las vistas previas usan la imagen de cada pagina y reservan la extension p
       ['articulo-tablaturas-arpegios', 'og-score-arpeggios.png'],
       ['articulo-campo-armonico', 'og-score-harmonic-field.png'],
       ['articulo-acordes-escala', 'og-score-chord-scales.png'],
+      ['articulo-enlace-de-acordes', 'og-score-harmonic-field.png'],
+      ['articulo-linea-melodica', 'og-score-chord-scales.png'],
       ['crear-tablaturas-de-guitarra', 'og-tab-editor.png'],
       ['identificar-acordes-por-notas', `og-note-finder-${locale}.png`],
       ['circulo-de-quintas', `og-fifths-${locale}.png`],
