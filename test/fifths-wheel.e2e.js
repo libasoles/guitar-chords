@@ -81,6 +81,45 @@ const { pagePath } = require('../scripts/lib/slugs');
       assert.equal(await page.locator('.lead').count(), 0);
       assert.ok(!(await page.content()).includes('%%'));
     }
+    // The experimental copy: staves around the wheel pin their scale above it.
+    await page.setViewportSize({ width: 1000, height: 1100 });
+    await page.goto(base + pagePath('circulo-de-quintas-experimental', 'es'));
+    const rows = () => page.locator('.fifths-pin-row strong').allTextContents();
+    const stave = label => page.locator('.fifths-outer-signature[aria-label="Pinear ' + label + '"]');
+    const names = row => page.locator('.fifths-pin-row').nth(row).locator('.fifths-scale-name').allTextContents();
+    assert.equal(await page.locator('.fifths-outer-signature .fifths-pin-icon').count(), 12);
+    assert.deepEqual(await rows(), []);
+    for (const label of ['Sol mayor', 'Mi♭ mayor', 'Fa♯ mayor']) await stave(label).locator('.fifths-pin-icon').click();
+    assert.deepEqual(await rows(), ['Sol mayor', 'Mi♭ mayor', 'Fa♯ mayor']);
+    assert.equal(await stave('Sol mayor').getAttribute('aria-pressed'), 'true');
+    assert.deepEqual(await names(0), ['Sol', 'La', 'Si', 'Do', 'Re', 'Mi', 'Fa♯', 'Sol']);
+    assert.deepEqual(await names(1), ['Mi♭', 'Fa', 'Sol', 'La♭', 'Si♭', 'Do', 'Re', 'Mi♭']);
+    const handle = label => page.getByRole('button', { name: 'Reordenar ' + label, exact: true });
+    const middle = async locator => { const b = await locator.boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    await page.evaluate(() => scrollTo(0, 0)); // the last pin was below the fold
+    await page.mouse.move(...await middle(handle('Sol mayor')));
+    await page.mouse.down();
+    await page.mouse.move(...await middle(handle('Fa♯ mayor')), { steps: 8 });
+    await page.mouse.up();
+    assert.deepEqual(await rows(), ['Mi♭ mayor', 'Fa♯ mayor', 'Sol mayor'], 'dragged to the end');
+    await page.mouse.move(...await middle(handle('Sol mayor')));
+    await page.mouse.down();
+    await page.mouse.move(...await middle(handle('Mi♭ mayor')));
+    await page.mouse.up();
+    assert.deepEqual(await rows(), ['Sol mayor', 'Mi♭ mayor', 'Fa♯ mayor'], 'dragged to the top in one move');
+    await handle('Sol mayor').focus();
+    await page.keyboard.press('ArrowDown');
+    assert.deepEqual(await rows(), ['Mi♭ mayor', 'Sol mayor', 'Fa♯ mayor']);
+    await page.reload();
+    assert.deepEqual(await rows(), ['Mi♭ mayor', 'Sol mayor', 'Fa♯ mayor'], 'pins survive a reload');
+    await page.getByRole('button', { name: 'Despinear Sol mayor', exact: true }).click();
+    assert.deepEqual(await rows(), ['Mi♭ mayor', 'Fa♯ mayor']);
+    assert.equal(await stave('Sol mayor').getAttribute('aria-pressed'), 'false');
+    await stave('Fa♯ mayor').focus();
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await rows(), ['Mi♭ mayor'], 'the staff also unpins');
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);
     console.log('Fifths wheel E2E passed');
   } finally {

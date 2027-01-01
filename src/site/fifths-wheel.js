@@ -318,4 +318,9 @@
     if (pinned && !event.target.closest('.fifths-key, .fifths-detail')) click(0, false, null);
   });
   restore();
+  // For pages that build on the wheel (fifths-experiment.js).
+  window.fifthsWheel = {
+    svg: svg, scale: scale, signature: signature, name: name,
+    keyLabel: function (index) { return buttons.find(function (b) { return b.index === index && !b.minor; }).el.getAttribute('aria-label'); }
+  };
 })();

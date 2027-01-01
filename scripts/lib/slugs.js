@@ -11,6 +11,7 @@ const SLUGS = {
   'v7': { es: 'v7', en: 'v7', pt: 'v7' },
   'v7-menor': { es: 'v7-menor', en: 'v7-minor', pt: 'v7-menor' },
   'circulo-de-quintas': { es: 'recursos/circulo-de-quintas', en: 'resources/circle-of-fifths', pt: 'recursos/circulo-das-quintas', was: { es: 'circulo-de-quintas', en: 'circle-of-fifths', pt: 'circulo-das-quintas' } },
+  'circulo-de-quintas-experimental': { es: 'recursos/circulo-de-quintas-experimental', en: 'resources/circle-of-fifths-experimental', pt: 'recursos/circulo-das-quintas-experimental', isNew: true },
   'acordes-mayores-y-sus-notas': { es: 'acordes-mayores-y-sus-notas', en: 'major-chords-and-their-notes', pt: 'acordes-maiores-e-suas-notas' },
   'acordes-menores-y-sus-notas': { es: 'acordes-menores-y-sus-notas', en: 'minor-chords-and-their-notes', pt: 'acordes-menores-e-suas-notas' },
   'acordes-de-novena': { es: 'acordes-de-novena', en: 'ninth-chords', pt: 'acordes-de-nona', isNew: true },

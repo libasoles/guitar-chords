@@ -448,6 +448,12 @@ const CIRCLE_PAGES = [
     otherLabelKey: "circleSeeMajorLink",
   },
 ];
+// Hidden page: noindex, not in the sitemap, menu or any link; reached only by its URL.
+// The circle of fifths page plus the experiments of src/site/fifths-experiment.js.
+const FIFTHS_EXPERIMENT_PAGE = {
+  ...CIRCLE_PAGES[0],
+  slug: "circulo-de-quintas-experimental",
+};
 // Home-nav link points at the major "chords and their notes" page.
 const CIRCLE_SLUG = "acordes-mayores-y-sus-notas";
 
@@ -554,7 +560,7 @@ function socialImage(url) {
     return SITE_BASE_URL + "/assets/og-image.png";
   }
   for (const locale of LOCALE_CODES) {
-    if (url === v7CanonicalUrl(locale, "circulo-de-quintas")) {
+    if (url === v7CanonicalUrl(locale, "circulo-de-quintas") || url === v7CanonicalUrl(locale, FIFTHS_EXPERIMENT_PAGE.slug)) {
       return SITE_BASE_URL + "/assets/og-fifths-" + ogImageLocale(locale) + ".png";
     }
     if (url === v7CanonicalUrl(locale, TAB_EDITOR_SLUG)) {
@@ -1860,10 +1866,23 @@ function renderFavoritesArticle(strings, locale) {
     articleFavorites.renderBody(locale, strings),
     "",
   );
+  return withNoindex(html);
+}
+
+function withNoindex(html) {
   return html.replace(
     '<link rel="canonical"',
     '<meta name="robots" content="noindex, nofollow" />\n    <link rel="canonical"',
   );
+}
+
+function renderFifthsExperiment(strings, locale) {
+  const script = '<script src="' + toolAssetsPrefix(locale, FIFTHS_EXPERIMENT_PAGE.slug) + 'fifths-wheel.js"></script>';
+  const html = renderCirclePage(fifthsTemplate, strings, locale, FIFTHS_EXPERIMENT_PAGE);
+  if (html.indexOf(script) === -1) fail("fifths-wheel.html: wheel script not found");
+  return withNoindex(html)
+    .replace('class="fifths-tool"', 'class="fifths-tool fifths-experiment"')
+    .replace(script, script + "\n    " + script.replace("fifths-wheel.js", "fifths-experiment.js"));
 }
 
 function renderGiulianiArticle(strings, locale) {
@@ -1909,6 +1928,7 @@ function writeArticlePages(strings, locale) {
     [ARTICLE_GIULIANI_ARPEGIOS_SLUG, renderGiulianiArpegiosArticle],
     [ARTICLE_ARPEGGIOS_SLUG, renderArpeggiosArticle],
     [ARTICLE_FAVORITES_SLUG, renderFavoritesArticle],
+    [FIFTHS_EXPERIMENT_PAGE.slug, renderFifthsExperiment],
   ].forEach(function (entry) {
     if (!isTranslated(entry[0], locale)) return;
     const outFile = path.join(DIST_SITE, pageFile(entry[0], locale));
@@ -2099,6 +2119,10 @@ copyFile(
 copyFile(
   path.join(SRC_SITE, "fifths-wheel.js"),
   path.join(ASSETS_DIST, "fifths-wheel.js"),
+);
+copyFile(
+  path.join(SRC_SITE, "fifths-experiment.js"),
+  path.join(ASSETS_DIST, "fifths-experiment.js"),
 );
 copyFile(
   path.join(SRC_SITE, "circle-fifths.js"),

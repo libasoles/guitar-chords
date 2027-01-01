@@ -15,7 +15,7 @@ const read = (file) => fs.readFileSync(path.join(DIST, file), 'utf8');
 
 const optionalKeys = new Set();
 /* Paginas ocultas: noindex y fuera del sitemap. */
-const hiddenKeys = new Set(['articulo-favoritas']);
+const hiddenKeys = new Set(['articulo-favoritas', 'circulo-de-quintas-experimental']);
 /* Paginas de herramientas (no articulos) que existen en es. */
 const toolKeys = Object.keys(SLUGS).filter((key) => isTranslated(key, 'pt') && fs.existsSync(path.join(DIST, pageFile(key, 'es'))));
 const ptFiles = ['pt.html', 'pt/index.html', ...toolKeys.map((key) => pageFile(key, 'pt'))];
