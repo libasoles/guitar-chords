@@ -26,6 +26,7 @@ const SLUGS = {
   'partituras': { es: 'partituras', en: 'sheet-music', pt: 'partituras', isNew: true },
   'articulo-carcassi': { es: 'articulos/descomposicion-de-acordes-en-carcassi', en: 'articles/chord-decomposition-in-carcassi', pt: 'artigos/decomposicao-de-acordes-em-carcassi', isNew: true },
   'articulo-campo-armonico': { es: 'articulos/campo-armonico', en: 'articles/diatonic-chords', pt: 'artigos/campo-harmonico', isNew: true },
+  'articulo-acordes-escala': { es: 'articulos/acordes-escala', en: 'articles/chord-scales', pt: 'artigos/relacao-escala-acorde', isNew: true },
   'articulo-tablaturas-arpegios': { es: 'recursos/tablaturas-para-arpegios', en: 'resources/tabs-for-arpeggios', pt: 'recursos/tablaturas-para-arpejos', isNew: true, was: { es: 'articulos/tablaturas-para-arpegios', en: 'articles/tabs-for-arpeggios', pt: 'artigos/tablaturas-para-arpejos' } },
   'articulo-preludios-santisteban': { es: 'partituras/preludios-de-carcassi-santisteban', en: 'sheet-music/carcassi-preludes-santisteban', pt: 'partituras/preludios-de-carcassi-santisteban', isNew: true, was: { es: 'articulos/preludios-de-carcassi-santisteban', en: 'articles/carcassi-preludes-santisteban', pt: 'artigos/preludios-de-carcassi-santisteban' } },
   'articulo-preludios-carcassi': { es: 'partituras/preludios-de-carcassi', en: 'sheet-music/carcassi-preludes', pt: 'partituras/preludios-de-carcassi', isNew: true, was: { es: 'articulos/preludios-de-carcassi', en: 'articles/carcassi-preludes', pt: 'artigos/preludios-de-carcassi' } },

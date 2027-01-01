@@ -12,15 +12,19 @@ const SITE = path.join(__dirname, '..', 'src', 'site');
 const previews = {
   arpeggios: require('./lib/article-arpeggios').cardImage(),
   'harmonic-field': require('./lib/article-harmonic-field').cardImage(),
+  'chord-scales': require('./lib/article-chord-scales').cardImage(),
   carcassi: require('./lib/article-carcassi').cardImage(),
   preludes: require('./lib/article-carcassi-preludes').cardImage(),
 };
 
 async function run() {
   const browser = await chromium.launch({ executablePath: playwrightExecutablePath() });
+  // With names as arguments, only those previews: node scripts/og-articles.js chord-scales
+  const only = process.argv.slice(2);
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     for (const [name, preview] of Object.entries(previews)) {
+      if (only.length && !only.includes(name)) continue;
       const svg = Buffer.from(preview.content || fs.readFileSync(preview.src)).toString('base64');
       await page.setContent(`<!doctype html><meta charset="utf-8"><style>
         body { margin: 0; width: 1200px; height: 630px; background: white;

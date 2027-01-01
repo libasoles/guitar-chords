@@ -18,7 +18,7 @@ const COLLECTIONS = {
   giuliani: ['articulo-estudios-giuliani', 'articulo-arpegios-giuliani'],
   barrios: ['articulo-partituras-barrios'],
   arpegios: ['articulo-tablaturas-arpegios'],
-  teoria: ['articulo-campo-armonico'],
+  teoria: ['articulo-campo-armonico', 'articulo-acordes-escala'],
 };
 
 /* Colecciones con cuerpo pt publicado. Se agregan de a una (tickets 6a-6h). */

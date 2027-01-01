@@ -1,5 +1,5 @@
 
-/* ----- Harmonic field article (src/site/harmonic-field.js) ----- */
+/* ----- Theory article figures (src/site/harmonic-field.js, src/site/chord-scales.js) ----- */
 
 .hf-figure { margin: 1.2rem 0; }
 .hf-drawing {
@@ -15,6 +15,9 @@
   .hf-drawing .hf-wide { display: none; }
 }
 [data-hf="types"] .hf-drawing,
+[data-hf="clash"] .hf-drawing,
+[data-hf="brightness"] .hf-drawing,
+[data-hf="cadence"] .hf-drawing,
 [data-hf="tritone"] .hf-drawing { max-width: 30rem; }
 
 .hf-chord[role="button"] { cursor: pointer; outline: none; }
@@ -51,11 +54,14 @@
 .hf-segmented button[aria-pressed="true"] { background: var(--brand-blue-dark); color: #fff; }
 /* Play keeps its slot at the right edge and its width while it reads "stop". */
 .hf-play { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 7.5rem; }
-.hf-figure:not([data-hf="functions"]) .hf-play { margin-left: auto; }
+/* Figures with several play buttons line them up at the left. */
+.hf-figure:not([data-hf="functions"], [data-hf="stack"], [data-hf="cadence"]) .hf-play { margin-left: auto; }
 [data-hf="tritone"] .hf-controls { max-width: 30rem; }
 .hf-play svg { width: 1rem; height: 1rem; flex: none; }
 @container (max-width: 34rem) {
   .hf-segmented { width: 100%; }
+  /* Key and play share the first row; the degrees take the second. */
+  [data-hf="modes"] .hf-segmented { order: 1; }
   .hf-segmented button { flex: 1; padding-inline: 0.2rem; }
 }
 

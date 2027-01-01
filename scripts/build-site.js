@@ -64,6 +64,7 @@ const articleFavorites = require("./lib/article-favorites");
 const articleGiuliani = require("./lib/article-giuliani");
 const articleGiulianiArpegios = require("./lib/article-giuliani-arpegios");
 const articleHarmonicField = require("./lib/article-harmonic-field");
+const articleChordScales = require("./lib/article-chord-scales");
 const { renderArticleLinks } = require("./lib/article-link");
 // Score collections (scripts/lib/score-collection.js) -> prefix of their strings (<prefix>H1, <prefix>PageTitle). Each
 // piece of each one also gets its own page under the collection's URL.
@@ -496,6 +497,7 @@ const ARTICLES_SLUG = "articulos";
 const SCORES_SLUG = "partituras";
 const ARTICLE_CARCASSI_SLUG = "articulo-carcassi";
 const ARTICLE_HARMONIC_FIELD_SLUG = "articulo-campo-armonico";
+const ARTICLE_CHORD_SCALES_SLUG = "articulo-acordes-escala";
 const ARTICLE_ARPEGGIOS_SLUG = "articulo-tablaturas-arpegios";
 const ARTICLE_PRELUDES_SLUG = "articulo-preludios-carcassi";
 const ARTICLE_SANTISTEBAN_SLUG = "articulo-preludios-santisteban";
@@ -573,6 +575,9 @@ function socialImage(url) {
     }
     if (url === v7CanonicalUrl(locale, ARTICLE_HARMONIC_FIELD_SLUG)) {
       return SITE_BASE_URL + "/assets/og-score-harmonic-field.png";
+    }
+    if (url === v7CanonicalUrl(locale, ARTICLE_CHORD_SCALES_SLUG)) {
+      return SITE_BASE_URL + "/assets/og-score-chord-scales.png";
     }
     if (url === v7CanonicalUrl(locale, NOTE_FINDER_SLUG)) {
       return SITE_BASE_URL + "/assets/og-note-finder-" + ogImageLocale(locale) + ".png";
@@ -1566,6 +1571,14 @@ function renderArticlesIndex(strings, locale) {
       articleHarmonicField.cardImage().size,
       strings.artFieldH1,
       strings.artFieldCardSummary,
+    ) +
+    articleCard(
+      ARTICLE_CHORD_SCALES_SLUG,
+      locale,
+      articleChordScales.cardImage().url,
+      articleChordScales.cardImage().size,
+      strings.artScalesH1,
+      strings.artScalesCardSummary,
     );
   return renderArticlePage(
     strings,
@@ -1651,6 +1664,17 @@ function renderHarmonicFieldArticle(strings, locale) {
     h1: "artFieldH1",
     lead: "artFieldLead",
   }, articleHarmonicField.renderBody(locale, strings), back);
+}
+
+function renderChordScalesArticle(strings, locale) {
+  const back = '<p class="article-back"><a href="' + pagePath(ARTICLES_SLUG, locale) + '">' +
+    escapeHtml(strings.artBackToIndex) + '</a></p>';
+  return renderArticlePage(strings, locale, ARTICLE_CHORD_SCALES_SLUG, {
+    title: "artScalesPageTitle",
+    meta: "artScalesMetaDescription",
+    h1: "artScalesH1",
+    lead: "artScalesLead",
+  }, articleChordScales.renderBody(locale, strings), back);
 }
 
 function renderArpeggiosArticle(strings, locale) {
@@ -1937,6 +1961,7 @@ function writeArticlePages(strings, locale) {
     [SCORES_SLUG, renderScoresIndex],
     [ARTICLE_CARCASSI_SLUG, renderCarcassiArticle],
     [ARTICLE_HARMONIC_FIELD_SLUG, renderHarmonicFieldArticle],
+    [ARTICLE_CHORD_SCALES_SLUG, renderChordScalesArticle],
     [ARTICLE_PRELUDES_SLUG, renderPreludesArticle],
     [ARTICLE_SANTISTEBAN_SLUG, (strings, locale) => renderPreludesArticle(strings, locale, true)],
     [ARTICLE_WALTZES_SLUG, renderWaltzesArticle],
@@ -2267,7 +2292,7 @@ require("esbuild").buildSync({
 });
 writeVerovioBrowser(path.join(SRC_VENDOR, "verovio-toolkit-wasm.js"), VENDOR_DIST);
 // Raster score previews used by article and guide link cards.
-["carcassi", "preludes", "arpeggios", "harmonic-field"].forEach(function (name) {
+["carcassi", "preludes", "arpeggios", "harmonic-field", "chord-scales"].forEach(function (name) {
   copyFile(
     path.join(SRC_SITE, "og-score-" + name + ".png"),
     path.join(ASSETS_DIST, "og-score-" + name + ".png"),
@@ -2312,10 +2337,16 @@ copyFile(
   ensureDir(path.join(target, "cards"));
   edition.cardSvgFiles().forEach((card) => fs.writeFileSync(path.join(target, "cards", card.name), card.content, "utf8"));
 });
-const harmonicFieldDist = path.join(ASSETS_DIST, "articles", "harmonic-field");
-ensureDir(harmonicFieldDist);
-fs.writeFileSync(path.join(harmonicFieldDist, articleHarmonicField.cardImage().name), articleHarmonicField.cardImage().content, "utf8");
-copyFile(path.join(SRC_SITE, "harmonic-field.js"), path.join(ASSETS_DIST, "harmonic-field.js"));
+// Music theory articles: their figures' scripts and the generated card images.
+["music-figures.js", "harmonic-field.js", "chord-scales.js"].forEach(function (name) {
+  copyFile(path.join(SRC_SITE, name), path.join(ASSETS_DIST, name));
+});
+[articleHarmonicField, articleChordScales].forEach(function (article) {
+  const image = article.cardImage();
+  const file = path.join(DIST_SITE, image.url.slice(1));
+  ensureDir(path.dirname(file));
+  fs.writeFileSync(file, image.content, "utf8");
+});
 const arpeggiosDist = path.join(ASSETS_DIST, "articles", "arpeggios");
 ensureDir(arpeggiosDist);
 copyFile(articleArpeggios.cardImage().src, path.join(arpeggiosDist, articleArpeggios.cardImage().name));
@@ -2786,6 +2817,7 @@ function siteMenu(strings, locale, file) {
   const articleLinks = menuLinks([
     [ARTICLE_CARCASSI_SLUG, strings.artCarcH1],
     [ARTICLE_HARMONIC_FIELD_SLUG, strings.artFieldH1],
+    [ARTICLE_CHORD_SCALES_SLUG, strings.artScalesH1],
   ]);
   const scoreLinks =
     scoreGroup(strings.menuScoresCarcassi, carcassiScores) +
@@ -3040,7 +3072,7 @@ addSlugPages([NINTH_SLUG, DIM_SLUG, NOTE_FINDER_SLUG, SIXTHS_SLUG]);
 addSlugPages([TAB_EDITOR_SLUG], ["0.7", "0.6"]);
 addSlugPages([SCORE_EDITOR_SLUG], ["0.8", "0.7"]);
 addSlugPages([PRIVACY_SLUG], ["0.3", "0.3"]);
-addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_HARMONIC_FIELD_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
+addSlugPages([ARTICLES_SLUG, SCORES_SLUG, ARTICLE_CARCASSI_SLUG, ARTICLE_HARMONIC_FIELD_SLUG, ARTICLE_CHORD_SCALES_SLUG, ARTICLE_PRELUDES_SLUG, ARTICLE_SANTISTEBAN_SLUG, ARTICLE_WALTZES_SLUG, ARTICLE_PROGRESSIVE_SLUG, ARTICLE_AGUADO_SLUG, ARTICLE_SAGRERAS_SLUG, ARTICLE_SAGRERAS_SEGUNDAS_SLUG, ARTICLE_SOR_SLUG, ARTICLE_SOR_OP44_SLUG, ARTICLE_SOR_ESTUDIOS_SLUG, ARTICLE_SOR_OP6_SLUG, ARTICLE_BARRIOS_SLUG, ARTICLE_GIULIANI_SLUG, ARTICLE_GIULIANI_ARPEGIOS_SLUG, ARTICLE_ARPEGGIOS_SLUG]);
 addSlugPages(
   ALL_PICKING_PAGES.map(function (page) {
     return page.slug;

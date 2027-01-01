@@ -3,15 +3,12 @@
    src/site/articles/harmonic-field/body.<locale>.html y cada %%FIGURA%% se reemplaza por un SVG ya dibujado con
    src/site/harmonic-field.js; ese mismo archivo, en el navegador, agrega los cambios de tonalidad y el sonido. */
 
-const fs = require('fs');
 const path = require('path');
 const hf = require('../../src/site/harmonic-field');
 const { hasChord, chordObject, chordCard, CHORD_CARD_LOADER } = require('./chord-forms');
-const { pagePath } = require('./slugs');
+const { SOLFEGE, escapeHtml, playButton, segmented, select, figure, legend, renderProse, figureScripts } = require('./article-figures');
 
 const ARTICLE_DIR = path.join(__dirname, '..', '..', 'src', 'site', 'articles', 'harmonic-field');
-const SOLFEGE = { es: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], pt: ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'], en: null };
-const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>';
 /* La base escribe cada acorde con un solo nombre, no siempre el de la tonalidad: tiene C♯m7 pero D♭maj7. */
 const DB_ROOTS = [['C'], ['C♯', 'D♭'], ['D'], ['D♯', 'E♭'], ['E'], ['F'], ['F♯', 'G♭'], ['G'], ['G♯', 'A♭'], ['A'], ['A♯', 'B♭'], ['B']];
 
@@ -21,10 +18,6 @@ function dbChord(id) {
   const name = names.find(hasChord);
   if (!name) throw new Error('Acorde fuera de la base: ' + names.join(' / '));
   return chordObject(name);
-}
-
-function escapeHtml(text) {
-  return String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
 
 /* Posiciones de los acordes de septima de todas las tonalidades, por hf.shapeKey. */
@@ -66,31 +59,14 @@ function figureTexts(locale, s) {
   };
 }
 
-/* Los controles salen deshabilitados: sin JavaScript no hacen nada. */
-function playButton(label) {
-  return '<button type="button" class="hf-play" data-label="' + escapeHtml(label) + '" disabled>' + PLAY_ICON + '<span>' + escapeHtml(label) + '</span></button>';
-}
-function segmented(label, options) {
-  return '<div class="hf-segmented" role="group" aria-label="' + escapeHtml(label) + '">' + options.map(([value, text], i) =>
-    '<button type="button" data-value="' + value + '" aria-pressed="' + (i === 0) + '" disabled>' + escapeHtml(text) + '</button>').join('') + '</div>';
-}
-function keySelect(s) {
-  return '<label class="hf-key">' + escapeHtml(s.artFieldKey) + ' <select disabled>' + hf.KEYS.map((key) => '<option>' + key + '</option>').join('') + '</select></label>';
-}
-function figure(name, controls, drawing, detail) {
-  return '<figure class="hf-figure" data-hf="' + name + '">' + (controls ? '<div class="hf-controls">' + controls + '</div>' : '') +
-    '<div class="hf-drawing">' + drawing + '</div>' + (detail ? '<p class="hf-detail" aria-live="polite">' + detail + '</p>' : '') + '</figure>';
-}
-
-function legend(s) {
-  return '<ul class="hf-legend"><li class="hf-t">' + escapeHtml(s.artFieldTonicLegend) + '</li><li class="hf-s">' + escapeHtml(s.artFieldSubdominantLegend) +
-    '</li><li class="hf-d">' + escapeHtml(s.artFieldDominantLegend) + '</li></ul>';
+function functionLegend(s) {
+  return legend([['hf-t', s.artFieldTonicLegend], ['hf-s', s.artFieldSubdominantLegend], ['hf-d', s.artFieldDominantLegend]]);
 }
 
 function fieldFigure(name, size, T, s) {
   const chords = hf.field('C', 'major', size);
-  return figure(name, keySelect(s) + playButton(s.artFieldListen), hf.drawField(chords, { label: hf.fieldLabel(chords, T), selected: 0 }),
-    hf.chordDetail(chords[0], T)) + legend(s);
+  return figure(name, select(s.artFieldKey, hf.KEYS) + playButton(s.artFieldListen), hf.drawField(chords, { label: hf.fieldLabel(chords, T), selected: 0 }),
+    hf.chordDetail(chords[0], T)) + functionLegend(s);
 }
 
 function keysTable(s) {
@@ -122,15 +98,8 @@ function renderBody(locale, s) {
     MINOR: figure('minor', segmented(s.artFieldScale, [['natural', s.artFieldNatural], ['harmonic', s.artFieldHarmonic], ['melodic', s.artFieldMelodic]]) + playButton(s.artFieldListen),
       hf.drawMinor('natural', { label: hf.fieldLabel(minor, T), selected: 0 }), hf.chordDetail(minor[0], T)),
   };
-  let html = fs.readFileSync(path.join(ARTICLE_DIR, 'body.' + locale + '.html'), 'utf8');
-  Object.entries(figures).forEach(([name, figureHtml]) => {
-    if (!html.includes('%%' + name + '%%')) throw new Error('body.' + locale + '.html sin la figura ' + name);
-    html = html.split('%%' + name + '%%').join(figureHtml);
-  });
-  html = html.replace(/%%HREF:([\w-]+)%%/g, (_, key) => pagePath(key, locale));
-  const data = JSON.stringify({ ...T, shapes: shapes() }).replace(/</g, '\\u003c');
-  return html + CHORD_CARD_LOADER + '<script type="application/json" id="harmonicField">' + data + '</script>' +
-    '<script src="/assets/harmonic-field.js"></script>';
+  return renderProse(ARTICLE_DIR, locale, figures) + CHORD_CARD_LOADER +
+    figureScripts('harmonicField', { ...T, shapes: shapes() }, ['music-figures.js', 'harmonic-field.js']);
 }
 
 /* Ilustracion de la tarjeta del indice; el build la escribe en assets/articles/harmonic-field/. */
