@@ -1,4 +1,4 @@
-/* Experimental circle of fifths: every staff around the wheel can be pinned. Each pinned key adds a
+/* Pinned scales of the circle of fifths page: every staff around the wheel can be pinned. Each pinned key adds a
    row above the wheel with its scale on a staff; rows are reordered by their handle and unpinned by
    their pin. Runs after fifths-wheel.js and uses the wheel's own spelling (window.fifthsWheel). */
 (function () {
@@ -12,7 +12,7 @@
     en: { pin: 'Pin ', unpin: 'Unpin ', move: 'Reorder ', list: 'Pinned scales', few: 'Choose at least two scales to compare them', diff: 'Compare with the first scale' }
   }[lang];
   var letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-  var STORAGE_KEY = 'fifthsExperimentPins';
+  var STORAGE_KEY = 'fifthsPins';
   // Lucide: pin, grip-vertical.
   var pinPaths = ['M12 17v5', 'M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z'];
   var gripDots = [[9, 12], [9, 5], [9, 19], [15, 12], [15, 5], [15, 19]];
@@ -73,10 +73,6 @@
   // count as the same one. With a single row it is disabled with aria-disabled, not with the
   // attribute, so that its tooltip still shows on hover and focus. It turns on by itself when the
   // second row arrives; turned off by hand, it stays off while there are rows to compare.
-  var heading = document.querySelector('h1');
-  var header = document.createElement('div');
-  header.className = 'fifths-heading';
-  heading.replaceWith(header);
   var diffButton = document.createElement('button');
   diffButton.type = 'button';
   diffButton.setAttribute('role', 'switch');
@@ -88,7 +84,7 @@
   var knob = svg('circle', { cy: 12, r: 3 });
   toggleIcon.append(knob, svg('rect', { width: 22, height: 14, x: 1, y: 5, rx: 7 }));
   diffButton.appendChild(toggleIcon);
-  header.append(heading, diffButton);
+  document.querySelector('.fifths-heading').appendChild(diffButton);
   var diffing = false;
   var comparable = false;
   function updateDiff() {

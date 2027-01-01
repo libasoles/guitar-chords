@@ -23,7 +23,7 @@ const { pagePath } = require('../scripts/lib/slugs');
       const settled = () => page.waitForTimeout(600);
       const chords = () => page.locator('.fifths-chord strong').allTextContents();
       assert.equal(await page.locator('.fifths-key').count(), 24);
-      assert.equal(await page.locator('.fifths-outer-signature svg').count(), 12);
+      assert.equal(await page.locator('.fifths-outer-signature .fifths-staff').count(), 12);
       assert.equal(await page.locator('.fifths-key.is-related').count(), 6);
       assert.deepEqual(await chords(), es ? ['Do', 'Rem', 'Mim', 'Fa', 'Sol', 'Lam', 'Si°'] : ['C', 'Dm', 'Em', 'F', 'G', 'Am', 'B°']);
       assert.equal(await page.locator('.fifths-key.is-diminished').count(), 1);
@@ -81,9 +81,9 @@ const { pagePath } = require('../scripts/lib/slugs');
       assert.equal(await page.locator('.lead').count(), 0);
       assert.ok(!(await page.content()).includes('%%'));
     }
-    // The experimental copy: staves around the wheel pin their scale above it.
+    // Staves around the wheel pin their scale above it.
     await page.setViewportSize({ width: 1000, height: 1100 });
-    await page.goto(base + pagePath('circulo-de-quintas-experimental', 'es'));
+    await page.goto(base + pagePath('circulo-de-quintas', 'es'));
     const rows = () => page.locator('.fifths-pin-row strong').allTextContents();
     const stave = label => page.locator('.fifths-outer-signature[aria-label="Pinear ' + label + '"]');
     const names = row => page.locator('.fifths-pin-row').nth(row).locator('.fifths-scale-name').allTextContents();
@@ -95,6 +95,7 @@ const { pagePath } = require('../scripts/lib/slugs');
     const diff = page.getByRole('switch', { name: 'DIFF', exact: true });
     const different = row => page.locator('.fifths-pin-row').nth(row).locator('.is-different .fifths-scale-name').allTextContents();
     assert.equal(await diff.getAttribute('aria-checked'), 'true', 'on by default with two or more rows');
+    assert.equal(await page.locator('.is-different .fifths-scale-note').first().evaluate(el => getComputedStyle(el).fill), 'rgb(0, 102, 204)');
     await diff.click();
     assert.equal(await diff.getAttribute('aria-checked'), 'false');
     assert.deepEqual(await different(1), []);

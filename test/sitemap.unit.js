@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { legacyEnglishRedirects, pagePath, pageFile } = require('../scripts/lib/slugs');
+const { legacyEnglishRedirects } = require('../scripts/lib/slugs');
 const { publishedLocales, X_DEFAULT_LOCALE } = require('../scripts/lib/locales');
 
 const HREFLANGS = publishedLocales().map((l) => l.hreflang);
@@ -65,13 +65,4 @@ test('las URL inglesas viejas redirigen con noindex y no estan en el sitemap', (
 test('/en/privacy-policy no choca con store/privacy-policy.html', () => {
   assert.ok(fs.existsSync(path.join(DIST, 'en', 'privacy-policy.html')));
   assert.ok(fs.existsSync(path.join(DIST, 'store', 'privacy-policy.html')));
-});
-
-test('el circulo de quintas experimental no se indexa ni se enlaza', () => {
-  ['es', 'en', 'pt'].forEach((locale) => {
-    const url = pagePath('circulo-de-quintas-experimental', locale);
-    assert.match(fs.readFileSync(path.join(DIST, pageFile('circulo-de-quintas-experimental', locale)), 'utf8'), /<meta name="robots" content="noindex, nofollow"/);
-    assert.ok(!entries.some((e) => e.loc === BASE + url), url);
-    assert.ok(!fs.readFileSync(path.join(DIST, pageFile('circulo-de-quintas', locale)), 'utf8').includes(url), url);
-  });
 });

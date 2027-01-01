@@ -103,7 +103,7 @@ const SUITES = {
   'fifths-wheel': {
     build: 'site',
     paths: [
-      /^src\/site\/(fifths-wheel|circle-fifths|fifths-experiment)/,
+      /^src\/site\/(fifths-wheel|circle-fifths|fifths-pins)/,
       /^src\/shared\/(circle-render|note-names)\.js$/,
       /^scripts\/og-fifths\.js$/,
       /^test\/fifths-wheel\./,
