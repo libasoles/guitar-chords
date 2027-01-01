@@ -23,6 +23,8 @@
 .hf-chord[role="button"] { cursor: pointer; outline: none; }
 /* Moves with the sound (playhead in music-figures.js). */
 .hf-playhead { stroke: #e0301e; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+/* Drawn over the staff: multiply lets its lines show through, as if the background were behind. */
+.hf-hit { mix-blend-mode: multiply; }
 @media (hover: hover) {
   .hf-chord[role="button"]:hover .hf-hit { fill: #f3eee3; }
 }
