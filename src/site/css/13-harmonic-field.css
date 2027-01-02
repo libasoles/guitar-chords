@@ -14,7 +14,6 @@
   .hf-drawing .hf-narrow { display: block; }
   .hf-drawing .hf-wide { display: none; }
 }
-[data-hf="types"] .hf-drawing,
 [data-hf="clash"] .hf-drawing,
 [data-hf="brightness"] .hf-drawing,
 [data-hf="cadence"] .hf-drawing,

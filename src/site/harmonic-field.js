@@ -164,20 +164,25 @@
   /* Las cuatro triadas en semitonos. rows: [{ name, first, second }] en semitonos; t: { major, minor, semitones }. */
   var TRIADS = [['major', 4, 3], ['minor', 3, 4], ['diminished', 3, 3], ['augmented', 4, 4]];
   function drawTriads(t, opts) {
-    var u = 29;
-    var x0 = 100;
-    var body = TRIADS.map(function (row, i) {
-      var y = 6 + i * 46;
-      var cell = function (start, size, color) {
-        return '<rect x="' + (x0 + start * u + 1) + '" y="' + y + '" width="' + (size * u - 2) + '" height="34" rx="4" fill="' + color + '"/>' +
-          text(x0 + (start + size / 2) * u, y + 22, (size === 4 ? t.thirdMajor : t.thirdMinor) + ' · ' + size, { size: 11, fill: '#fff', bold: true });
-      };
-      return '<g class="hf-chord" data-triad="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + esc(t.names[i]) + '"' : '') + '>' +
-        '<rect class="hf-hit" x="0" y="' + (y - 4) + '" width="340" height="42" rx="6" fill="transparent"/>' +
-        text(6, y + 22, t.names[i], { size: 14, anchor: 'start', bold: true }) + cell(0, row[1], COLORS.t) + cell(row[1], row[2], COLORS.s) + '</g>';
-    }).join('');
-    for (var k = 0; k <= 8; k++) body += line(x0 + k * u, 188, x0 + k * u, 193, SOFT) + text(x0 + k * u, 208, k, { size: 12, fill: SOFT });
-    return svg(340, 232, opts.label, body + text(x0 + 4 * u, 227, t.semitones, { size: 12.5, fill: SOFT }), { group: opts.interactive });
+    return responsive(function (narrow, cls) {
+      var w = narrow ? 340 : 720;
+      var x0 = narrow ? 92 : 120;
+      var u = narrow ? 17 : 45;                      // ancho de un semitono: 12 semitonos = una octava
+      var rowH = narrow ? 42 : 46;
+      var axis = 6 + 4 * rowH;
+      var body = TRIADS.map(function (row, i) {
+        var y = 6 + i * rowH;
+        var cell = function (start, size, color) {
+          return '<rect x="' + (x0 + start * u + 1) + '" y="' + y + '" width="' + (size * u - 2) + '" height="34" rx="4" fill="' + color + '"/>';
+        };
+        return '<g class="hf-chord" data-triad="' + i + '"' + (opts.interactive ? ' role="button" tabindex="0" aria-label="' + esc(t.names[i]) + '"' : '') + '>' +
+          '<rect class="hf-hit" x="0" y="' + (y - 4) + '" width="' + w + '" height="' + (rowH - 4) + '" rx="6" fill="transparent"/>' +
+          text(6, y + 22, t.names[i], { size: narrow ? 13 : 14, anchor: 'start', bold: true }) + cell(0, row[1], COLORS.t) + cell(row[1], row[2], COLORS.s) +
+          text(x0 + 12 * u + (narrow ? 8 : 16), y + 22, row[1] + ' + ' + row[2], { size: narrow ? 13 : 14, anchor: 'start', fill: SOFT, bold: true }) + '</g>';
+      }).join('');
+      for (var k = 0; k <= 12; k++) body += line(x0 + k * u, axis, x0 + k * u, axis + 5, SOFT) + text(x0 + k * u, axis + 20, k, { size: 12, fill: SOFT });
+      return svg(w, axis + 44, opts.label, body + text(x0 + 6 * u, axis + 39, t.semitones, { size: 12.5, fill: SOFT }), { cls: cls, group: opts.interactive });
+    });
   }
 
   /* Mapa de funciones. `active`: funcion iluminada (las otras se atenuan) o null. */
