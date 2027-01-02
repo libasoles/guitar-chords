@@ -38,3 +38,11 @@ test('cada posicion de guitarra solo toca notas de su acorde, con la fundamental
     assert.equal(Math.min(...sounding) % 12, chord.notes[0].midi % 12, chord.name);
   }));
 });
+
+test('campo mayor con tonalidad: la armadura reemplaza las alteraciones de cada nota', () => {
+  const paths = (svg) => (svg.match(/<path /g) || []).length;
+  const plain = hf.drawField(hf.field('D', 'major', 3), { label: 'x' });
+  const keyed = hf.drawField(hf.field('D', 'major', 3), { label: 'x', key: 'D' });
+  assert.ok(paths(keyed) < paths(plain));
+  assert.equal(hf.drawField(hf.field('C', 'major', 3), { label: 'x', key: 'C' }), hf.drawField(hf.field('C', 'major', 3), { label: 'x' }));
+});

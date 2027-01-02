@@ -289,7 +289,7 @@
 
   return {
     PITCH: PITCH, COLORS: COLORS, INK: INK, SOFT: SOFT, S: S, WHOLE: WIDTHS.whole * S / 250,
-    note: note, noteName: noteName, esc: esc, text: text, line: line, arrow: arrow, staff: staff, noteY: noteY, head: head, stack: stack,
+    note: note, noteName: noteName, esc: esc, text: text, line: line, arrow: arrow, staff: staff, glyph: glyph, noteY: noteY, head: head, stack: stack,
     mark: mark, staffMark: staffMark, svg: svg, responsive: responsive, controls: controls,
   };
 });

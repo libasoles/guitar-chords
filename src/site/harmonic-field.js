@@ -76,20 +76,51 @@
   }
 
   // ----- Dibujo -----
+  /* Armadura de una tonalidad mayor: [{ letter, acc, step }] en el orden en que se escriben, en clave de sol. */
+  var SHARP_STEPS = [38, 35, 39, 36, 33, 37, 34];   // Fa5 Do5 Sol5 Re5 La4 Mi5 Si4
+  var FLAT_STEPS = [34, 37, 33, 36, 32, 35, 31];    // Si4 Mi5 La4 Re5 Sol4 Do5 Fa4
+  var SHARP_LETTERS = [3, 0, 4, 1, 5, 2, 6], FLAT_LETTERS = [6, 2, 5, 1, 4, 0, 3];
+  function keySignature(tonic) {
+    var acc = {};
+    scaleNotes(tonic, 4, 'major', 7).forEach(function (n) { acc[n.letter] = n.acc; });
+    var sharps = SHARP_LETTERS.filter(function (l) { return acc[l] === 1; });
+    var flats = FLAT_LETTERS.filter(function (l) { return acc[l] === -1; });
+    var list = sharps.length ? sharps.map(function (l, i) { return { letter: l, acc: 1, step: SHARP_STEPS[i] }; })
+      : flats.map(function (l, i) { return { letter: l, acc: -1, step: FLAT_STEPS[i] }; });
+    return list;
+  }
+  var SIGN_GAP = 9;
+
   /* Los 7 acordes en el pentagrama. En telefono van en dos renglones (4 + 3).
-     opts: label, selected (indice), interactive, color(chord, note), romans ('roman' | 'numeral'). */
+     opts: label, selected (indice), interactive, color(chord, note), romans ('roman' | 'numeral'),
+     key (tonalidad mayor: se escribe su armadura y las notas no llevan alteraciones propias). */
   function drawField(chords, opts) {
+    var signature = opts.key ? keySignature(opts.key) : [];
+    var signW = signature.length ? signature.length * SIGN_GAP + 6 : 0;
+    if (signature.length) {
+      var inKey = {};
+      signature.forEach(function (s) { inKey[s.letter] = s.acc; });
+      chords = chords.map(function (chord) {
+        var copy = Object.assign({}, chord);
+        copy.notes = chord.notes.map(function (n) { return n.acc && inKey[n.letter] === n.acc ? Object.assign({}, n, { acc: 0 }) : n; });
+        return copy;
+      });
+    }
     return responsive(function (narrow, cls) {
       var w = narrow ? 340 : 720;
       var rows = narrow ? [chords.slice(0, 4), chords.slice(4)] : [chords];
-      var dx = narrow ? 72 : 94;
+      var x0 = (narrow ? 82 : 88) + signW;
+      var dx = narrow ? Math.min(72, (312 - x0) / 3) : 94;
       var rowHeight = 172;
       var index = 0;
       var body = rows.map(function (row, k) {
         var top = k * rowHeight;
         var y = top + 112;
-        return staff(1, w - 1, y) + row.map(function (chord, i) {
-          var x = (narrow ? 82 : 88) + i * dx;
+        var sign = signature.map(function (s, j) {
+          return M.glyph(s.acc > 0 ? 'sharp' : 'flat', 44 + j * SIGN_GAP, noteY({ step: s.step }, y), INK);
+        }).join('');
+        return staff(1, w - 1, y) + sign + row.map(function (chord, i) {
+          var x = x0 + i * dx;
           var n = index++;
           var on = opts.selected === n;
           var main = chord.fn ? COLORS[chord.fn] : INK;
@@ -258,7 +289,7 @@
       view.chords = function () { return field(key, 'major', entry[1]); };
       view.render = function () {
         var chords = view.chords();
-        draw(el, drawField(chords, { label: fieldLabel(chords, T), selected: view.selected, interactive: true }));
+        draw(el, drawField(chords, { label: fieldLabel(chords, T), selected: view.selected, interactive: true, key: key }));
         $(el, '.hf-detail').innerHTML = chordDetail(chords[view.selected], T);
         $(el, 'select').value = key;
       };
