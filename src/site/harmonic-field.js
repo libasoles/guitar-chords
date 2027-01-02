@@ -199,23 +199,23 @@
         var p = at[fn];
         var cx = p[0] + bw / 2;
         return '<g class="hf-box"' + (opts.active && opts.active !== fn ? ' opacity="0.35"' : '') + '><rect x="' + p[0] + '" y="' + p[1] + '" width="' + bw + '" height="' + bh +
-          '" rx="8" fill="' + COLORS[fn] + '"/>' + text(cx, p[1] + 26, t.names[fn], { size: 16, fill: '#fff', bold: true }) +
+          '" fill="' + COLORS[fn] + '"/>' + text(cx, p[1] + 26, t.names[fn], { size: 16, fill: '#fff', bold: true }) +
           text(cx, p[1] + 49, chords[fn], { size: 15, fill: '#fff' }) + text(cx, p[1] + 70, degrees[fn], { size: 13, fill: '#fff' }) + '</g>';
       }).join('');
       var elbow = function (points, color) {
         return '<polyline points="' + points + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
       };
       if (narrow) {
-        body += arrow(171, 95, 171, 129, SOFT) + text(181, 116, t.leave, { size: 13, fill: SOFT, anchor: 'start' }) +
-          arrow(171, 219, 171, 253, SOFT) + text(181, 240, t.tense, { size: 13, fill: SOFT, anchor: 'start' }) +
-          elbow('63,174 36,174 36,50 52,50', COLORS.s) + arrow(50, 50, 64, 50, COLORS.s) + text(30, 190, 'IV – I', { size: 13, fill: COLORS.s, bold: true }) +
-          elbow('279,298 310,298 310,50 290,50', COLORS.d) + arrow(292, 50, 278, 50, COLORS.d) + text(310, 316, 'V – I', { size: 13, fill: COLORS.d, bold: true });
+        body += arrow(171, 95, 171, 129, SOFT) + text(181, 116, t.leave, { size: 16, fill: SOFT, anchor: 'start' }) +
+          arrow(171, 219, 171, 253, SOFT) + text(181, 240, t.tense, { size: 16, fill: SOFT, anchor: 'start' }) +
+          elbow('63,174 36,174 36,50 52,50', COLORS.s) + arrow(50, 50, 64, 50, COLORS.s) + text(30, 190, 'IV – I', { size: 16, fill: COLORS.s, bold: true }) +
+          elbow('279,298 310,298 310,50 290,50', COLORS.d) + arrow(292, 50, 278, 50, COLORS.d) + text(310, 316, 'V – I', { size: 16, fill: COLORS.d, bold: true });
         return svg(340, 346, opts.label, body, { cls: cls });
       }
-      body += arrow(195, 104, 261, 104, SOFT) + text(228, 94, t.leave, { size: 13, fill: SOFT }) +
-        arrow(459, 104, 525, 104, SOFT) + text(492, 94, t.tense, { size: 13, fill: SOFT }) +
-        elbow('360,58 360,30 96,30 96,46', COLORS.s) + arrow(96, 44, 96, 59, COLORS.s) + text(228, 22, t.plagal, { size: 14, fill: COLORS.s, bold: true }) +
-        elbow('624,150 624,182 96,182 96,164', COLORS.d) + arrow(96, 166, 96, 149, COLORS.d) + text(360, 203, t.authentic, { size: 14, fill: COLORS.d, bold: true });
+      body += arrow(195, 104, 261, 104, SOFT) + text(228, 94, t.leave, { size: 16, fill: SOFT }) +
+        arrow(459, 104, 525, 104, SOFT) + text(492, 94, t.tense, { size: 16, fill: SOFT }) +
+        elbow('360,58 360,30 96,30 96,46', COLORS.s) + arrow(96, 44, 96, 59, COLORS.s) + text(228, 22, t.plagal, { size: 17, fill: COLORS.s, bold: true }) +
+        elbow('624,150 624,182 96,182 96,164', COLORS.d) + arrow(96, 166, 96, 149, COLORS.d) + text(360, 203, t.authentic, { size: 17, fill: COLORS.d, bold: true });
       return svg(720, 214, opts.label, body, { cls: cls });
     });
   }
