@@ -46,3 +46,9 @@ test('campo mayor con tonalidad: la armadura reemplaza las alteraciones de cada 
   assert.ok(paths(keyed) < paths(plain));
   assert.equal(hf.drawField(hf.field('C', 'major', 3), { label: 'x', key: 'C' }), hf.drawField(hf.field('C', 'major', 3), { label: 'x' }));
 });
+
+test('los numeros romanos de los parrafos van en bordo, sin tocar etiquetas ni marcadores', () => {
+  const { markDegrees } = require('../scripts/lib/article-figures');
+  assert.equal(markDegrees('<p>El II y <strong>V7</strong> %%PANEL:a|I;IV%% Vida</p>%%PANEL:b|V;I%%'),
+    '<p>El <span class="degree">II</span> y <strong><span class="degree">V7</span></strong> %%PANEL:a|I;IV%% Vida</p>%%PANEL:b|V;I%%');
+});

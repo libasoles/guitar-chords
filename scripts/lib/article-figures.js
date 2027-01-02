@@ -34,9 +34,17 @@ function legend(items) {
   return '<ul class="hf-legend">' + items.map(([cls, text]) => '<li class="' + cls + '">' + escapeHtml(text) + '</li>').join('') + '</ul>';
 }
 
+/* Los numeros romanos de grado (I, IIm, V7, VII°, ♭VII...) dentro de parrafos y listas van en bordo (.degree).
+   Solo se tocan los nodos de texto de <p> y <li>: los marcadores %%...%% y las etiquetas quedan como estan. */
+const DEGREE = /(?<![\p{L}\p{N}])[♭♯]?(?:VII|VI|IV|V|III|II|I)(?:m7♭5|maj7|m7|°7|m|°|ø|\+|7)?(?![\p{L}\p{N}])/gu;
+function markDegrees(html) {
+  return html.replace(/<(p|li)\b[^>]*>[\s\S]*?<\/\1>/g, (block) => block.split(/(<[^>]+>|%%[^%]*%%)/).map((part) =>
+    part.startsWith('<') || part.startsWith('%%') ? part : part.replace(DEGREE, '<span class="degree">$&</span>')).join(''));
+}
+
 /* body.<locale>.html de `dir` con cada figura en su lugar; falla si falta alguna. */
 function renderProse(dir, locale, figures) {
-  let html = fs.readFileSync(path.join(dir, 'body.' + locale + '.html'), 'utf8');
+  let html = markDegrees(fs.readFileSync(path.join(dir, 'body.' + locale + '.html'), 'utf8'));
   Object.entries(figures).forEach(([name, figureHtml]) => {
     if (!html.includes('%%' + name + '%%')) throw new Error(dir + '/body.' + locale + '.html sin la figura ' + name);
     html = html.split('%%' + name + '%%').join(figureHtml);
@@ -50,4 +58,4 @@ function figureScripts(id, data, files) {
     files.map((file) => '<script src="/assets/' + file + '"></script>').join('');
 }
 
-module.exports = { SOLFEGE, escapeHtml, playButton, segmented, select, figure, legend, renderProse, figureScripts };
+module.exports = { markDegrees, SOLFEGE, escapeHtml, playButton, segmented, select, figure, legend, renderProse, figureScripts };

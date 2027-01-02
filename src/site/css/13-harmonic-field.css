@@ -96,6 +96,7 @@
 .hf-legend .hf-s::before { background: #2e7d4f; }
 .hf-legend .hf-d::before { background: #b5371f; }
 
+.degree { color: #8f1d2c; }
 .hf-table { overflow-x: auto; margin: 1.2rem 0; }
 .hf-table table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .hf-table th,
